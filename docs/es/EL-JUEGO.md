@@ -36,7 +36,7 @@ Las barras grises que giran son tornos: un eje con uno a cuatro brazos, de dos c
 
 ![empujar tornos](../imagenes/torno.gif)
 
-*La ronda 10, a partir de la jugada 20.*
+*La ronda 10, a partir de la jugada 20. A las rondas de estas páginas hemos entrado escribiendo su número en la memoria.*
 
 - Se empujan **andando contra un brazo que esté de pie**. Los brazos tumbados son suelo.
 - Cada empujón es **un cuarto de vuelta**, con todos los brazos a la vez.

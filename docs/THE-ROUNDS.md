@@ -1,6 +1,6 @@
 # The rounds, 1 to 20
 
-On the left, the round as it starts; on the right, the solution played on the emulator, one picture per move. They were found by a program of ours from the [rules of the game](THE-GAME.html), so **there may be others**. The one that takes the fewest moves is 6 (48) and the one that takes the most, 8 (262).
+On the left, the round as it starts; on the right, the solution played on the emulator, one picture per move. They were found by a program of ours from the [rules of the game](THE-GAME.html), so **there may be others**. We got into each round by writing its number into memory. The one that takes the fewest moves is 6 (48) and the one that takes the most, 8 (262).
 
 How to read the moves:
 

@@ -36,7 +36,7 @@ The grey bars that turn are turnstiles: a pivot with one to four arms, each two 
 
 ![pushing turnstiles](imagenes/torno.gif)
 
-*Round 10, from move 20 on.*
+*Round 10, from move 20 on. We got into the rounds on these pages by writing their number into memory.*
 
 - You push them by **walking into an upright arm**. Arms lying flat are floor.
 - Every push is **a quarter turn**, all the arms at once.

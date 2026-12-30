@@ -1,6 +1,6 @@
 # Las rondas, de la 1 a la 20
 
-A la izquierda, la ronda tal como empieza; a la derecha, la solución jugada en el emulador, con una imagen por jugada. Las ha encontrado un programa nuestro con las [reglas del juego](EL-JUEGO.html), así que **puede haber otras**. La que menos jugadas pide es la 6 (48) y la que más, la 8 (262).
+A la izquierda, la ronda tal como empieza; a la derecha, la solución jugada en el emulador, con una imagen por jugada. Las ha encontrado un programa nuestro con las [reglas del juego](EL-JUEGO.html), así que **puede haber otras**. A cada ronda hemos entrado escribiendo su número en la memoria. La que menos jugadas pide es la 6 (48) y la que más, la 8 (262).
 
 Cómo se leen las jugadas:
 
