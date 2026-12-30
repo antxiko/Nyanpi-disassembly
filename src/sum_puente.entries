@@ -1,0 +1,2 @@
+0xDD8A   # poner la direccion de escribir en la VRAM: la llama MUSICSUM (0xB047)
+0xDDCD   # leer un byte de la VRAM; nadie la llama

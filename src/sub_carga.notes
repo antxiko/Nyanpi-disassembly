@@ -1,0 +1,18 @@
+L 0xC000 pon_musica  Copia el motor a la pagina 1 y el puente a 0xDD00
+D 0xC03D 0xC042 gancho_nuevo  Lo que se pone en el gancho de cada cuadro
+F 0xC03D 5
+C 0xC000 0xF342 en que ranura esta la memoria de la pagina 1
+C 0xC003 la memoria, en la pagina 1
+C 0xC005 ENASLT: poner una ranura
+C 0xC008 0xC08D el motor, para copiar a 0x4000
+C 0xC00E 6044 bytes
+C 0xC014 busca el FM
+C 0xC017 0xF342 en que ranura esta la memoria de la pagina 1
+C 0xC01A 0xC03E la ranura del motor, dentro del gancho
+C 0xC01D 0xC03D el gancho de cada cuadro, para copiar
+C 0xC020 0xFD9F el gancho de cada cuadro
+C 0xC028 0xC042 el puente, para copiar a 0xDD00
+C 0xC02B 0xDD00 el sitio del puente
+C 0xC033 0xFCC1 EXPTBL: que ranuras estan divididas
+C 0xC036 y la BIOS, otra vez en la pagina 1
+C 0xC038 ENASLT: poner una ranura

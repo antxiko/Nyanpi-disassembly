@@ -1,0 +1,1066 @@
+L 0x0100 dmsys_0100
+L 0x0148 api_reinicia  Volver a leer el sistema del disco
+L 0x014B api_juego  Cargar un juego y arrancarlo
+L 0x014E api_quita_gancho  Quitarla
+L 0x0151 api_sonido_para  Parar un sonido
+L 0x0154 api_calla  Callar de momento
+L 0x0157 api_sigue  Seguir
+L 0x0163 enciende_sistema  Prepara la memoria y los chips, y al juego del modulo 4
+L 0x0179 menu_directo  Al menu de desarrollo. Nadie salta aqui
+L 0x0188 prepara  Copia el residente a 0xC000, busca su ranura y pone la pantalla
+L 0x01AF prepara_ranura  Ya se sabe en que ranura esta la memoria
+L 0x01C1 prepara_ranura_bios  1 si es la misma que la de la BIOS
+L 0x023D prepara_r11  Y el ultimo registro
+L 0x0276 mira_chip_kanji  ¿Contesta la ROM de kanji?
+L 0x0282 mira_chip_kanji_no  No
+L 0x0283 mira_chip_kanji_pon  Lo apunta
+L 0x0292 pon_gancho  Copia el puente a 0xC700 y pone la interrupcion
+L 0x02AB apunta_gancho  Que salte al puente
+L 0x02B3 quita_gancho  Deja la que habia: se quita para leer el disco
+L 0x02BB busca_chips  MSX-AUDIO, MSX-MUSIC o nada
+L 0x02C5 busca_music_si  Mira el MSX-MUSIC
+L 0x02CE busca_nada  Solo el PSG
+L 0x02D1 mira_music  Busca las letras "APRL" y "OPLL" en todas las ranuras
+L 0x02FC mira_ranuras  Las cuatro, con sus subranuras
+L 0x0301 mira_ranura  Una
+L 0x030D mira_subranuras  Sus cuatro subranuras
+L 0x0329 mira_otra  La siguiente
+L 0x0332 compara_letras  B letras de HL con las de IX
+L 0x0337 compara_letra  Una
+L 0x0348 compara_fin  Cero si son iguales
+L 0x0356 mira_audio  Pregunta a la BIOS ampliada por el MSX-AUDIO
+L 0x037D audio_primaria  Que ranura hay
+L 0x0385 audio_primaria_ya  Esa
+L 0x0398 audio_secundaria  Y que subranura
+L 0x03A0 audio_secundaria_ya  Esa
+L 0x03C1 borra_pantalla  A oscuras, y de negro
+L 0x03C3 llena_pantalla  La llena del color D
+L 0x040C escribe  Un texto: letras de un byte, kanji de dos y ordenes por debajo de 0x20
+L 0x0417 escribe_otra  Donde cae la letra
+L 0x0427 escribe_ancho  Segun la pantalla
+L 0x042D escribe_fila  Y la fila
+L 0x0434 escribe_fila_suma  Tantas lineas por renglon
+L 0x043E escribe_byte  Que letra toca
+L 0x045C escribe_mira  ¿Un kanji?
+L 0x046A escribe_kanji  Dos bytes
+L 0x0479 escribe_letra  Uno solo
+L 0x0481 escribe_sigue  Mira si se sale por la derecha
+L 0x049E escribe_salta  Renglon nuevo
+L 0x04A6 escribe_cursor  Apunta por donde va
+L 0x04B5 escribe_linea_nueva  0x0D
+L 0x04C5 escribe_linea_nueva_2  Al principio del renglon
+L 0x04CA escribe_linea_nueva_3  Lo apunta
+L 0x04D6 escribe_doble  Sin ROM de kanji: letras de 16 puntos
+L 0x04DB escribe_doble_otra  Donde cae
+L 0x04E5 escribe_doble_fila  Tantas lineas por renglon
+L 0x04EF escribe_doble_byte  Que letra toca
+L 0x050F escribe_doble_mira_2  Mira la que sigue
+L 0x0519 escribe_doble_dakuten  Los dos puntitos, encima
+L 0x052B escribe_doble_letra  Una letra
+L 0x052D escribe_doble_pon  La pinta
+L 0x054B escribe_doble_salta  Renglon nuevo
+L 0x0553 escribe_doble_cursor  Apunta por donde va
+L 0x0562 escribe_doble_linea_nueva  0x0D
+L 0x0572 escribe_doble_linea_nueva_2  Al principio del renglon
+L 0x0577 escribe_doble_linea_nueva_3  Lo apunta
+L 0x0582 escribe_doble_fin  Un cero: se acabo
+L 0x0585 linea_nueva  Baja un renglon; si no hay sitio, corre la pantalla
+L 0x0598 linea_nueva_sube  No hay sitio
+L 0x059D sube_pantalla  Ocho lineas arriba, y borra la de abajo
+L 0x05EC pinta_dibujo  Un dibujo: ancho, alto y un color por punto
+L 0x064F pinta_dibujo_064F
+L 0x0661 pinta_dibujo_0661
+L 0x0678 pinta_dibujo_0678
+L 0x067B paleta_sistema  Los dieciseis colores de fabrica
+L 0x067E pon_paleta  Los que diga HL
+L 0x06B1 pon_modo  Una de las siete pantallas del sistema
+L 0x06F5 pon_modo_8  Las de 256 colores
+L 0x06F7 pon_modo_pon  R#0, R#1 y R#2
+L 0x0726 funde  De una paleta a otra en dieciseis pasos
+L 0x0749 funde_resta  La diferencia de cada color
+L 0x0758 funde_espera  Lo despacio que se haya pedido
+L 0x076A funde_paso  Un paso
+L 0x0772 funde_suma  Un color
+L 0x078E funde_pon  Al VDP
+L 0x07B3 separa_colores  Rojo, azul y verde, cada uno en su byte
+L 0x07B5 separa_color  Uno
+L 0x0835 pon_letras  Las letras del sistema, y sin efectos
+L 0x084B lee_marca_ds  El primer sector tiene que decir "DS #": un disco de la coleccion
+L 0x0861 compara_marca  Las cuatro letras
+L 0x0869 compara_marca_0869
+L 0x088C no_es_ds  Otro disco
+L 0x0892 espera_vdp  Hasta que acabe la copia
+L 0x089A lee_estado  S#2
+L 0x08B9 espera_un_poco  Solo pierde tiempo
+L 0x08BA manda_dibujo  Lo pintado en la memoria, a la pantalla, punto a punto
+L 0x08C8 manda_dibujo_08C8
+L 0x08D0 manda_dibujo_08D0
+L 0x08D2 manda_dibujo_08D2
+L 0x08D8 manda_dibujo_08D8
+L 0x0909 manda_dibujo_0909
+L 0x0914 manda_dibujo_0914
+L 0x091C manda_dibujo_091C
+L 0x091E manda_dibujo_091E
+L 0x0943 manda_dibujo_0943
+L 0x0957 pon_bios  La BIOS, en la pagina 0
+L 0x0997 pon_bios_primaria  Y su ranura primaria
+L 0x09A2 pon_bios_secundaria  Solo cambia la subranura
+L 0x09B9 mandos_a_numero  Los mandos, en un numero del 1 al 9
+L 0x09C7 mandos_abajo  Sigue
+L 0x09CC mandos_izquierda  Sigue
+L 0x09D2 mandos_derecha  Sigue
+L 0x09D8 mandos_pon  Lo apunta
+L 0x09DD repite  La direccion se repite cada cuatro cuadros
+L 0x09EE repite_espera  Aun no toca
+L 0x09FB repite_ya  Toca
+L 0x09FE apaga  Pantalla a oscuras
+L 0x0A09 enciende  Pantalla encendida
+L 0x0A11 pon_registro  El registro B del VDP, y su copia
+L 0x0A2B pon_registro_alto  Del 8 en adelante la copia esta en otro sitio
+L 0x0A2E pon_registro_copia  La guarda
+L 0x0A36 a_ocho_puntos  Pasa lo pintado a ocho puntos por byte
+L 0x0A3D a_ocho_puntos_fila  Una fila
+L 0x0A41 a_ocho_puntos_byte  Un byte
+L 0x0A5F yjk_a_256  Un dibujo de YJK, para un MSX2 que no lo ensenia
+L 0x0A86 yjk_cuatro  Cuatro puntos, que comparten color
+L 0x0AA7 yjk_color  Saca J y K
+L 0x0ABD yjk_color_k  Con su signo
+L 0x0AD1 yjk_verde  Y de los dos, el azul
+L 0x0AE6 yjk_punto  Un punto
+L 0x0AFF yjk_punto_0AFF
+L 0x0B05 yjk_punto_0B05
+L 0x0B19 yjk_punto_0B19
+L 0x0B1F yjk_punto_0B1F
+L 0x0B31 yjk_punto_0B31
+L 0x0B37 yjk_punto_0B37
+L 0x0B43 vram_escribe  Prepara el VDP para escribir en HL
+L 0x0B5F vram_lee  Prepara el VDP para leer de HL
+L 0x0B7D al_basic  Deja la pantalla y vuelve al BASIC
+L 0x0B9C quita_musica  Repone la interrupcion que habia
+L 0x0BA8 kanji  Un kanji de la ROM: de su codigo, su direccion
+L 0x0BB8 kanji_0BB8
+L 0x0BBC kanji_0BBC
+L 0x0BC8 kanji_0BC8
+L 0x0BD0 kanji_direccion  Por donde pedirlo
+L 0x0BEC kanji_direccion_0BEC
+L 0x0C22 kanji_direccion_0C22
+L 0x0C29 kanji_direccion_0C29
+L 0x0C2D kanji_direccion_0C2D
+L 0x0C4A kanji_direccion_0C4A
+L 0x0C4D kanji_direccion_0C4D
+L 0x0C54 kanji_direccion_0C54
+L 0x0C62 kanji_direccion_0C62
+L 0x0C82 kanji_direccion_0C82
+L 0x0C93 kanji_direccion_0C93
+L 0x0C9A kanji_direccion_0C9A
+L 0x0C9E kanji_direccion_0C9E
+L 0x0CBF kanji_direccion_0CBF
+L 0x0CC2 kanji_direccion_0CC2
+L 0x0CC9 kanji_direccion_0CC9
+L 0x0CD5 kanji_direccion_0CD5
+L 0x0D03 kanji_direccion_0D03
+L 0x0D14 kanji_direccion_0D14
+L 0x0D1B kanji_direccion_0D1B
+L 0x0D1F kanji_direccion_0D1F
+L 0x0D41 kanji_direccion_0D41
+L 0x0D44 kanji_direccion_0D44
+L 0x0D4B kanji_direccion_0D4B
+L 0x0D57 kanji_direccion_0D57
+L 0x0DA0 puntos_kanji  Un byte de la ROM, a puntos de color
+L 0x0DBF letra_estrecha  Una letra de 8 x 8
+L 0x0DD5 letra_estrecha_fila  Una fila
+L 0x0DDA letra_estrecha_par  Dos puntos
+L 0x0E02 letra_ancha  Una letra, con cada punto de un byte
+L 0x0E18 letra_ancha_fila  Una fila
+L 0x0E1D letra_ancha_punto  Un punto
+L 0x0E3F carga_y_mueve  El modulo A mas alla, y lo pasa a 0x4000
+L 0x0E4D no_hay_modulo  Se salio del disco
+L 0x0E50 carga_apunta  Apunta por cual va
+L 0x0E53 carga_apunta_0E53
+L 0x0E80 carga_en_8000_b  Lo mismo
+L 0x0E9B lee_modulo  El modulo A: 32 sectores en 0x8000
+L 0x0EA6 lee_directo  Leer 32 sectores en 0x8000. Nadie salta aqui
+L 0x0EB1 lee_modulo_otra  Si falla, otra vez
+L 0x0EC8 arranca_juego  Carga el modulo que toca y salta a el
+L 0x0ED8 carga_dos  Cargar un juego de dos modulos: el jr de antes se lo salta
+L 0x0EE5 arranca_codigo  Es programa: salta a 0x4000
+L 0x0EF2 arranca_cartucho  Empieza por "A": es un cartucho pasado a disco
+L 0x0F07 arranca_cartucho_2  Salta a donde diga su cabecera
+L 0x0F20 prepara_pantalla  Letras, pantalla y colores del sistema
+L 0x0F66 relee_sistema  Vuelve a leer DMSYS del disco
+L 0x0F93 copia_sistema  Se copia a 0xC000 y alli pone DMSYS en su sitio
+D 0x028A 0x0292 kanji_prueba  Los ocho bytes que devuelve un chip de kanji de verdad
+F 0x028A 8
+D 0x034E 0x0356 letras_fm  "APRL" y "OPLL": asi se reconoce un MSX-MUSIC
+F 0x034E 4
+D 0x0584 0x0585 renglon_ancho  Cuando el renglon lleva letras altas
+D 0x0691 0x06B1 colores_sistema  Los 16 colores del sistema, dos bytes cada uno: rojo y azul, y verde
+F 0x0691 2
+D 0x070A 0x0726 modos_datos  Los siete tipos de letra: ancho, columnas y forma
+F 0x070A 4
+D 0x07D2 0x07D5 funde_cuentas  Cuenta de errores, velocidad y pasos que quedan
+F 0x07D2 1
+D 0x07D5 0x0805 funde_color  El color que se ve: rojo, azul y verde de los 16, con cuatro bits de decimales
+F 0x07D5 3
+D 0x0805 0x0835 funde_suma_datos  Lo que se suma en cada paso
+F 0x0805 3
+D 0x088E 0x0892 marca_ds  "DS #": lo que lleva la etiqueta de un disco de la coleccion Disc Station
+D 0x094A 0x094E dos_puntos  Dos puntos de la letra, en un byte de pantalla
+F 0x094A 4
+D 0x094E 0x0957 pon_bios_vuelta  La vuelta de poner la BIOS: repone la pila
+D 0x0B79 0x0B7D yjk_grupo  Los cuatro bytes que se estan pasando
+D 0x0DBA 0x0DBF kanji_saltos  Filas de la letra y los dos saltos entre cuartos
+F 0x0DBA 1,w1,w1
+D 0x0E3D 0x0E3F un_punto  Un punto en un byte entero: apagado y encendido
+D 0x0FA1 0x10A1 ocho_en_seis  Los ocho puntos de una fila, apretados en seis: los que se juntan se suman
+F 0x0FA1 16
+D 0x10A1 0x10B1 cuatro_en_seis  Cuatro puntos estirados a seis
+F 0x10A1 16
+D 0x015A 0x0163 version  "DMSYSv2.2": la version que dice aqui; en su menu de desarrollo dice v2.51
+C 0x0100 enciende_sistema: Prepara la memoria y los chips, y al juego del modulo 4
+C 0x0103 escribe: Un texto: letras de un byte, kanji de dos y ordenes por debajo de 0x20
+C 0x0106 borra_pantalla: A oscuras, y de negro
+C 0x0109 sube_pantalla: Ocho lineas arriba, y borra la de abajo
+C 0x010C linea_nueva: Baja un renglon; si no hay sitio, corre la pantalla
+C 0x010F pinta_dibujo: Un dibujo: ancho, alto y un color por punto
+C 0x0112 pon_paleta: Los que diga HL
+C 0x0115 pon_bios: La BIOS, en la pagina 0
+C 0x0118 mandos_a_numero: Los mandos, en un numero del 1 al 9
+C 0x011B repite: La direccion se repite cada cuatro cuadros
+C 0x011E paleta_sistema: Los dieciseis colores de fabrica
+C 0x0133 apunta_gancho: Que salte al puente
+C 0x0136 pon_modo: Una de las siete pantallas del sistema
+C 0x0139 funde: De una paleta a otra en dieciseis pasos
+C 0x013C pon_letras: Las letras del sistema, y sin efectos
+C 0x013F yjk_a_256: Un dibujo de YJK, para un MSX2 que no lo ensenia
+C 0x0142 lee_marca_ds: El primer sector tiene que decir "DS #": un disco de la coleccion
+C 0x0145 letra_estrecha: Una letra de 8 x 8
+C 0x0148 llena_pantalla: La llena del color D
+C 0x014B al_basic: Deja la pantalla y vuelve al BASIC
+C 0x014E relee_sistema: Vuelve a leer DMSYS del disco
+C 0x0151 arranca_juego: Carga el modulo que toca y salta a el
+C 0x0154 a arranca_la_portada
+C 0x0157 a arranca_sin_borrar
+C 0x0168 0xC020 si la BIOS esta puesta
+C 0x016B pon_gancho: Copia el puente a 0xC700 y pone la interrupcion
+C 0x016E ¿que ordenador es?
+C 0x0173 0xC023 el modulo que esta puesto
+C 0x0176 arranca_juego: Carga el modulo que toca y salta a el
+C 0x0179 menu_desarrollo
+C 0x017F apunta_gancho: Que salte al puente
+C 0x0182 prepara: Copia el residente a 0xC000, busca su ranura y pone la pantalla
+C 0x0189 El residente, tal como viene en el disco
+C 0x018C 0x2BB bytes: el residente entero y sus variables a cero
+C 0x018F 528 bytes
+C 0x0192 desde aqui la parte alta ya vive en C000
+C 0x0194 en que ranura esta la pagina 0 ahora mismo
+C 0x0196 La ranura de la pagina 0
+C 0x0198 Como indice
+C 0x019B EXPTBL: que ranuras estan divididas
+C 0x019F ¿ampliada?
+C 0x01A1 prepara_ranura: Ya se sabe en que ranura esta la memoria
+C 0x01A3 Cada ranura guarda su valor
+C 0x01A7 SLTTBL: el registro de subranuras guardado por la BIOS
+C 0x01A8 La secundaria, en su sitio
+C 0x01AC Primaria y secundaria juntas
+C 0x01AD el bit 7 dice que lleva subranura
+C 0x01AF Se apunta en que ranura esta la memoria
+C 0x01B3 solo la ranura primaria
+C 0x01B6 La ranura de la BIOS
+C 0x01BB la BIOS y nuestra RAM, en la misma primaria?
+C 0x01BC 0, no es la misma
+C 0x01BE prepara_ranura_bios: 1 si es la misma que la de la BIOS
+C 0x01C0 1, si que lo es
+C 0x01C1 0xC019 si es la misma ranura que la de la BIOS
+C 0x01C4 la ranura de la RAM
+C 0x01C6 Pagina 1
+C 0x01C8 BIOS ENASLT - Switches to specified slot and page definitively | ENASLT: la misma memoria, en la pagina 1
+C 0x01CB mira_puertos: Los puertos del VDP, que estan escritos en la BIOS
+C 0x01CF busca_chips: MSX-AUDIO, MSX-MUSIC o nada
+C 0x01D5 se guarda tambien su contrario, con el bit 6 cambiado
+C 0x01DC prepara_chip: Bit 0 de A: apuntar las tablas de datos; con el bit 1, las que traiga HL
+C 0x01E1 los sonidos del sistema
+C 0x01E5 El puerto del VDP
+C 0x01E9 El de los registros
+C 0x01EA registro 0 del VDP...
+C 0x01ED R#17: por que registro se empieza
+C 0x01F3 ...R0 = 0Ah: SCREEN 7
+C 0x01F7 R#0
+C 0x01FA R1 = A2h: pantalla apagada pero con interrupcion
+C 0x01FE R#1
+C 0x0201 R2 = 1Fh: la pagina visible es la 0
+C 0x0205 R#2: la pagina 0
+C 0x020A R5 en adelante
+C 0x020E R#17: por que registro se empieza
+C 0x0214 tabla de sprites
+C 0x0218 R#6: los dibujos de los sprites
+C 0x021D R#7: el borde, de color 0
+C 0x0220 0xF3E6 copia de R#7
+C 0x0223 R#8
+C 0x0226 R8 con el bit 1: sin sprites
+C 0x022A 0xFFE7 copia de R#8
+C 0x022D R#9
+C 0x0230 R9 sin el bit 7: 192 lineas
+C 0x0234 0xFFE8 copia de R#9
+C 0x0237 R10 a cero
+C 0x0238 R#10: los colores, bits altos
+C 0x023A 0xFFE9 copia de R#10
+C 0x023D R11 a cero
+C 0x023E R#11
+C 0x0240 Y su copia
+C 0x0243 Todo listo
+C 0x0245 pon_modo: Una de las siete pantallas del sistema
+C 0x0249 0xC028 lo deprisa que sale el texto
+C 0x024C 0xC020 si la BIOS esta puesta
+C 0x0251 0xC00F donde se escribe
+C 0x0257 velocidad del texto
+C 0x025C color del texto: todos los bits, el 15
+C 0x025E 0xC011 el color del texto
+C 0x0261 pon_letras: Las letras del sistema, y sin efectos
+C 0x0264 paleta_sistema: Los dieciseis colores de fabrica
+C 0x0268 registro de direccion baja del chip de kanji
+C 0x026A los puertos 0xD8 y 0xD9 son los del kanji
+C 0x026C y la alta: caracter 0x80
+C 0x0271 los 8 bytes que devolveria
+C 0x0278 uno distinto y no hay chip
+C 0x0279 mira_chip_kanji_no: No
+C 0x027C mira_chip_kanji: ¿Contesta la ROM de kanji?
+C 0x027E es la ROM de kanji
+C 0x0280 mira_chip_kanji_pon: Lo apunta
+C 0x0283 0xC014 que chip de sonido hay
+C 0x0286 0xC015 si la letra de kanji es de verdad
+C 0x0293 El puente, tal como viene en el disco
+C 0x0299 Trece bytes
+C 0x029E El gancho de cada cuadro
+C 0x02A1 y detras, el gancho viejo
+C 0x02A6 un `jp`
+C 0x02A8 Pone un salto: 0xC3
+C 0x02AC El puente
+C 0x02AF Ahi salta el gancho
+C 0x02B4 Al que habia antes
+C 0x02B7 Ahi salta el gancho
+C 0x02BC mira_audio: Pregunta a la BIOS ampliada por el MSX-AUDIO
+C 0x02BF no hay MSX-AUDIO
+C 0x02C2 con MSX-AUDIO
+C 0x02C5 mira_music: Busca las letras "APRL" y "OPLL" en todas las ranuras
+C 0x02C8 tampoco hay MSX-MUSIC
+C 0x02CB con MSX-MUSIC
+C 0x02CE Se recupera lo guardado
+C 0x02CF 0: solo el PSG
+C 0x02D1 las ocho letras, para el de dentro del ordenador
+C 0x02D8 Ocho letras
+C 0x02DA mira_ranuras: Las cuatro, con sus subranuras
+C 0x02DD Sin acarreo: encontrado
+C 0x02E0 es el
+C 0x02E1 solo las cuatro ultimas, para un cartucho
+C 0x02E5 El que lleva el ordenador dentro
+C 0x02E8 Solo cuatro letras
+C 0x02EA mira_ranuras: Las cuatro, con sus subranuras
+C 0x02ED Con acarreo: el de dentro
+C 0x02EF tampoco
+C 0x02F0 enciende el FM
+C 0x02F3 Una sola vuelta
+C 0x02F5 BIOS WRSLT - Writes a value to an address in another slot
+C 0x02F8 Distinto de cero: no hay
+C 0x02FC las ranuras, si llevan otras dentro
+C 0x02FF Desde la ranura 0
+C 0x0301 lleva subranuras
+C 0x0302 ¿Dividida en cuatro?
+C 0x0303 esta ampliada
+C 0x0306 La ranura
+C 0x0307 compara_letras: B letras de HL con las de IX
+C 0x030A es ahi
+C 0x030B mira_otra: La siguiente
+C 0x030D la 0
+C 0x030E la primera de dentro
+C 0x0310 compara_letras: B letras de HL con las de IX
+C 0x0313 Encontrado en la subranura 0
+C 0x0314 la 1
+C 0x0315 subranura 1
+C 0x0317 la segunda
+C 0x031A En la 1
+C 0x031B la 2
+C 0x031C subranura 2
+C 0x031E la tercera
+C 0x0321 En la 2
+C 0x0322 la 3
+C 0x0323 subranura 3
+C 0x0325 la cuarta
+C 0x0328 En la 3
+C 0x032A La siguiente ranura
+C 0x032C cuatro
+C 0x032E mira_ranura: Una
+C 0x0330 Ninguna: no hay
+C 0x0337 La letra que se busca
+C 0x0338 Se guarda, que leer otra ranura lo toca todo
+C 0x0339 BIOS RDSLT - Reads the value of an address in another slot
+C 0x033D de donde, X
+C 0x0340 no es
+C 0x0342 La siguiente de alla
+C 0x0343 Y la siguiente de aqui
+C 0x0346 las que sean
+C 0x034D Z si eran las letras
+C 0x0356 si hay gancho de ampliaciones
+C 0x0359 ¿hay BIOS ampliada?
+C 0x035C sin BIOS ampliada, no
+C 0x035D gancho de la interrupcion
+C 0x0360 los ganchos, a `ret` mientras tanto
+C 0x0363 `ret` en los dos sitios que tocan las interrupciones
+C 0x0364 la interrupcion, mientras, en nada
+C 0x0366 gancho de la interrupcion
+C 0x0369 Se quita el gancho mientras se pregunta
+C 0x036C sitio para lo que conteste
+C 0x036F en que pagina esta la pila
+C 0x0372 la direccion de la pila
+C 0x0374 en que ventana cae
+C 0x0375 los dos bits altos
+C 0x037A y en que ranura
+C 0x037D a su sitio
+C 0x037E audio_primaria_ya: Esa
+C 0x0381 media vuelta por ranura
+C 0x0383 audio_primaria: Que ranura hay
+C 0x0385 la ranura de la ventana
+C 0x038A las ranuras, si llevan otras dentro
+C 0x038F bit 7: lleva subranuras
+C 0x0391 bit 7: ampliada
+C 0x0393 cuatro mas alla, cual hay
+C 0x0397 la copia del registro de subranuras
+C 0x0398 a su sitio
+C 0x0399 audio_secundaria_ya: Esa
+C 0x039E audio_secundaria: Y que subranura
+C 0x03A2 ya es la ranura entera
+C 0x03A4 Subranura y ranura, juntas
+C 0x03A8 aparato 10, funcion 0
+C 0x03AA dispositivo MSX-AUDIO
+C 0x03AC EXTBIO
+C 0x03B0 si ha dejado algo en la tabla, es que hay
+C 0x03B2 ¿ha escrito algo?
+C 0x03B7 los ganchos, como estaban
+C 0x03B8 gancho de la interrupcion
+C 0x03BC El gancho, como estaba
+C 0x03BF con acarreo si no ha escrito nada
+C 0x03C3 apagada: el relleno va mas deprisa
+C 0x03C6 espera_vdp: Hasta que acabe la copia
+C 0x03CA 0xC017 el puerto de escribir en el VDP
+C 0x03CF sin desplazamiento vertical
+C 0x03D5 registro 23
+C 0x03D9 registro 36, el X del destino...
+C 0x03DD ...y los siguientes seguidos, por el 17
+C 0x03E4 X = 0
+C 0x03F8 alto 0x200: las dos paginas
+C 0x03FD el color pedido en D
+C 0x0402 HMMV: rellenar
+C 0x0406 no se enciende hasta que el VDP acabe
+C 0x0409 enciende: Pantalla encendida
+C 0x040C 0xC014 que chip de sonido hay
+C 0x0410 escribe_doble: Sin ROM de kanji: letras de 16 puntos
+C 0x0413 0xC00F donde se escribe
+C 0x0417 la columna, por cuatro
+C 0x041E letras de 8 puntos?
+C 0x0420 escribe_ancho: Segun la pantalla
+C 0x0423 por seis: media letra
+C 0x0425 escribe_fila: Y la fila
+C 0x042A escribe_fila: Y la fila
+C 0x042C o por tres
+C 0x042E 0xC028 lo deprisa que sale el texto
+C 0x0432 la fila por el alto de linea
+C 0x0434 multiplicar sumando
+C 0x0435 escribe_fila_suma: Tantas lineas por renglon
+C 0x0439 mas lo corrida que este la pantalla
+C 0x0440 un cero: el final
+C 0x0442 0x0D: linea nueva
+C 0x0444 escribe_linea_nueva: 0x0D
+C 0x0449 escribe_mira: ¿Un kanji?
+C 0x044B de 0x10 a 0x1F, el color
+C 0x044D escribe_mira: ¿Un kanji?
+C 0x0457 0xC011 el color del texto
+C 0x045A escribe_byte: Que letra toca
+C 0x045C 0x81 a 0x9F y 0xE0 en adelante
+C 0x045E escribe_letra: Uno solo
+C 0x0463 escribe_kanji: Dos bytes
+C 0x0467 escribe_letra: Uno solo
+C 0x0470 kanji: Un kanji de la ROM: de su codigo, su direccion
+C 0x0473 0xC00F donde se escribe
+C 0x0477 escribe_sigue: Mira si se sale por la derecha
+C 0x047B letra_estrecha: Una letra de 8 x 8
+C 0x047E 0xC00F donde se escribe
+C 0x0487 escribe_cursor: Apunta por donde va
+C 0x048C escribe_salta: Renglon nuevo
+C 0x0491 escribe_salta: Renglon nuevo
+C 0x0498 escribe_salta: Renglon nuevo
+C 0x049C escribe_cursor: Apunta por donde va
+C 0x04A3 residente_renglon: Y tras cada renglon
+C 0x04A6 0xC00F donde se escribe
+C 0x04AA residente_letra: Se llama tras cada letra; aqui no hace nada
+C 0x04AF 0x0584 Cuando el renglon lleva letras altas
+C 0x04B2 escribe_otra: Donde cae la letra
+C 0x04B6 0xC00F donde se escribe
+C 0x04BD escribe_linea_nueva_2: Al principio del renglon
+C 0x04BF 0x0584 Cuando el renglon lleva letras altas
+C 0x04C3 escribe_linea_nueva_3: Lo apunta
+C 0x04CB 0x0584 Cuando el renglon lleva letras altas
+C 0x04CE residente_renglon: Y tras cada renglon
+C 0x04D1 0xC00F donde se escribe
+C 0x04D7 0xC00F donde se escribe
+C 0x04DF 0xC028 lo deprisa que sale el texto
+C 0x04E6 escribe_doble_fila: Tantas lineas por renglon
+C 0x04F2 escribe_doble_fin: Un cero: se acabo
+C 0x04F7 escribe_doble_linea_nueva: 0x0D
+C 0x04FC escribe_doble_mira: ¿Lleva dakuten?
+C 0x0500 escribe_doble_mira: ¿Lleva dakuten?
+C 0x050A 0xC011 el color del texto
+C 0x050D escribe_doble_byte: Que letra toca
+C 0x0513 escribe_doble_dakuten: Los dos puntitos, encima
+C 0x0517 escribe_doble_letra: Una letra
+C 0x0519 salta el dakuten, que ya esta visto
+C 0x051E ocho lineas mas arriba
+C 0x0524 el dakuten, encima de la letra
+C 0x0529 escribe_doble_pon: La pinta
+C 0x052E la letra
+C 0x0531 0xC00F donde se escribe
+C 0x0535 dos columnas por letra
+C 0x053A cabe otra en el renglon?
+C 0x053B escribe_doble_cursor: Apunta por donde va
+C 0x053D se deja pasar una letra mas...
+C 0x0540 escribe_doble_salta: Renglon nuevo
+C 0x0542 ...si es un signo de puntuacion
+C 0x0545 escribe_doble_salta: Renglon nuevo
+C 0x0547 los signos japoneses van de A1h a A5h
+C 0x0549 escribe_doble_cursor: Apunta por donde va
+C 0x054F otro renglon
+C 0x0550 residente_renglon: Y tras cada renglon
+C 0x0553 0xC00F donde se escribe
+C 0x0557 residente_letra: Se llama tras cada letra; aqui no hace nada
+C 0x055C 0x0584 Cuando el renglon lleva letras altas
+C 0x055F escribe_doble_otra: Donde cae
+C 0x0563 0xC00F donde se escribe
+C 0x056A escribe_doble_linea_nueva_2: Al principio del renglon
+C 0x056C 0x0584 Cuando el renglon lleva letras altas
+C 0x0570 escribe_doble_linea_nueva_3: Lo apunta
+C 0x0578 0x0584 Cuando el renglon lleva letras altas
+C 0x057B residente_renglon: Y tras cada renglon
+C 0x057E 0xC00F donde se escribe
+C 0x0586 0xC00F donde se escribe
+C 0x0591 linea_nueva_sube: No hay sitio
+C 0x0593 0xC00F donde se escribe
+C 0x0599 0xC00F donde se escribe
+C 0x059E 0xC017 el puerto de escribir en el VDP
+C 0x05A6 una linea de texto mas abajo
+C 0x05AD R23: el desplazamiento vertical
+C 0x05B1 espera_vdp: Hasta que acabe la copia
+C 0x05B4 0xC017 el puerto de escribir en el VDP
+C 0x05B9 registro 36 y siguientes
+C 0x05BD R#17: por que registro se empieza
+C 0x05C4 X = 0
+C 0x05CC 184 lineas mas abajo: la linea que acaba de entrar
+C 0x05D4 de lado a lado
+C 0x05D9 ocho lineas de alto
+C 0x05E1 de color 0
+C 0x05E6 HMMV
+C 0x05EC espera_vdp: Hasta que acabe la copia
+C 0x05F0 0xC017 el puerto de escribir en el VDP
+C 0x05F5 registro 36 y siguientes
+C 0x05F9 R#17: por que registro se empieza
+C 0x05FF la X por dos: el dibujo es de 256 puntos y la pantalla de 512
+C 0x0603 el acarreo va a la mitad alta
+C 0x0609 la Y
+C 0x060E ancho del dibujo...
+C 0x0610 ...tambien por dos
+C 0x061A alto del dibujo
+C 0x0624 el primer byte ya lleva dos puntos
+C 0x0626 el punto de la izquierda...
+C 0x062D ...repetido en los dos nibbles: un punto se ve doble
+C 0x0635 HMMC: a partir de aqui, byte a byte
+C 0x063C B = ancho y C = alto, en los registros de repuesto
+C 0x0640 0xC017 el puerto de escribir en el VDP
+C 0x0645 registro 44, sin avanzar: todo lo que sigue es dibujo
+C 0x0649 R#17: por que registro se empieza
+C 0x0650 el punto de la derecha
+C 0x0652 por 17: el mismo color en los dos nibbles
+C 0x0659 sale doblado
+C 0x065C quedan puntos en la fila?
+C 0x065E otra fila, con el mismo ancho
+C 0x0660 ultima fila: hecho
+C 0x0662 el siguiente byte del dibujo
+C 0x0665 el punto de la izquierda
+C 0x066F doblado igual que el otro
+C 0x0670 al VDP
+C 0x0673 los bytes salen de dos en dos
+C 0x0675 otra fila
+C 0x067B 0x0691 Los 16 colores del sistema, dos bytes cada uno: rojo y azul, y verde
+C 0x067F el puerto del VDP, que no siempre es el 98h
+C 0x0684 desde el color 0
+C 0x0687 R16: que color se va a escribir
+C 0x068B puerto de la paleta
+C 0x068C 32 bytes: 16 colores
+C 0x06B1 solo hay siete
+C 0x06BC 0x070A Los siete tipos de letra: ancho, columnas y forma
+C 0x06CC 0xC028 lo deprisa que sale el texto
+C 0x06D8 0xC017 el puerto de escribir en el VDP
+C 0x06E1 R#17: por que registro se empieza
+C 0x06E7 0xF3DF copia de R#0
+C 0x06EF pon_modo_8: Las de 256 colores
+C 0x06F1 R0 = 06h: SCREEN 5
+C 0x06F3 pon_modo_pon: R#0, R#1 y R#2
+C 0x06F5 R0 = 0Ah: SCREEN 7
+C 0x06F8 al VDP
+C 0x06FC R1: sin los bits de texto ni de multicolor
+C 0x06FF al VDP
+C 0x0702 R2: se ve la pagina 0
+C 0x0707 borra_pantalla: A oscuras, y de negro
+C 0x0727 0x07D2 Cuenta de errores, velocidad y pasos que quedan
+C 0x0734 0x07D5 El color que se ve
+C 0x0737 separa_colores: Rojo, azul y verde, cada uno en su byte
+C 0x073B 0x0805 Lo que se suma en cada paso
+C 0x073E separa_colores: Rojo, azul y verde, cada uno en su byte
+C 0x0741 0x07D5 El color que se ve
+C 0x0744 0x0805 Lo que se suma en cada paso
+C 0x0749 color de ahora
+C 0x074A color de llegada
+C 0x074B la diferencia...
+C 0x074C ...con su signo...
+C 0x074D ...partida por 16
+C 0x0753 cada paso sumara esto
+C 0x0756 funde_resta: La diferencia de cada color
+C 0x0758 residente_fundido: Y en cada paso de un fundido
+C 0x075B 0x07D2 Cuenta de errores, velocidad y pasos que quedan
+C 0x075E cuenta de errores
+C 0x0761 la velocidad pedida, mas uno
+C 0x0764 al desbordar toca un paso
+C 0x0768 funde_espera: Lo despacio que se haya pedido
+C 0x076A 0x07D5 El color que se ve
+C 0x076D 0x0805 Lo que se suma en cada paso
+C 0x0772 lo que suma cada componente
+C 0x0774 el color de este paso
+C 0x0777 funde_suma: Un color
+C 0x077C 0xC017 el puerto de escribir en el VDP
+C 0x0781 desde el color 0
+C 0x0784 R#16: que color
+C 0x0789 dieciseis colores
+C 0x078B 0x07D5 El color que se ve
+C 0x078E el rojo, en el nibble alto
+C 0x0793 el azul...
+C 0x0798 ...en el bajo
+C 0x079B primer byte del color
+C 0x079E el verde
+C 0x07A5 segundo byte
+C 0x07A8 funde_pon: Al VDP
+C 0x07AE quedan pasos, de 16?
+C 0x07B0 funde_espera: Lo despacio que se haya pedido
+C 0x07B3 dieciseis colores
+C 0x07B5 rojo y azul van juntos en el primer byte
+C 0x07B7 el rojo se queda en el nibble alto: hay 4 bits de decimales
+C 0x07BB y ahora el azul
+C 0x07C0 al nibble alto tambien
+C 0x07C5 segundo byte: el verde
+C 0x07CA al nibble alto
+C 0x07CF separa_color: Uno
+C 0x0847 0x0584 Cuando el renglon lleva letras altas
+C 0x084E BDOS 1Ah
+C 0x0850 el BDOS: el disco
+C 0x0853 la primera lectura, en C400
+C 0x0856 BDOS 2Fh: leer un sector
+C 0x0859 un sector: el 0
+C 0x085B el BDOS: el disco
+C 0x085E fallo de disco?
+C 0x085F con acarreo: no se ha leido
+C 0x0861 la etiqueta, tercer byte en adelante
+C 0x0864 lo que tiene que decir
+C 0x086A letra por letra
+C 0x086B no_es_ds: Otro disco
+C 0x0871 decenas del numero del disco
+C 0x0874 por diez...
+C 0x0878 ...a base de sumas
+C 0x087A mas las unidades
+C 0x087B menos el ASCII del cero
+C 0x087D C = que numero de la coleccion
+C 0x0880 detras, un guion
+C 0x0882 no_es_ds: Otro disco
+C 0x0885 y cual de sus discos
+C 0x0888 B = disco
+C 0x088C A = 0: no es un disco de la coleccion
+C 0x0892 lee_estado: S#2
+C 0x0897 espera_vdp: Hasta que acabe la copia
+C 0x089B 0xC017 el puerto de escribir en el VDP
+C 0x08A4 R#15: que estado se lee
+C 0x08A8 espera_un_poco: Solo pierde tiempo
+C 0x08AD espera_un_poco: Solo pierde tiempo
+C 0x08C1 letras de 6 puntos: hay que juntarlas
+C 0x08C4 24 puntos de ancho
+C 0x08CC 16
+C 0x08D0 12
+C 0x08D6 L bytes que mandar
+C 0x08DA espera_vdp: Hasta que acabe la copia
+C 0x08DF 0xC017 el puerto de escribir en el VDP
+C 0x08E4 registro 36 y siguientes
+C 0x08E8 R#17: por que registro se empieza
+C 0x08EE la X por dos
+C 0x08F2 X
+C 0x08F6 Y
+C 0x08FB ancho
+C 0x0901 H = 0 si es una letra de 8 lineas
+C 0x0905 8 lineas
+C 0x0910 16 lineas
+C 0x0918 8 lineas
+C 0x091C 12 lineas
+C 0x091E alto
+C 0x0923 el dibujo ya coloreado
+C 0x0928 el primer byte va con la orden
+C 0x092C HMMC
+C 0x0930 0xC016 el puerto de leer del VDP
+C 0x0935 registro 44, sin avanzar
+C 0x0939 R#17: por que registro se empieza
+C 0x0941 ese primero ya fue
+C 0x0944 el resto, uno a uno
+C 0x0957 Sin interrupciones mientras se cambia
+C 0x0958 Se apunta que la BIOS esta puesta
+C 0x095A 0xC020 si la BIOS esta puesta
+C 0x095D ¿La ranura de la BIOS esta dividida?
+C 0x0960 EXPTBL de la ranura 0: donde esta la BIOS
+C 0x0961 su ranura primaria
+C 0x0966 La tabla de ranuras divididas
+C 0x096A El registro de ranuras, en el puerto 0xA8
+C 0x096C que hay puesto ahora
+C 0x096F la primaria de la pagina 0
+C 0x0971 ¿Ya estaba puesta?
+C 0x0972 pon_bios_secundaria: Solo cambia la subranura
+C 0x0974 esta dividida la ranura de la BIOS?
+C 0x0976 pon_bios_primaria: Y su ranura primaria
+C 0x097C la primaria, a los bits de la pagina 3
+C 0x097E La ranura, en los dos bits de la pagina 3
+C 0x0981 Se cambia solo la pagina 3
+C 0x0986 se pone un momento en la pagina 3
+C 0x0988 subranura de la pagina 0...
+C 0x098C Los bits de la subranura
+C 0x0990 ...la de la BIOS
+C 0x0991 La subranura, para la pagina 0
+C 0x0994 y la pagina 3 vuelve a ser la RAM
+C 0x0996 apuntado en SLTTBL
+C 0x0998 Solo la pagina 0
+C 0x099C solo cambia la pagina 0
+C 0x099E Se junta con lo de las otras paginas
+C 0x099F lo hace el residente: esta pagina desaparece
+C 0x09A2 la subranura de la BIOS
+C 0x09A5 La subranura
+C 0x09AC SLTTBL: lo puesto ahora
+C 0x09AE la de la pagina 0
+C 0x09B0 ya esta: nada que hacer
+C 0x09B1 No esta dividida: ya esta
+C 0x09B3 solo la pagina 0
+C 0x09B5 Y se pone
+C 0x09B6 tambien desde el residente
+C 0x09B9 lee_mandos: El teclado y los dos mandos
+C 0x09BC 0xC024 las teclas y los botones, sin apretar a 1
+C 0x09C2 arriba
+C 0x09C4 mandos_abajo: Sigue
+C 0x09C7 abajo
+C 0x09C9 mandos_izquierda: Sigue
+C 0x09CE mandos_derecha: Sigue
+C 0x09D4 mandos_pon: Lo apunta
+C 0x09D8 0xC025 la direccion: 1 izquierda, 3 abajo, 4 quieto, 5 arriba, 7 derecha
+C 0x09DD 0xC025 la direccion: 1 izquierda, 3 abajo, 4 quieto, 5 arriba, 7 derecha
+C 0x09E4 repite_espera: Aun no toca
+C 0x09F2 repite_ya: Toca
+C 0x09F7 0xC025 la direccion: 1 izquierda, 3 abajo, 4 quieto, 5 arriba, 7 derecha
+C 0x09FE 0xF3E0 copia de R#1
+C 0x0A06 pon_registro: El registro B del VDP, y su copia
+C 0x0A09 0xF3E0 copia de R#1
+C 0x0A11 0xC017 el puerto de escribir en el VDP
+C 0x0A24 pon_registro_alto: Del 8 en adelante la copia esta en otro sitio
+C 0x0A26 0xF3DF copia de R#0
+C 0x0A29 pon_registro_copia: La guarda
+C 0x0A2E donde se guarda lo que hay en cada registro
+C 0x0A36 DE es la posicion y hace falta luego
+C 0x0A3B doce filas
+C 0x0A3E doce bytes por fila; C = lo que sobra del anterior
+C 0x0A41 cuatro bits que vienen de la izquierda
+C 0x0A45 medio byte pasa al siguiente
+C 0x0A51 lo que queda en este
+C 0x0A53 dos juntos: el punto se hace mas ancho
+C 0x0A54 con lo que sobro del de antes
+C 0x0A57 y lo que sobra de este
+C 0x0A58 a_ocho_puntos_byte: Un byte
+C 0x0A5B a_ocho_puntos_fila: Una fila
+C 0x0A60 0xC017 el puerto de escribir en el VDP
+C 0x0A65 registro de estado 1...
+C 0x0A69 R#15: que estado se lee
+C 0x0A6E ...que lleva el numero de chip
+C 0x0A73 vuelve al registro de estado 0
+C 0x0A7A los cinco bits del chip
+C 0x0A7C 2 = V9958, el del MSX2+
+C 0x0A7E ese ya ensena YJK: no se toca
+C 0x0A88 vram_lee: Prepara el VDP para leer de HL
+C 0x0A8C 0x0B79 Los cuatro bytes que se estan pasando
+C 0x0A8F cuatro bytes: cuatro puntos con un solo color
+C 0x0A95 se escribe encima de donde se leyo
+C 0x0A98 yjk_color: Saca J y K
+C 0x0A9C el grupo siguiente
+C 0x0AA1 quedan?
+C 0x0AA4 yjk_cuatro: Cuatro puntos, que comparten color
+C 0x0AA7 0x0B79 Los cuatro bytes que se estan pasando
+C 0x0AAC los tres bits de abajo de K
+C 0x0AB1 tres a la izquierda
+C 0x0AB6 K, de 6 bits
+C 0x0AB7 el bit 5 es el signo
+C 0x0AB9 yjk_color_k: Con su signo
+C 0x0ABB negativo: se extiende a 8 bits
+C 0x0ABD C = K
+C 0x0AC0 ahora J, del tercer byte...
+C 0x0AC8 ...y del cuarto
+C 0x0ACA J, de 6 bits
+C 0x0ACB y su signo
+C 0x0ACD yjk_verde: Y de los dos, el azul
+C 0x0AD1 B = J
+C 0x0AD3 K partido por 4
+C 0x0AD8 J partido por 2
+C 0x0ADB el azul resta los dos
+C 0x0AE0 los cuatro puntos del grupo
+C 0x0AE2 0xC017 el puerto de escribir en el VDP
+C 0x0AE7 el brillo de este punto...
+C 0x0AEC ...en los cinco bits de arriba
+C 0x0AEF un cuarto del brillo
+C 0x0AF3 azul = 5/4 del brillo...
+C 0x0AF4 ...menos J/2 y K/4
+C 0x0AF8 negativo: sin signo siempre pasa de 32
+C 0x0AFC por debajo de cero: cero
+C 0x0B03 por encima de 31: 31
+C 0x0B08 del azul caben dos bits
+C 0x0B0E rojo = brillo + J
+C 0x0B0F positivo o negativo segun el rango
+C 0x0B16 se queda en cero
+C 0x0B19 cabe en cinco bits?
+C 0x0B1D o en 31
+C 0x0B1F tres bits de rojo, ya en su sitio
+C 0x0B22 junto al azul
+C 0x0B26 verde = brillo + K
+C 0x0B2E en cero
+C 0x0B35 o en 31
+C 0x0B37 al sitio del verde...
+C 0x0B3A ...los tres bits de arriba
+C 0x0B3E el punto en SCREEN 8, donde estaba el YJK
+C 0x0B40 yjk_punto: Un punto
+C 0x0B44 el puerto del VDP
+C 0x0B49 los dos bits altos, a R#14
+C 0x0B4A los dos bits de arriba de la direccion...
+C 0x0B4E ...van al registro 14
+C 0x0B50 R#14: los bits altos de la direccion
+C 0x0B54 direccion baja
+C 0x0B57 la alta, seis bits...
+C 0x0B59 ...con el bit 6: escribir
+C 0x0B60 el puerto de leer
+C 0x0B66 los dos bits de arriba
+C 0x0B6C R#14: los bits altos de la direccion
+C 0x0B70 direccion baja
+C 0x0B73 sin el bit 6: leer
+C 0x0B7D prepara_pantalla: Letras, pantalla y colores del sistema
+C 0x0B81 quita_musica: Repone la interrupcion que habia
+C 0x0B96 BIOS ENASLT - Switches to specified slot and page definitively
+C 0x0B99 enciende_sistema: Prepara la memoria y los chips, y al juego del modulo 4
+C 0x0B9F diez bytes: los dos ganchos
+C 0x0BA5 Diez bytes: los dos ganchos
+C 0x0BAA es codigo Shift-JIS o JIS?
+C 0x0BAC kanji_direccion: Por donde pedirlo
+C 0x0BAE primera mitad del juego de letras?
+C 0x0BB2 dos filas JIS por cada primer byte
+C 0x0BB8 segunda mitad: E0h en adelante
+C 0x0BBE el segundo byte dice cual de las dos
+C 0x0BC2 la fila par
+C 0x0BC6 kanji_direccion: Por donde pedirlo
+C 0x0BC8 la impar
+C 0x0BCB el 7Fh no se usa en Shift-JIS
+C 0x0BCD kanji_direccion: Por donde pedirlo
+C 0x0BCF se salta
+C 0x0BD0 resta 2020h: fila y columna desde cero
+C 0x0BD6 fila por 3...
+C 0x0BDB ...por 32: 96 letras cada una
+C 0x0BE3 mas la columna
+C 0x0BE4 de la 15 en adelante empiezan los kanji
+C 0x0BE8 y en el chip hay un hueco menos: 0x200 atras
+C 0x0BED por 4: seis bits en cada puerto
+C 0x0BF5 direccion baja
+C 0x0BF8 y alta: el chip ya sabe que letra
+C 0x0BFE 0xC011 el color del texto
+C 0x0C01 el color
+C 0x0C02 dos mitades: arriba y abajo
+C 0x0C1B D dice que filas se juntan con la siguiente
+C 0x0C1D 6 filas por mitad: 16 lineas caben en 12
+C 0x0C22 cuatro parejas de filas
+C 0x0C24 4 filas por mitad: 16 en 8
+C 0x0C29 sin juntar filas
+C 0x0C2B 16 lineas
+C 0x0C2D 0x0DBA Filas de la letra y los dos saltos entre cuartos
+C 0x0C31 cuantas filas
+C 0x0C37 por 8 bytes de fila
+C 0x0C3A para volver arriba, a la mitad derecha
+C 0x0C40 y para saltar a la mitad de abajo
+C 0x0C4B dos cuartos: izquierda y derecha
+C 0x0C4E que filas van juntas
+C 0x0C50 0x0DBA Filas de la letra y los dos saltos entre cuartos
+C 0x0C54 cuatro bytes: ocho puntos
+C 0x0C56 una fila de la letra
+C 0x0C59 esta se junta?
+C 0x0C5F la siguiente encima
+C 0x0C62 a puntos de color
+C 0x0C68 salta la otra mitad de la fila
+C 0x0C71 al cuarto de la derecha
+C 0x0C7A a la mitad de abajo
+C 0x0C7F y a la pantalla
+C 0x0C8E 12 lineas
+C 0x0C95 8 lineas
+C 0x0C9A ninguna fila junta con otra
+C 0x0C9C las 16 lineas
+C 0x0C9E 0x0DBA Filas de la letra y los dos saltos entre cuartos
+C 0x0CA2 cuantas filas por mitad
+C 0x0CA8 por 6 bytes de fila
+C 0x0CB2 en negativo, para volver atras
+C 0x0CC0 izquierda y derecha
+C 0x0CC5 0x0DBA Filas de la letra y los dos saltos entre cuartos
+C 0x0CC9 una fila de la letra
+C 0x0CCC esta se junta?
+C 0x0CD4 con la siguiente encima
+C 0x0CDD tabla: 8 puntos en 6
+C 0x0CE1 tres bytes: seis puntos
+C 0x0CE3 puntos_kanji: Un byte de la ROM, a puntos de color
+C 0x0CE9 salta la otra mitad de la fila
+C 0x0CF2 al cuarto de la derecha
+C 0x0CFB a la mitad de abajo
+C 0x0D00 manda_dibujo: Lo pintado en la memoria, a la pantalla, punto a punto
+C 0x0D0F 12 lineas
+C 0x0D16 8 lineas
+C 0x0D1D 16 lineas
+C 0x0D1F 0x0DBA Filas de la letra y los dos saltos entre cuartos
+C 0x0D22 aqui las filas van de 12 bytes
+C 0x0D24 cuantas
+C 0x0D2A por 12
+C 0x0D34 en negativo
+C 0x0D3B por seis
+C 0x0D47 0x0DBA Filas de la letra y los dos saltos entre cuartos
+C 0x0D4B una fila de la letra
+C 0x0D4E esta se junta?
+C 0x0D56 con la siguiente encima
+C 0x0D5A los cuatro puntos de la izquierda
+C 0x0D66 cada cuatro, a seis
+C 0x0D6A tres bytes
+C 0x0D6C puntos_kanji: Un byte de la ROM, a puntos de color
+C 0x0D72 los cuatro de la derecha
+C 0x0D80 puntos_kanji: Un byte de la ROM, a puntos de color
+C 0x0D83 salta la otra mitad de la fila
+C 0x0D8F al cuarto de la derecha
+C 0x0D98 a la mitad de abajo
+C 0x0D9D manda_dibujo: Lo pintado en la memoria, a la pantalla, punto a punto
+C 0x0DA5 dos puntos de cada vez
+C 0x0DAB 0x094A Dos puntos de la letra, en un byte de pantalla
+C 0x0DAE el byte que pinta esos dos
+C 0x0DB2 con el color
+C 0x0DB6 al dibujo que se mandara
+C 0x0DB7 puntos_kanji: Un byte de la ROM, a puntos de color
+C 0x0DC3 la letra por 8 bytes
+C 0x0DCE 0xC011 el color del texto
+C 0x0DD3 ocho lineas
+C 0x0DD8 cuatro parejas de puntos
+C 0x0DDE los dos de la izquierda
+C 0x0DE4 0x094A Dos puntos de la letra, en un byte de pantalla
+C 0x0DE9 su byte
+C 0x0DEB con el color del texto
+C 0x0DEF letra_estrecha_par: Dos puntos
+C 0x0DF2 letra_estrecha_fila: Una fila
+C 0x0DF5 ocho puntos de ancho
+C 0x0DF7 32 bytes, y H = 0: 8 lineas
+C 0x0E06 la letra por 8 bytes
+C 0x0E11 0xC011 el color del texto
+C 0x0E16 ocho lineas
+C 0x0E1B un byte por punto
+C 0x0E21 el punto de la izquierda
+C 0x0E24 0x0E3D Un punto en un byte entero: apagado y encendido
+C 0x0E29 apagado o encendido: un byte entero
+C 0x0E2B con el color del texto
+C 0x0E2F letra_ancha_punto: Un punto
+C 0x0E32 letra_ancha_fila: Una fila
+C 0x0E35 dieciseis puntos de ancho
+C 0x0E37 64 bytes, y H = 0: 8 lineas
+C 0x0E40 El modulo puesto
+C 0x0E43 Mas lo que pida A
+C 0x0E44 no hay modulos mas alla del 45
+C 0x0E46 no_hay_modulo: Se salio del disco
+C 0x0E49 Cero no vale: es el arranque
+C 0x0E4A carga_apunta: Apunta por cual va
+C 0x0E4D 0xFF: no hay tal modulo
+C 0x0E50 Se apunta como puesto
+C 0x0E53 lee_modulo: El modulo A: 32 sectores en 0x8000
+C 0x0E56 ¿Ha fallado el disco?
+C 0x0E58 se leyo en 8000...
+C 0x0E5B ...y se copia a 4000
+C 0x0E5E 16 KB
+C 0x0E5F 16 KB
+C 0x0E62 A = 0: bien
+C 0x0E65 El modulo puesto
+C 0x0E69 Mas lo que pida A
+C 0x0E6A Hay 45: del 0 al 44
+C 0x0E6C enciende_sistema: Prepara la memoria y los chips, y al juego del modulo 4
+C 0x0E6F Cero no vale: es el arranque
+C 0x0E70 enciende_sistema: Prepara la memoria y los chips, y al juego del modulo 4
+C 0x0E73 Se apunta un momento
+C 0x0E76 lee_modulo: El modulo A: 32 sectores en 0x8000
+C 0x0E7B Y se deja el que estaba
+C 0x0E81 Lo mismo que la de arriba. Nadie la llama
+C 0x0E86 Hay 45: del 0 al 44
+C 0x0E88 enciende_sistema: Prepara la memoria y los chips, y al juego del modulo 4
+C 0x0E8B Cero no vale
+C 0x0E8C enciende_sistema: Prepara la memoria y los chips, y al juego del modulo 4
+C 0x0E8F Se apunta un momento
+C 0x0E92 lee_modulo: El modulo A: 32 sectores en 0x8000
+C 0x0E96 Y se deja el que estaba
+C 0x0E99 Todo bien
+C 0x0E9B el modulo N empieza en el sector N x 32
+C 0x0E9C Por 32: los sectores de un modulo
+C 0x0EA3 Se apunta el primer sector
+C 0x0EA6 quita la musica mientras lee
+C 0x0EA9 BDOS 1Ah
+C 0x0EAE Se le dice al disco
+C 0x0EB1 el sector
+C 0x0EB5 32 sectores: 16 KB
+C 0x0EB8 BDOS 2Fh
+C 0x0EBA El BDOS lee sectores sueltos
+C 0x0EBD ¿Error?
+C 0x0EBE si falla, otra vez, para siempre
+C 0x0EC1 BDOS 0Dh
+C 0x0EC3 Si falla, se le vuelve a preparar y se intenta otra vez
+C 0x0EC8 0xC023 el modulo que esta puesto
+C 0x0ED1 una "A"
+C 0x0ED3 arranca_cartucho: Empieza por "A": es un cartucho pasado a disco
+C 0x0ED6 arranca_codigo: Es programa: salta a 0x4000
+C 0x0ED8 0xC023 el modulo que esta puesto
+C 0x0EDE 0xC023 el modulo que esta puesto
+C 0x0EE2 lee_modulo: El modulo A: 32 sectores en 0x8000
+C 0x0EE5 prepara_pantalla: Letras, pantalla y colores del sistema
+C 0x0EEF pon_bios: La BIOS, en la pagina 0
+C 0x0EFB arranca_cartucho_2: Salta a donde diga su cabecera
+C 0x0EFE arranca_codigo: Es programa: salta a 0x4000
+C 0x0F00 0xC023 el modulo que esta puesto
+C 0x0F04 lee_modulo: El modulo A: 32 sectores en 0x8000
+C 0x0F07 prepara_pantalla: Letras, pantalla y colores del sistema
+C 0x0F0E 0xFD9F el gancho de cada cuadro
+C 0x0F1D pon_bios: La BIOS, en la pagina 0
+C 0x0F21 pon_letras: Las letras del sistema, y sin efectos
+C 0x0F26 pon_modo: Una de las siete pantallas del sistema
+C 0x0F2B 0xC011 el color del texto
+C 0x0F2E paleta_sistema: Los dieciseis colores de fabrica
+C 0x0F31 guarda_los_del_principio: Los del principio
+C 0x0F34 0xC017 el puerto de escribir en el VDP
+C 0x0F3A R#0 y otros, a mano
+C 0x0F3E R#14: los bits altos de la direccion
+C 0x0F46 Direcciones de los colores
+C 0x0F53 R#14: los bits altos de la direccion
+C 0x0F57 R#8
+C 0x0F5A Con sprites
+C 0x0F5E 0xFFE7 copia de R#8
+C 0x0F61 R#8, por su numero
+C 0x0F6A 0xFD9F el gancho de cada cuadro
+C 0x0F75 BDOS 1Ah
+C 0x0F77 el BDOS: el disco
+C 0x0F80 BDOS 2Fh
+C 0x0F82 el BDOS: el disco
+C 0x0F90 residente_arranca: LA TABLA DEL RESIDENTE. Empezar de nuevo
+C 0x0F93 lo recien leido
+C 0x0F96 donde vive el sistema
+C 0x0F9E y arranca de nuevo

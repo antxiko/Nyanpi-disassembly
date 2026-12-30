@@ -1,0 +1,836 @@
+L 0x9800 mira_shift_e  USR: ¿SHIFT?
+L 0x9803 prepara_e  USR1: los dibujos y la pantalla
+L 0x9806 juega_e  USR2: la partida
+L 0x9809 prepara  Reparte los dibujos por los tres tercios de SCREEN 4
+L 0x98D2 prepara_colores  Los colores 1 a 14, a negro
+L 0x98E6 juega  Marcador, puntos a cero, cinco vidas y a empezar
+L 0x991B aparece  Los colores suben de cero al suyo
+L 0x9925 aparece_cero  Los 14 colores, a cero
+L 0x9931 aparece_faltan  Cuanto tiene que esperar cada componente para llegar a la vez
+L 0x9962 aparece_paso  Siete pasos
+L 0x996B aparece_paso_996B
+L 0x9978 aparece_paso_9978
+L 0x997C aparece_paso_997C
+L 0x998B aparece_paso_998B
+L 0x998E aparece_paso_998E
+L 0x999E aparece_paso_999E
+L 0x99A1 aparece_paso_99A1
+L 0x99BB desaparece  Los colores bajan hasta cero
+L 0x99C0 desaparece_99C0
+L 0x99C5 desaparece_99C5
+L 0x99CE desaparece_99CE
+L 0x99D6 desaparece_99D6
+L 0x99DE desaparece_99DE
+L 0x99F4 pon_colores  Los colores, al VDP
+L 0x9A0B mira_shift  D400: 0xFF si se aprieta SHIFT
+L 0x9A1E mira_shift_9A1E
+L 0x9A22 lee_direccion  Los cursores o el mando
+L 0x9A37 lee_direccion_9A37
+L 0x9A3E lee_gatillo  Un disparo por cada vez que se aprieta
+L 0x9A51 lee_gatillo_9A51
+L 0x9A5E lee_gatillo_9A5E
+L 0x9A6B gatillo_suelto  Suelto
+L 0x9A76 pon_letra  La letra A en la fila D y la columna E
+L 0x9A98 quita_sprites  Los 32, fuera de la pantalla
+L 0x9A9D quita_sprites_9A9D
+L 0x9AB9 bucle  Un cuadro de la partida
+L 0x9AF4 bucle_9AF4
+L 0x9B0A tocado  Le han dado: cae hasta salirse por abajo
+L 0x9B0C tocado_9B0C
+L 0x9B1B tocado_9B1B
+L 0x9B32 tocado_9B32
+L 0x9B3D pierde_vida  Una vida menos
+L 0x9B5A se_acabo  Sin vidas: GAME OVER
+L 0x9B62 se_acabo_9B62
+L 0x9B95 se_acabo_9B95
+L 0x9B99 pinta_puntos  Los puntos, en cinco cifras
+L 0x9BF2 divide_16  DE entre BC: el cociente en DE y el resto en HL
+L 0x9BF7 divide_16_9BF7
+L 0x9C04 divide_16_9C04
+L 0x9C05 divide_16_9C05
+L 0x9C09 divide_8  L entre C: el cociente en L y el resto en H
+L 0x9C0D divide_8_9C0D
+L 0x9C14 divide_8_9C14
+L 0x9C17 pinta_explosiones  Las dos explosiones
+L 0x9C20 pinta_explosiones_9C20
+L 0x9C3D pinta_explosiones_9C3D
+L 0x9C47 pinta_explosiones_9C47
+L 0x9C52 enemigos  Mueve los enemigos y mira si chocan
+L 0x9C5D enemigos_9C5D
+L 0x9C76 enemigos_9C76
+L 0x9C7B enemigos_9C7B
+L 0x9C87 enemigos_9C87
+L 0x9C8A enemigos_9C8A
+L 0x9CC2 mira_jugador  ¿Toca al jugador?
+L 0x9CEA mira_disparos  ¿Le ha dado algun disparo?
+L 0x9CF0 mira_disparos_9CF0
+L 0x9D30 mira_disparos_9D30
+L 0x9D55 mira_disparos_otro  El otro disparo
+L 0x9D60 pon_explosion  Una explosion, si hay sitio
+L 0x9D69 pon_explosion_9D69
+L 0x9D7D pon_explosion_9D7D
+L 0x9D87 pon_explosion_9D87
+L 0x9D8B sale_enemigo  Vuelve a salir: por la derecha, o por arriba o abajo
+L 0x9DA9 sale_enemigo_9DA9
+L 0x9DC4 sale_enemigo_9DC4
+L 0x9DC9 mueve_disparos  Los disparos, ocho puntos por cuadro
+L 0x9DD2 mueve_disparos_9DD2
+L 0x9DEA mueve_disparos_9DEA
+L 0x9DFD mueve_disparos_9DFD
+L 0x9E07 mueve_disparos_9E07
+L 0x9E12 dispara  Un disparo, si hay sitio
+L 0x9E1F dispara_9E1F
+L 0x9E39 dispara_9E39
+L 0x9E3F mira_trampa  CTRL, S, U y M a la vez: escenario acabado
+L 0x9E60 manda_sprites  Los sprites, a la VRAM
+L 0x9E7E avance  Lo que se lleva andado: la figurita de arriba
+L 0x9E9C avance_9E9C
+L 0x9EA6 avance_9EA6
+L 0x9EC0 jugador  El dibujo y el movimiento del jugador
+L 0x9ED8 jugador_9ED8
+L 0x9EDB jugador_9EDB
+L 0x9F11 va_arriba  Arriba, hasta la linea 32
+L 0x9F1A va_arriba_9F1A
+L 0x9F1C va_arriba_derecha  Arriba y a la derecha
+L 0x9F25 va_arriba_derecha_9F25
+L 0x9F2F va_arriba_derecha_9F2F
+L 0x9F31 va_derecha  A la derecha, hasta 224
+L 0x9F3A va_derecha_9F3A
+L 0x9F3C va_abajo_derecha  Abajo y a la derecha
+L 0x9F45 va_abajo_derecha_9F45
+L 0x9F4F va_abajo_derecha_9F4F
+L 0x9F51 va_abajo  Abajo, hasta 160
+L 0x9F5A va_abajo_9F5A
+L 0x9F5C va_abajo_izquierda  Abajo y a la izquierda
+L 0x9F65 va_abajo_izquierda_9F65
+L 0x9F6C va_abajo_izquierda_9F6C
+L 0x9F6E va_izquierda  A la izquierda
+L 0x9F74 va_izquierda_9F74
+L 0x9F76 va_arriba_izquierda  Arriba y a la izquierda
+L 0x9F7F va_arriba_izquierda_9F7F
+L 0x9F86 va_arriba_izquierda_9F86
+L 0x9F88 jugador_queda  Donde se queda
+L 0x9F8C pinta_jugador  Los seis sprites del jugador
+L 0x9FE9 mueve_decorado  El decorado corre una casilla cada cinco cuadros
+L 0x9FFF mueve_fila  Una fila: la primera casilla pasa a la ultima
+L 0xA048 manda_decorado  El decorado, a la pantalla
+L 0xA06E empieza_escenario  Los dibujos, el decorado, los colores, la musica y los enemigos del escenario
+L 0xA179 salen_enemigos  Los diez enemigos, en sus sitios de salida
+L 0xA17E salen_enemigos_A17E
+L 0xA19F salen_enemigos_A19F
+L 0xA1AA salen_enemigos_A1AA
+L 0xA1AC salen_enemigos_A1AC
+L 0xA1BC salen_enemigos_A1BC
+L 0xA1DC pon_registro  El registro C del VDP
+L 0xA1EB enciende  La pantalla, encendida
+L 0xA1FC apaga  Y apagada
+L 0xA20D vram_escribe  La direccion de la VRAM donde se escribe
+L 0xA232 vram_lee  Para leer
+L 0xA257 llena_vram  BC bytes iguales a la VRAM
+L 0xA263 llena_vram_A263
+L 0xA26F a_la_vram  BC bytes de HL a la VRAM
+L 0xA27D a_la_vram_A27D
+L 0xA28B de_la_vram  BC bytes de la VRAM a DE
+L 0xA298 de_la_vram_A298
+L 0xA2A6 pon_color  Un color: D el numero, A y E lo que vale
+L 0xA2BF boton  El gatillo A: 0, la barra; los demas, un mando
+L 0xA2CE boton_A2CE
+L 0xA2D5 boton_A2D5
+L 0xA2EB boton_A2EB
+L 0xA2ED boton_barra  La barra
+L 0xA2FF direccion  Hacia donde se aprieta: A = 0, el teclado
+L 0xA315 direccion_A315
+L 0xA319 direccion_A319
+L 0xA32B direccion_A32B
+L 0xA331 direccion_A331
+L 0xA335 direccion_teclado  Los cursores
+L 0xA34A direccion_teclado_A34A
+L 0xA350 direccion_teclado_A350
+L 0xA364 fila_teclado  La fila A del teclado
+D 0xA354 0xA35C cursores  Los cuatro cursores apretados, en cada una de las ocho direcciones
+F 0xA354 8
+D 0xA35C 0xA364 mandos  Lo mismo, con el mando
+F 0xA35C 8
+D 0xA36F 0xA417 colores  Los 14 colores de cada uno de los seis escenarios
+F 0xA36F 28
+D 0xA417 0xA497 marcador  Las cuatro filas de arriba, con SCORE, STAGE y SUM
+F 0xA417 32
+D 0xA497 0xA503 nombres  Los nombres de los seis escenarios, en dos renglones de nueve letras
+F 0xA497 9
+D 0xA503 0xA50F dibujos_donde  Donde estan los dibujos de cada escenario, en la VRAM
+F 0xA503 w6
+D 0xA50F 0xA51B decorados_donde  Y sus decorados
+F 0xA50F w6
+D 0xA51B 0xA521 musicas  Que musica lleva cada uno
+F 0xA51B 6
+D 0xA521 0xA527 enemigos_alto  Lo que suben y bajan sus enemigos
+F 0xA521 6
+D 0xA527 0xA52D enemigos_lado  Lo que corren
+F 0xA527 6
+D 0xA52D 0xA533 enemigos_cuantos  Y cuantos son, segun se vaya por el primero o por el sexto
+F 0xA52D 6
+D 0xA533 0xA548 t_game_over  "GAME OVER"
+D 0xA548 0xA55E t_continue  "CONTINUE なし": no hay
+C 0x9800 mira_shift: D400: 0xFF si se aprieta SHIFT
+C 0x9803 prepara: Reparte los dibujos por los tres tercios de SCREEN 4
+C 0x9806 juega: Marcador, puntos a cero, cinco vidas y a empezar
+C 0x980C los puertos del VDP, donde los dice la BIOS
+C 0x980F 0xD684 el puerto de leer datos del VDP
+C 0x9813 0xD685 el puerto de leer el estado del VDP
+C 0x9816 0x0007 el puerto de escribir en el VDP, escrito en la BIOS
+C 0x9819 0xD681 el puerto de datos del VDP
+C 0x981D 0xD682 el puerto de ordenes del VDP
+C 0x9821 sin chasquido de teclas
+C 0x9825 0xF3DB el chasquido de las teclas
+C 0x9828 apaga: Y apagada
+C 0x982B todos los dibujos salen de la pagina de 8000h
+C 0x982F 0xD000 un sitio de paso
+C 0x9832 1 KB de cada vez
+C 0x9835 de_la_vram: BC bytes de la VRAM a DE
+C 0x9838 en los primeros 64 KB de la VRAM
+C 0x9839 0xD000 un sitio de paso
+C 0x983C al primer tercio
+C 0x983F a_la_vram: BC bytes de HL a la VRAM
+C 0x9842 en los primeros 64 KB de la VRAM
+C 0x9843 al segundo
+C 0x9846 a_la_vram: BC bytes de HL a la VRAM
+C 0x9849 en los primeros 64 KB de la VRAM
+C 0x984A al tercero
+C 0x984D primero los dibujos y despues los colores
+C 0x9850 en los primeros 64 KB de la VRAM
+C 0x9851 el segundo KB de dibujos
+C 0x9854 0xD000 un sitio de paso
+C 0x985A de_la_vram: BC bytes de la VRAM a DE
+C 0x985D en los primeros 64 KB de la VRAM
+C 0x985E 0xD000 un sitio de paso
+C 0x9864 a_la_vram: BC bytes de HL a la VRAM
+C 0x9867 en los primeros 64 KB de la VRAM
+C 0x986B a_la_vram: BC bytes de HL a la VRAM
+C 0x986E en los primeros 64 KB de la VRAM
+C 0x9872 a_la_vram: BC bytes de HL a la VRAM
+C 0x9875 en los primeros 64 KB de la VRAM
+C 0x9876 los colores
+C 0x9879 0xD000 un sitio de paso
+C 0x987F de_la_vram: BC bytes de la VRAM a DE
+C 0x9882 en los primeros 64 KB de la VRAM
+C 0x9883 0xD000 un sitio de paso
+C 0x9889 a_la_vram: BC bytes de HL a la VRAM
+C 0x988C en los primeros 64 KB de la VRAM
+C 0x9890 a_la_vram: BC bytes de HL a la VRAM
+C 0x9893 en los primeros 64 KB de la VRAM
+C 0x9897 a_la_vram: BC bytes de HL a la VRAM
+C 0x989A en los primeros 64 KB de la VRAM
+C 0x989B el segundo KB de colores
+C 0x989E 0xD000 un sitio de paso
+C 0x98A4 de_la_vram: BC bytes de la VRAM a DE
+C 0x98A7 en los primeros 64 KB de la VRAM
+C 0x98A8 0xD000 un sitio de paso
+C 0x98AE a_la_vram: BC bytes de HL a la VRAM
+C 0x98B1 en los primeros 64 KB de la VRAM
+C 0x98B5 a_la_vram: BC bytes de HL a la VRAM
+C 0x98B8 las casillas, a cero
+C 0x98BC a_la_vram: BC bytes de HL a la VRAM
+C 0x98BF en los primeros 64 KB de la VRAM
+C 0x98C0 las 768 casillas
+C 0x98C8 llena_vram: BC bytes iguales a la VRAM
+C 0x98CC el color 1
+C 0x98D0 14 colores
+C 0x98D2 pon_color: Un color: D el numero, A y E lo que vale
+C 0x98D6 prepara_colores: Los colores 1 a 14, a negro
+C 0x98DA y el 7 de verde
+C 0x98DC el color 7, blanco: el del marcador
+C 0x98DF enciende: La pantalla, encendida
+C 0x98E9 el marcador, arriba del todo
+C 0x98EA 0xA417 Las cuatro filas de arriba, con SCORE, STAGE y SUM
+C 0x98ED el marcador: SCORE, STAGE y SUM, con el nombre del escenario
+C 0x98F0 cuatro filas
+C 0x98F3 a_la_vram: BC bytes de HL a la VRAM
+C 0x98F6 ningun punto
+C 0x98F9 0xD6EC la puntuacion
+C 0x98FE cinco vidas
+C 0x9902 0xD6B0 el dibujo del jugador
+C 0x9905 0xD6B1 la cuenta del dibujo
+C 0x9908 el decorado, dentro de cinco cuadros
+C 0x990A 0xD6AA los cuadros que faltan para mover el decorado
+C 0x990E el primer escenario
+C 0x9911 empieza_escenario: Los dibujos, el decorado, los colores, la musica y los enemigos del escenario
+C 0x9914 bucle: Un cuadro de la partida
+C 0x9920 28 bytes: dos por color
+C 0x9922 0xD686 los 14 colores que se ven
+C 0x9928 aparece_cero: Los 14 colores, a cero
+C 0x992C 0xD000 un sitio de paso
+C 0x9931 el rojo
+C 0x9934 los bits 4 a 6
+C 0x993B lo que tarda en empezar
+C 0x993D 7 menos lo que vale
+C 0x9940 el color: rojo y azul
+C 0x9943 el azul
+C 0x994B el color: verde
+C 0x9950 el verde
+C 0x995A los 14
+C 0x995B aparece_faltan: Cuanto tiene que esperar cada componente para llegar a la vez
+C 0x9962 0xD686 los 14 colores que se ven
+C 0x9965 0xD000 un sitio de paso
+C 0x996B los pasos que faltan para que empiece a subir
+C 0x996F ¿aun espera?
+C 0x9971 aun no
+C 0x9972 los pasos que faltan para que empiece a subir
+C 0x9979 un punto mas de rojo
+C 0x997E los pasos que faltan para que empiece a subir
+C 0x9985 los pasos que faltan para que empiece a subir
+C 0x998C de azul
+C 0x9991 los pasos que faltan para que empiece a subir
+C 0x9998 los pasos que faltan para que empiece a subir
+C 0x999F de verde
+C 0x99A8 seis cuadros por paso
+C 0x99A9 hasta el cuadro siguiente
+C 0x99AA hasta el cuadro siguiente
+C 0x99AB hasta el cuadro siguiente
+C 0x99AC hasta el cuadro siguiente
+C 0x99AD hasta el cuadro siguiente
+C 0x99AE pon_colores: Los colores, al VDP
+C 0x99B1 siete pasos
+C 0x99B2 aparece_paso: Siete pasos
+C 0x99C0 0xD686 los 14 colores que se ven
+C 0x99C6 ¿queda rojo?
+C 0x99CB un punto menos de rojo
+C 0x99CF ¿azul?
+C 0x99D4 uno menos de azul
+C 0x99D9 ¿verde?
+C 0x99DC uno menos de verde
+C 0x99E3 hasta el cuadro siguiente
+C 0x99E4 hasta el cuadro siguiente
+C 0x99E5 hasta el cuadro siguiente
+C 0x99E6 hasta el cuadro siguiente
+C 0x99E7 hasta el cuadro siguiente
+C 0x99E8 hasta el cuadro siguiente
+C 0x99E9 seis cuadros por paso
+C 0x99F8 R#16: desde el color 1
+C 0x99FA pon_registro: El registro C del VDP
+C 0x99FD 0xD686 los 14 colores que se ven
+C 0x9A00 28 bytes
+C 0x9A02 0xD683 el puerto de los colores
+C 0x9A0E 0xD400 si se aprieta SHIFT, para el BASIC
+C 0x9A11 suelta
+C 0x9A13 la fila 6
+C 0x9A15 fila_teclado: La fila A del teclado
+C 0x9A18 bit 0: SHIFT
+C 0x9A1C apretada
+C 0x9A26 primero el teclado
+C 0x9A2D direccion: Hacia donde se aprieta: A = 0, el teclado
+C 0x9A30 y si no, el mando 1
+C 0x9A37 0xD6AB hacia donde se aprieta
+C 0x9A41 primero la barra
+C 0x9A42 boton: El gatillo A: 0, la barra; los demas, un mando
+C 0x9A46 y si no, el boton del mando 1
+C 0x9A48 boton: El gatillo A: 0, la barra; los demas, un mando
+C 0x9A4E lo mismo con los botones
+C 0x9A52 gatillo_suelto: Suelto
+C 0x9A54 ¿estaba ya apretado?
+C 0x9A56 0xD6AD si el gatillo ya estaba apretado
+C 0x9A5F 0xD6AC si toca disparar
+C 0x9A62 hasta que se suelte
+C 0x9A64 0xD6AD si el gatillo ya estaba apretado
+C 0x9A6C 0xD6AC si toca disparar
+C 0x9A6F 0xD6AD si el gatillo ya estaba apretado
+C 0x9A7C 32 casillas por fila
+C 0x9A89 donde empieza la pantalla
+C 0x9A8A vram_escribe: La direccion de la VRAM donde se escribe
+C 0x9A8D 0xD681 el puerto de datos del VDP
+C 0x9A98 0xD6EE los 32 sprites: Y, X, dibujo y color
+C 0x9A9B 32 sprites
+C 0x9A9D 211: debajo de todo
+C 0x9AA0 y a la izquierda
+C 0x9AAB 0xD6EE los 32 sprites: Y, X, dibujo y color
+C 0x9AB1 los 128 bytes
+C 0x9AB4 en los primeros 64 KB de la VRAM
+C 0x9AB5 a_la_vram: BC bytes de HL a la VRAM
+C 0x9AB9 jugador: El dibujo y el movimiento del jugador
+C 0x9ABC dispara: Un disparo, si hay sitio
+C 0x9ABF mueve_disparos: Los disparos, ocho puntos por cuadro
+C 0x9AC2 enemigos: Mueve los enemigos y mira si chocan
+C 0x9AC5 pinta_explosiones: Las dos explosiones
+C 0x9AC8 mueve_decorado: El decorado corre una casilla cada cinco cuadros
+C 0x9ACB avance: Lo que se lleva andado: la figurita de arriba
+C 0x9ACE mira_trampa: CTRL, S, U y M a la vez: escenario acabado
+C 0x9AD1 hasta el cuadro siguiente
+C 0x9AD2 manda_sprites: Los sprites, a la VRAM
+C 0x9AD5 manda_decorado: El decorado, a la pantalla
+C 0x9AD8 pinta_puntos: Los puntos, en cinco cifras
+C 0x9ADB 0xD6B2 si le han dado
+C 0x9ADE le han dado
+C 0x9ADF tocado: Le han dado: cae hasta salirse por abajo
+C 0x9AE2 0xD76E si se ha acabado el escenario
+C 0x9AE6 bucle: Un cuadro de la partida
+C 0x9AE9 quita_sprites: Los 32, fuera de la pantalla
+C 0x9AEC la musica se va apagando
+C 0x9AF2 256 cuadros
+C 0x9AF4 hasta el cuadro siguiente
+C 0x9AFA 0xD6A8 por que escenario se va
+C 0x9AFE ¿era el ultimo?
+C 0x9B04 empieza_escenario: Los dibujos, el decorado, los colores, la musica y los enemigos del escenario
+C 0x9B07 bucle: Un cuadro de la partida
+C 0x9B0D el ruido de caer
+C 0x9B15 no pasa de 16
+C 0x9B17 cada vez mas deprisa, hasta 16 puntos
+C 0x9B1B 0xD6AE la X del jugador
+C 0x9B22 0xD6AE la X del jugador
+C 0x9B26 D3h: fuera de la pantalla
+C 0x9B28 ¿ya se ha salido?
+C 0x9B2C pinta_jugador: Los seis sprites del jugador
+C 0x9B30 cuatro cuadros por paso
+C 0x9B32 hasta el cuadro siguiente
+C 0x9B36 manda_sprites: Los sprites, a la VRAM
+C 0x9B3D quita_sprites: Los 32, fuera de la pantalla
+C 0x9B40 0xD6A9 las vidas
+C 0x9B44 0xD6A9 las vidas
+C 0x9B48 lo escribe en el marcador
+C 0x9B4A en la fila 2, columna 29
+C 0x9B4D pon_letra: La letra A en la fila D y la columna E
+C 0x9B51 se_acabo: Sin vidas: GAME OVER
+C 0x9B54 enemigos nuevos
+C 0x9B57 bucle: Un cuadro de la partida
+C 0x9B5A desaparece: Los colores bajan hasta cero
+C 0x9B60 cien cuadros
+C 0x9B62 cien cuadros
+C 0x9B68 borra la pantalla
+C 0x9B6B 20 filas
+C 0x9B70 en los primeros 64 KB de la VRAM
+C 0x9B71 llena_vram: BC bytes iguales a la VRAM
+C 0x9B74 "GAME OVER"
+C 0x9B77 en medio de la pantalla
+C 0x9B7D en los primeros 64 KB de la VRAM
+C 0x9B7E a_la_vram: BC bytes de HL a la VRAM
+C 0x9B81 "CONTINUE なし": no hay
+C 0x9B84 "CONTINUE"
+C 0x9B87 22 letras
+C 0x9B8A en los primeros 64 KB de la VRAM
+C 0x9B8B a_la_vram: BC bytes de HL a la VRAM
+C 0x9B8E el 23
+C 0x9B90 el ruido del final
+C 0x9B93 y otros 256 cuadros
+C 0x9B95 hasta el cuadro siguiente
+C 0x9B99 0xD6EC la puntuacion
+C 0x9B9D las decenas de millar
+C 0x9BA0 divide_16: DE entre BC: el cociente en DE y el resto en HL
+C 0x9BA4 de numero a cifra
+C 0x9BA6 0xD000 un sitio de paso
+C 0x9BAA los millares
+C 0x9BAD divide_16: DE entre BC: el cociente en DE y el resto en HL
+C 0x9BB1 de numero a cifra
+C 0x9BB3 0xD001 la segunda cifra
+C 0x9BBA las centenas
+C 0x9BBE de numero a cifra
+C 0x9BC0 0xD002 la tercera cifra
+C 0x9BC3 entre diez
+C 0x9BC5 decenas y unidades
+C 0x9BC9 de numero a cifra
+C 0x9BCB 0xD003 la cuarta cifra
+C 0x9BCF de numero a cifra
+C 0x9BD1 0xD004 la quinta cifra
+C 0x9BD6 R#14: los bits altos de la direccion
+C 0x9BD8 R#14
+C 0x9BDB 0xD682 el puerto de ordenes del VDP
+C 0x9BDF en la fila 2, columna 2
+C 0x9BEA 0xD000 un sitio de paso
+C 0x9BEF cinco cifras
+C 0x9BF5 16 bits
+C 0x9BFF si no cabe, se deshace
+C 0x9C0B ocho bits
+C 0x9C0E ¿cabe?
+C 0x9C13 el resto
+C 0x9C17 0xD6E4 las dos explosiones
+C 0x9C1B 0xD716 los sprites de las explosiones
+C 0x9C20 los cuadros que le quedan a la explosion
+C 0x9C28 los cuadros que le quedan a la explosion
+C 0x9C2B la Y
+C 0x9C2F la X
+C 0x9C32 la Y del sprite
+C 0x9C34 su X
+C 0x9C36 el dibujo de la explosion
+C 0x9C3D D3h: fuera de la pantalla
+C 0x9C47 la siguiente: tres bytes
+C 0x9C52 0xD71E los sprites de los enemigos
+C 0x9C55 0xD6BC los enemigos: 10 fichas de 4 bytes
+C 0x9C59 0xD6B9 cuantos enemigos hay
+C 0x9C5D 0xD6BB lo que suben y bajan los enemigos
+C 0x9C61 la Y
+C 0x9C64 ¿sube o baja?
+C 0x9C6B sube
+C 0x9C6C arriba del todo, se da la vuelta
+C 0x9C72 hacia donde va
+C 0x9C76 la Y
+C 0x9C7D 176: el fondo
+C 0x9C81 y abajo del todo
+C 0x9C83 hacia donde va
+C 0x9C87 la Y
+C 0x9C8A 0xD6BA lo que corren los enemigos de lado
+C 0x9C8E la X
+C 0x9C91 mas a la izquierda
+C 0x9C92 la X
+C 0x9C95 si se sale por la izquierda, vuelve a salir
+C 0x9C98 mira_disparos: ¿Le ha dado algun disparo?
+C 0x9C9B mira_jugador: ¿Toca al jugador?
+C 0x9C9E la Y
+C 0x9CA1 la X
+C 0x9CA5 la Y del sprite
+C 0x9CA7 su X
+C 0x9CA9 el dibujo del enemigo
+C 0x9CAD la Y del sprite
+C 0x9CAF su X
+C 0x9CB0 el segundo sprite, encima
+C 0x9CB1 y el de encima
+C 0x9CC2 la Y
+C 0x9CC8 0xD6AF la Y del jugador
+C 0x9CCF por arriba
+C 0x9CD3 y por abajo
+C 0x9CD9 0xD6AE la X del jugador
+C 0x9CDE por la izquierda
+C 0x9CE0 por la izquierda
+C 0x9CE2 y por la derecha
+C 0x9CE4 le ha dado
+C 0x9CE6 0xD6B2 si le han dado
+C 0x9CEA 0xD6B3 los dos disparos
+C 0x9CF0 ¿hay disparo?
+C 0x9CF4 mira_disparos_otro: El otro disparo
+C 0x9CF7 la Y del disparo
+C 0x9CFD la Y del enemigo
+C 0x9D01 mira_disparos_otro: El otro disparo
+C 0x9D07 mira_disparos_otro: El otro disparo
+C 0x9D0A la X del disparo
+C 0x9D10 la X del enemigo
+C 0x9D14 mira_disparos_otro: El otro disparo
+C 0x9D19 ocho por ocho puntos
+C 0x9D1A mira_disparos_otro: El otro disparo
+C 0x9D1E 0xD6EC la puntuacion
+C 0x9D21 ¿ya no caben mas?
+C 0x9D29 un punto por enemigo: en la pantalla lleva tres ceros detras
+C 0x9D2D 0xD6EC la puntuacion
+C 0x9D30 el disparo desaparece
+C 0x9D31 ¿hay disparo?
+C 0x9D35 la Y del enemigo
+C 0x9D38 la X del enemigo
+C 0x9D3B pon_explosion: Una explosion, si hay sitio
+C 0x9D3E sale_enemigo: Vuelve a salir: por la derecha, o por arriba o abajo
+C 0x9D48 el de acertar
+C 0x9D4A el ruido de acertar
+C 0x9D55 tres bytes por disparo
+C 0x9D5B el otro
+C 0x9D63 0xD6E4 las dos explosiones
+C 0x9D69 los cuadros que le quedan a la explosion
+C 0x9D70 los cuadros que le quedan a la explosion
+C 0x9D74 cuatro cuadros
+C 0x9D77 la X
+C 0x9D8C los pares y los impares
+C 0x9D8E los pares, por la derecha
+C 0x9D90 R, que cambia solo: el azar
+C 0x9D94 una altura de ocho, al azar
+C 0x9D98 de numero a cifra
+C 0x9D9A la Y
+C 0x9D9D la X
+C 0x9DA1 R, que cambia solo: el azar
+C 0x9DA5 hacia donde va
+C 0x9DA9 R, que cambia solo: el azar
+C 0x9DAB una de cuatro columnas
+C 0x9DAD los impares, por la derecha de arriba o de abajo
+C 0x9DB3 la X
+C 0x9DB6 R, que cambia solo: el azar
+C 0x9DBA hacia donde va
+C 0x9DBF de abajo sube
+C 0x9DC4 la Y
+C 0x9DC9 0xD6B3 los dos disparos
+C 0x9DCD 0xD70E los sprites de los disparos
+C 0x9DD2 si esta en marcha
+C 0x9DD9 la X
+C 0x9DDC ocho puntos por cuadro
+C 0x9DE0 se ha salido
+C 0x9DE3 si esta en marcha
+C 0x9DEA la X
+C 0x9DEE la Y
+C 0x9DF2 la Y del sprite
+C 0x9DF4 su X
+C 0x9DF6 el dibujo del disparo
+C 0x9DFD D3h: fuera de la pantalla
+C 0x9E07 el siguiente
+C 0x9E12 lee_gatillo: Un disparo por cada vez que se aprieta
+C 0x9E15 0xD6AC si toca disparar
+C 0x9E1C 0xD6B3 los dos disparos
+C 0x9E1F ¿esta libre?
+C 0x9E23 en marcha
+C 0x9E26 0xD6AE la X del jugador
+C 0x9E2A sale de delante del jugador
+C 0x9E2D diez puntos mas abajo
+C 0x9E32 y doce a la derecha
+C 0x9E33 el ruido de disparar
+C 0x9E35 el ruido de disparar
+C 0x9E39 el otro
+C 0x9E41 fila_teclado: La fila A del teclado
+C 0x9E44 CTRL
+C 0x9E4A fila_teclado: La fila A del teclado
+C 0x9E4D S y U
+C 0x9E53 fila_teclado: La fila A del teclado
+C 0x9E56 M
+C 0x9E5C como si se hubiera llegado
+C 0x9E60 R#14, a cero
+C 0x9E62 R#14: los bits altos de la direccion
+C 0x9E64 pon_registro: El registro C del VDP
+C 0x9E67 0xD682 el puerto de ordenes del VDP
+C 0x9E70 en 0x1E00
+C 0x9E76 0xD6EE los 32 sprites: Y, X, dibujo y color
+C 0x9E79 128 bytes
+C 0x9E7E 0xD6EB la cuenta para andar otro poco
+C 0x9E82 0xD6EB la cuenta para andar otro poco
+C 0x9E85 cada 50 cuadros
+C 0x9E8B 0xD6EB la cuenta para andar otro poco
+C 0x9E8E 0xD6EA lo que se lleva andado, de 0 a 56
+C 0x9E92 56 puntos: el final
+C 0x9E96 0xD6EA lo que se lleva andado, de 0 a 56
+C 0x9E9C 56 es el tope
+C 0x9E9E 0xD6EA lo que se lleva andado, de 0 a 56
+C 0x9EA1 escenario acabado
+C 0x9EA3 0xD76E si se ha acabado el escenario
+C 0x9EA6 0xD6EE los 32 sprites: Y, X, dibujo y color
+C 0x9EA9 0xD6EA lo que se lleva andado, de 0 a 56
+C 0x9EAF en la linea 15
+C 0x9EB4 dos sprites
+C 0x9EBD el segundo dibujo
+C 0x9EC0 0xD6B1 la cuenta del dibujo
+C 0x9EC4 0xD6B1 la cuenta del dibujo
+C 0x9EC7 cuatro cuadros
+C 0x9ECB el dibujo cambia cada cuatro cuadros
+C 0x9ECC 0xD6B1 la cuenta del dibujo
+C 0x9ECF 0xD6B0 el dibujo del jugador
+C 0x9ED3 cuatro dibujos
+C 0x9ED8 0xD6B0 el dibujo del jugador
+C 0x9EDB lee_direccion: Los cursores o el mando
+C 0x9EDE 0xD6AE la X del jugador
+C 0x9EE2 0: quieto
+C 0x9EE6 jugador_queda: Donde se queda
+C 0x9EF9 va_arriba: Arriba, hasta la linea 32
+C 0x9EFC va_arriba_derecha: Arriba y a la derecha
+C 0x9EFF va_derecha: A la derecha, hasta 224
+C 0x9F02 va_abajo_derecha: Abajo y a la derecha
+C 0x9F05 va_abajo: Abajo, hasta 160
+C 0x9F08 va_abajo_izquierda: Abajo y a la izquierda
+C 0x9F0B va_izquierda: A la izquierda
+C 0x9F0E va_arriba_izquierda: Arriba y a la izquierda
+C 0x9F12 dos puntos por cuadro
+C 0x9F18 no pasa del marcador
+C 0x9F25 y a la derecha
+C 0x9F2D el tope de la derecha
+C 0x9F38 el tope de la derecha
+C 0x9F43 el tope de abajo
+C 0x9F45 y a la derecha
+C 0x9F4D el tope de la derecha
+C 0x9F58 el tope de abajo
+C 0x9F67 y a la izquierda
+C 0x9F6B el tope de la izquierda
+C 0x9F73 el tope de la izquierda
+C 0x9F7D no pasa del marcador
+C 0x9F81 y a la izquierda
+C 0x9F88 0xD6AE la X del jugador
+C 0x9F8C 0xD6F6 los seis sprites del jugador
+C 0x9F90 0xD6B0 el dibujo del jugador
+C 0x9F98 24 por dibujo: seis sprites
+C 0x9FA0 la Y del sprite
+C 0x9FA2 su X
+C 0x9FA4 su dibujo
+C 0x9FAB la Y del sprite
+C 0x9FAD su X
+C 0x9FAF su dibujo
+C 0x9FBB el segundo renglon, debajo
+C 0x9FBE la Y del sprite
+C 0x9FC0 su X
+C 0x9FC2 su dibujo
+C 0x9FC9 la Y del sprite
+C 0x9FCB su X
+C 0x9FCD su dibujo
+C 0x9FD8 la Y del sprite
+C 0x9FDA su X
+C 0x9FDC su dibujo
+C 0x9FE3 la Y del sprite
+C 0x9FE5 su X
+C 0x9FE7 su dibujo
+C 0x9FE9 0xD6AA los cuadros que faltan para mover el decorado
+C 0x9FED 0xD6AA los cuadros que faltan para mover el decorado
+C 0x9FF0 cada cinco cuadros
+C 0x9FF4 0xD6AA los cuadros que faltan para mover el decorado
+C 0x9FF7 20 filas
+C 0x9FFA 0xD401 el decorado: 20 filas de 32
+C 0xA000 la primera casilla se guarda
+C 0xA009 de una en una: 31 casillas
+C 0xA019 una mas
+C 0xA029 una mas
+C 0xA03F y la primera, detras del todo
+C 0xA044 mueve_fila: Una fila: la primera casilla pasa a la ultima
+C 0xA048 640 bytes
+C 0xA04A R#14: los bits altos de la direccion
+C 0xA04C pon_registro: El registro C del VDP
+C 0xA04F 0xD682 el puerto de ordenes del VDP
+C 0xA05D al puerto de datos
+C 0xA05E 0xD401 el decorado: 20 filas de 32
+C 0xA063 256 bytes
+C 0xA067 otros 256
+C 0xA06B y 128
+C 0xA071 0xD6A8 por que escenario se va
+C 0xA074 en que orden van
+C 0xA07D el escenario que toca
+C 0xA080 donde estan sus dibujos en la VRAM
+C 0xA083 0xA503 Donde estan los dibujos de cada escenario, en la VRAM
+C 0xA08B 0xD000 un sitio de paso
+C 0xA08E 1472 bytes
+C 0xA08F los del decorado y los enemigos
+C 0xA092 en los primeros 64 KB de la VRAM
+C 0xA093 de_la_vram: BC bytes de la VRAM a DE
+C 0xA096 0xD000 un sitio de paso
+C 0xA099 a los dibujos de los sprites
+C 0xA09F en los primeros 64 KB de la VRAM
+C 0xA0A0 a_la_vram: BC bytes de HL a la VRAM
+C 0xA0A4 y detras, sus colores
+C 0xA0A8 0xD000 un sitio de paso
+C 0xA0AE en los primeros 64 KB de la VRAM
+C 0xA0AF de_la_vram: BC bytes de la VRAM a DE
+C 0xA0B2 0xD000 un sitio de paso
+C 0xA0B5 en 0x1C00
+C 0xA0BB en los primeros 64 KB de la VRAM
+C 0xA0BC a_la_vram: BC bytes de HL a la VRAM
+C 0xA0BF quita_sprites: Los 32, fuera de la pantalla
+C 0xA0C7 dos bytes por escenario
+C 0xA0C8 0xA50F Y sus decorados
+C 0xA0CF el decorado: 20 filas de 32
+C 0xA0D3 640 casillas
+C 0xA0D6 en los primeros 64 KB de la VRAM
+C 0xA0D7 de_la_vram: BC bytes de la VRAM a DE
+C 0xA0DA 0xD401 el decorado: 20 filas de 32
+C 0xA0DD debajo del marcador
+C 0xA0E0 en los primeros 64 KB de la VRAM
+C 0xA0E1 a_la_vram: BC bytes de HL a la VRAM
+C 0xA0E9 0xA51B Que musica lleva cada uno
+C 0xA0ED cual
+C 0xA0F1 0xD6A8 por que escenario se va
+C 0xA0F4 que musica lleva
+C 0xA0F6 en la fila 0, columna 29
+C 0xA0F9 pon_letra: La letra A en la fila D y la columna E
+C 0xA0FC el numero del escenario
+C 0xA0FF de numero a cifra
+C 0xA101 en la fila 2, columna 29
+C 0xA104 pon_letra: La letra A en la fila D y la columna E
+C 0xA107 cuantas vidas
+C 0xA112 0xA497 Los nombres de los seis escenarios, en dos renglones de nueve letras
+C 0xA116 su nombre: dos renglones de nueve letras
+C 0xA119 nueve letras
+C 0xA11C en los primeros 64 KB de la VRAM
+C 0xA11D a_la_vram: BC bytes de HL a la VRAM
+C 0xA124 y otras nueve, debajo
+C 0xA12A en los primeros 64 KB de la VRAM
+C 0xA12B a_la_vram: BC bytes de HL a la VRAM
+C 0xA136 28 bytes por escenario
+C 0xA13A 0xA36F Los 14 colores de cada uno de los seis escenarios
+C 0xA13E sus 14 colores
+C 0xA141 aparece: Los colores suben de cero al suyo
+C 0xA147 0xD6EA lo que se lleva andado, de 0 a 56
+C 0xA14A 0xD6EB la cuenta para andar otro poco
+C 0xA14D 0xD76E si se ha acabado el escenario
+C 0xA151 0xA521 Lo que suben y bajan sus enemigos
+C 0xA156 nada andado
+C 0xA158 cuanto
+C 0xA159 0xD6BB lo que suben y bajan los enemigos
+C 0xA15C lo que suben y bajan los enemigos
+C 0xA161 lo que corren
+C 0xA164 0xD6A8 por que escenario se va
+C 0xA16A y cuantos son
+C 0xA16E cuantos
+C 0xA16F 0xD6B9 cuantos enemigos hay
+C 0xA172 salen_enemigos: Los diez enemigos, en sus sitios de salida
+C 0xA17B diez
+C 0xA182 uno si y otro no
+C 0xA184 una altura al azar
+C 0xA187 R, que cambia solo: el azar
+C 0xA18F de numero a cifra
+C 0xA192 desde la derecha
+C 0xA193 en el borde de la derecha
+C 0xA196 R, que cambia solo: el azar
+C 0xA198 sube o baja
+C 0xA19F R, que cambia solo: el azar
+C 0xA1A3 desde arriba o desde abajo
+C 0xA1A6 abajo del todo
+C 0xA1AC la Y
+C 0xA1AE R, que cambia solo: el azar
+C 0xA1B0 una de cuatro columnas
+C 0xA1BA hacia donde va
+C 0xA1BE nada en marcha
+C 0xA1BF 0xD6B3 los dos disparos
+C 0xA1C2 sin disparos, sin explosiones
+C 0xA1C5 0xD6E4 las dos explosiones
+C 0xA1C8 0xD6E7 la segunda explosion
+C 0xA1CB 0xD6AD si el gatillo ya estaba apretado
+C 0xA1CE 0xD6AC si toca disparar
+C 0xA1D1 el jugador, a la izquierda y en medio
+C 0xA1D7 0xD6AE la X del jugador
+C 0xA1DD lo que se escribe, aparte
+C 0xA1DE 0xD682 el puerto de ordenes del VDP
+C 0xA1E4 primero el valor
+C 0xA1E7 y despues el registro
+C 0xA1EC 0xF3E0 copia de R#1
+C 0xA1EF bit 6 de R#1
+C 0xA1F1 0xF3E0 copia de R#1
+C 0xA1F7 pon_registro: El registro C del VDP
+C 0xA1FD 0xF3E0 copia de R#1
+C 0xA200 todos menos el bit 6
+C 0xA202 0xF3E0 copia de R#1
+C 0xA208 pon_registro: El registro C del VDP
+C 0xA20F ¿los 64 KB de arriba?
+C 0xA219 R#14: los bits altos
+C 0xA21B R#14: los bits altos de la direccion
+C 0xA21D pon_registro: El registro C del VDP
+C 0xA222 el bit 6: para escribir
+C 0xA224 0xD682 el puerto de ordenes del VDP
+C 0xA234 ¿los 64 KB de arriba?
+C 0xA240 R#14: los bits altos de la direccion
+C 0xA242 pon_registro: El registro C del VDP
+C 0xA245 0xD682 el puerto de ordenes del VDP
+C 0xA249 sin el bit 6: para leer
+C 0xA25A vram_escribe: La direccion de la VRAM donde se escribe
+C 0xA25F 0xD681 el puerto de datos del VDP
+C 0xA263 siempre el mismo
+C 0xA266 ¿quedan?
+C 0xA273 vram_escribe: La direccion de la VRAM donde se escribe
+C 0xA279 0xD681 el puerto de datos del VDP
+C 0xA27D un byte
+C 0xA283 ¿quedan?
+C 0xA28E vram_lee: Para leer
+C 0xA294 0xD684 el puerto de leer datos del VDP
+C 0xA298 un byte
+C 0xA29E ¿quedan?
+C 0xA2A9 el color, aparte
+C 0xA2AD pon_registro: El registro C del VDP
+C 0xA2B0 0xD683 el puerto de los colores
+C 0xA2B4 rojo y azul
+C 0xA2B7 y verde
+C 0xA2BF 0 es la barra
+C 0xA2C0 boton_barra: La barra
+C 0xA2C8 el mando 1 o el 2
+C 0xA2CA el mando 2
+C 0xA2D3 el segundo boton
+C 0xA2D8 el registro 15 del PSG: que mando
+C 0xA2E1 lo que hay en el mando
+C 0xA2E3 y el 14: como esta
+C 0xA2E5 solo ese boton
+C 0xA2EE el puerto AAh: que fila
+C 0xA2F2 la fila 8
+C 0xA2F6 el puerto A9h: que teclas
+C 0xA2F9 el bit 0: la barra
+C 0xA300 direccion_teclado: Los cursores
+C 0xA307 ¿que mando?
+C 0xA30E el mando 1
+C 0xA315 el mando 2
+C 0xA322 un 0 es apretado
+C 0xA323 los cuatro bits de la direccion
+C 0xA326 donde esta en la tabla
+C 0xA32B ¿es esta?
+C 0xA33A la fila 8: los cursores
+C 0xA33E que cursores
+C 0xA345 la misma tabla, para las teclas
+C 0xA34A ¿es esta?
+C 0xA365 el puerto AAh: que fila
+C 0xA36C el puerto A9h: sus teclas, a 0 las apretadas

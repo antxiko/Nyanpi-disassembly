@@ -1,0 +1,12 @@
+0xC03F   # un jp a 0xC285, que cae fuera del residente: nadie lo usa
+0xC042   # llamar a otra ranura
+0xC045   # tras cada letra
+0xC048   # tras cada renglon
+0xC04B   # en cada paso de un fundido
+0xC04E   # saltar a otro modulo
+0xC124   # la llama DMSYS (0x0F31)
+0xC198   # la llama DMSYS (0x01CB)
+0xC1A4   # la llama DMSYS
+0xC22A   # leer un modulo desde el juego
+0xC20B   # leer un modulo desde el juego; nadie lo llama
+0xC272   # la direccion se mete en la pila en 0xC269

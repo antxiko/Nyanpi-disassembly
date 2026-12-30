@@ -1,0 +1,1000 @@
+L 0xA000 prepara_e  USR: pone todo a su valor del principio
+L 0xA003 pantalla_e  USR1: los dibujos y la pantalla
+L 0xA006 juega_e  USR2: la partida
+L 0xA009 prepara  Los puertos del VDP y las variables
+L 0xA02C prepara_sprites  Los 32 sprites, fuera de la pantalla
+L 0xA0AB prepara_cargas  Las diez cargas, sin soltar
+L 0xA0C7 prepara_decorado  Las 32 columnas del principio
+L 0xA0F3 prepara_cifras  El marcador, "00000"
+L 0xA105 pantalla  Copia las letras a los tercios de abajo y pone los dibujos
+L 0xA17C juega  La musica, la partida y como acaba
+L 0xA18F juega_ahogado  Acabo sin aire
+L 0xA192 juega_fin  La musica se va apagando
+L 0xA19C muere_golpe  El submarino revienta: 40 explosiones pequenias al azar
+L 0xA1A3 muere_golpe_A1A3
+L 0xA1E6 muere_golpe_espera  Espera entre una y otra
+L 0xA1EF muere_ahogado  Sin aire: el alma sube 48 puntos
+L 0xA20A muere_ahogado_paso  Un punto mas arriba
+L 0xA251 muere_ahogado_espera  Espera entre paso y paso
+L 0xA25A bucle  Un cuadro de la partida
+L 0xA276 editor_bucle  Un cuadro del editor
+L 0xA28A toca_roca_2x4  ¿Hay roca en cuatro casillas de ancho por dos de alto? Con acarreo, si
+L 0xA2D7 toca_roca_si  Hay roca
+L 0xA2D9 toca_roca  ¿Hay roca en ese punto?
+L 0xA2F6 aire  El aire: baja sumergido y se llena en la superficie
+L 0xA31B aire_llena  Arriba del todo
+L 0xA323 aire_barra  La barra: ocho casillas de ocho puntos
+L 0xA346 aire_barra_A346
+L 0xA34C aire_barra_A34C
+L 0xA35C aire_barra_A35C
+L 0xA363 aire_barra_A363
+L 0xA369 mueve_submarino  Hacia donde se aprieta
+L 0xA37C mueve_submarino_A37C
+L 0xA3A6 va_quieto  Quieto
+L 0xA3AD va_arriba  Arriba
+L 0xA3B4 va_arriba_derecha  Arriba y a la derecha
+L 0xA3C0 va_derecha  A la derecha
+L 0xA3CC va_abajo_derecha  Abajo y a la derecha
+L 0xA3D8 va_abajo  Abajo
+L 0xA3DF va_abajo_izquierda  Abajo y a la izquierda
+L 0xA3EA va_izquierda  A la izquierda
+L 0xA3F5 va_arriba_izquierda  Arriba y a la izquierda
+L 0xA400 submarino_queda  Donde queda, si no hay roca
+L 0xA410 submarino_queda_A410
+L 0xA414 submarino_queda_A414
+L 0xA416 submarino_queda_A416
+L 0xA428 submarino_queda_A428
+L 0xA434 submarino_queda_A434
+L 0xA438 submarino_queda_A438
+L 0xA43A submarino_queda_A43A
+L 0xA44A submarino_queda_A44A
+L 0xA466 submarino_queda_A466
+L 0xA46A pinta_submarino  Sus seis sprites
+L 0xA4E5 arrastra  El decorado lo empuja hacia la izquierda si lo alcanza
+L 0xA505 burbujas  Las dos burbujas
+L 0xA51F mueve_burbuja  Una: sube y crece
+L 0xA547 mueve_burbuja_A547
+L 0xA558 mueve_burbuja_A558
+L 0xA570 mueve_burbuja_A570
+L 0xA573 mueve_burbuja_A573
+L 0xA577 sale_burbuja  Una nueva, cada 64 cuadros
+L 0xA5A1 torpedo  El torpedo, y lo pinta
+L 0xA5C1 mueve_torpedo  Segun lo que este haciendo
+L 0xA5CD mueve_torpedo_A5CD
+L 0xA5EE torpedo_espera  Sin lanzar: ¿aprieta?
+L 0xA61D torpedo_a_la_derecha  Sale hacia donde mira
+L 0xA630 torpedo_izquierda  Va a la izquierda mientras no se suelte
+L 0xA639 torpedo_izquierda_A639
+L 0xA647 torpedo_izquierda_A647
+L 0xA655 torpedo_derecha  Va a la derecha mientras no se suelte
+L 0xA65E torpedo_derecha_A65E
+L 0xA66E torpedo_derecha_A66E
+L 0xA680 torpedo_gira_izquierda  Se ha soltado: gira hacia arriba
+L 0xA691 torpedo_gira_izquierda_A691
+L 0xA697 torpedo_gira_derecha  Lo mismo desde el otro lado
+L 0xA6AC torpedo_gira_derecha_A6AC
+L 0xA6B2 torpedo_sube  Sube hasta la superficie
+L 0xA6C8 torpedo_sube_A6C8
+L 0xA6D6 torpedo_llega  Ha llegado arriba: ¿le ha dado al destructor?
+L 0xA715 torpedo_falla  No le ha dado
+L 0xA71B torpedo_quita  Lo quita
+L 0xA725 explosion  La explosion del torpedo
+L 0xA76F explosion_A76F
+L 0xA773 explosion_quita  Sin explosion
+L 0xA778 explosion_quita_A778
+L 0xA77E cargas  Las cargas de profundidad
+L 0xA786 cargas_A786
+L 0xA79E mueve_carga  Una: baja, choca con la roca o con el submarino
+L 0xA7C6 mueve_carga_A7C6
+L 0xA7DB mueve_carga_A7DB
+L 0xA80F mueve_carga_A80F
+L 0xA828 mueve_carga_A828
+L 0xA82B mueve_carga_A82B
+L 0xA82F suelta_carga  Una nueva, si toca
+L 0xA843 suelta_carga_A843
+L 0xA847 suelta_carga_A847
+L 0xA867 destructor  El destructor: navega, tocado, se hunde o no esta
+L 0xA8A5 destructor_A8A5
+L 0xA8A9 destructor_navega  Un punto por cuadro
+L 0xA8BC destructor_navega_A8BC
+L 0xA8BF destructor_navega_A8BF
+L 0xA8CB destructor_navega_A8CB
+L 0xA8CC destructor_navega_A8CC
+L 0xA8D2 destructor_tocado  Tiembla 32 cuadros
+L 0xA90C destructor_tocado_A90C
+L 0xA923 destructor_aguanta  Aun aguanta otro torpedo
+L 0xA92A destructor_se_hunde  Baja hasta tocar la roca
+L 0xA940 destructor_se_hunde_A940
+L 0xA961 destructor_se_hunde_A961
+L 0xA967 destructor_vuelve  Y sale otro por un lado
+L 0xA97D destructor_vuelve_A97D
+L 0xA990 pinta_destructor  Sus seis sprites y la espuma
+L 0xA9A9 pinta_destructor_A9A9
+L 0xA9AD pinta_destructor_A9AD
+L 0xA9D6 pinta_destructor_A9D6
+L 0xAA30 pasa_a_cifras  Los hundidos, en cinco cifras
+L 0xAA69 sube_dificultad  Cada cuatro hundidos sube la dificultad
+L 0xAA81 sube_dificultad_AA81
+L 0xAAA4 nivel_0  Como al principio
+L 0xAAA5 nivel_1  Aguantan dos torpedos
+L 0xAAAB nivel_2  Cuatro torpedos
+L 0xAAB1 nivel_3  Seis torpedos, y cargas mas a menudo
+L 0xAABC nivel_4  Cargas mas a menudo aun
+L 0xAAC2 nivel_5  El decorado corre mas
+L 0xAAC8 nivel_6  Y mas
+L 0xAACE corre_decorado  Una casilla cada tantos cuadros
+L 0xAAEE corre_decorado_AAEE
+L 0xAAF5 corre_filas  Todas las filas, una casilla a la izquierda
+L 0xAAFD corre_filas_AAFD
+L 0xAB47 pinta_columna  Una columna del fondo del mar, en la columna A
+L 0xAB62 pinta_columna_AB62
+L 0xAB6F manda_explosion  El dibujo de la explosion
+L 0xABA6 manda_explosion_ABA6
+L 0xABC9 manda_sprites  Los sprites, a la VRAM
+L 0xABE4 manda_sprites_ABE4
+L 0xABF3 manda_decorado  El decorado, a la pantalla
+L 0xAC0F manda_decorado_AC0F
+L 0xAC55 manda_aire  La barra del aire
+L 0xAC82 manda_puntos  Los hundidos
+L 0xACA9 copia_tercio  2 KB de una parte a otra de la VRAM
+L 0xACAC copia_tercio_ACAC
+L 0xACE1 compara_de  HL con DE
+L 0xACE7 compara_bc  HL con BC
+L 0xACED divide_16  DE entre BC: el cociente en DE y el resto en HL
+L 0xACF2 divide_16_ACF2
+L 0xACFF divide_16_ACFF
+L 0xAD00 divide_16_AD00
+L 0xAD04 divide_8  L entre C: el cociente en L y el resto en H
+L 0xAD08 divide_8_AD08
+L 0xAD0F divide_8_AD0F
+L 0xAD12 pon_registro  El registro C del VDP
+L 0xAD21 enciende  La pantalla, encendida
+L 0xAD32 apaga  Y apagada
+L 0xAD43 vram_escribe  La direccion de la VRAM donde se escribe
+L 0xAD68 vram_lee  Para leer
+L 0xAD8D llena_vram  BC bytes iguales a la VRAM
+L 0xAD99 llena_vram_AD99
+L 0xADA7 a_la_vram  BC bytes de HL a la VRAM
+L 0xADB5 a_la_vram_ADB5
+L 0xADC5 pon_color  Un color
+D 0xA4E1 0xA4E5 submarino_sitios  Donde van la helice y la proa, segun a donde mire
+F 0xA4E1 2
+D 0xAA2C 0xAA30 destructor_sitios  Lo mismo para el destructor
+F 0xAA2C 2
+D 0xABBD 0xABC9 explosion_orden  En que orden van los dibujos de la explosion
+F 0xABBD 12
+D 0xADDE 0xB51E dibujos  Los dibujos de los sprites: submarino, destructor, burbujas, torpedo, cargas
+F 0xADDE 16
+D 0xB51E 0xB65E colores  Los colores de los sprites, linea a linea
+F 0xB51E 16
+D 0xB65E 0xB67E colores_alma  Los del alma del ahogado
+F 0xB65E 16
+D 0xB67E 0xB73E cielo  Las seis primeras filas: marcador, barra del aire, nubes y olas
+F 0xB67E 32
+D 0xB73E 0xC93E fondo  El fondo del mar: 256 columnas de 18 casillas
+F 0xB73E 18
+D 0xC93E 0xCD3E explosion_dibujos  Los ocho dibujos de la explosion, de 32 x 32
+F 0xC93E 16
+C 0xA000 prepara: Los puertos del VDP y las variables
+C 0xA003 pantalla: Copia las letras a los tercios de abajo y pone los dibujos
+C 0xA006 juega: La musica, la partida y como acaba
+C 0xA00A los puertos, donde los dice la BIOS
+C 0xA00D 0xD100 el puerto de leer datos del VDP
+C 0xA011 0xD101 el puerto de leer el estado del VDP
+C 0xA014 0x0007 el puerto de escribir en el VDP, escrito en la BIOS
+C 0xA017 0xD102 el puerto de datos del VDP
+C 0xA01B 0xD103 el puerto de ordenes del VDP
+C 0xA01F sin chasquido de teclas
+C 0xA023 0xD105 el puerto indirecto del VDP
+C 0xA028 0xD3A7 los 32 sprites: Y, X y dibujo
+C 0xA02B la Y fuera y lo demas a cero
+C 0xA02C D3h: fuera de la pantalla
+C 0xA035 prepara_sprites: Los 32 sprites, fuera de la pantalla
+C 0xA037 X 70h, Y 80h
+C 0xA03A en medio de la pantalla
+C 0xA03F 0xD34E hacia donde mira: 1, a la derecha
+C 0xA043 mira a la derecha
+C 0xA046 0xD34F el dibujo de la helice
+C 0xA04B 0xD352 las dos burbujas
+C 0xA04E 0xD356 la segunda burbuja
+C 0xA051 las burbujas, sin salir
+C 0xA053 0xD354 el dibujo de la primera burbuja
+C 0xA058 0xD358 el dibujo de la segunda burbuja
+C 0xA05C 0xD355 su cuenta
+C 0xA05F 0xD359 su cuenta
+C 0xA062 0xD35A los cuadros que faltan para otra burbuja
+C 0xA067 0xD363 el aire que queda, de 128
+C 0xA06B lleno: 128
+C 0xA06E 0xD368 que hace el torpedo
+C 0xA071 0xD400 un sprite que se queda a medias
+C 0xA074 0xD365 la X del torpedo
+C 0xA077 el torpedo, fuera
+C 0xA079 0xD3A3 por que dibujo va la explosion; FF, ninguna
+C 0xA07F 0xD369 la X del destructor
+C 0xA083 sin explosion
+C 0xA086 el destructor, arriba a la izquierda
+C 0xA08B 0xD36C cuantos cuadros va hacia el mismo lado
+C 0xA090 0xD36D hacia donde va el destructor: 1, a la derecha
+C 0xA094 0xD370 la cuenta de la espuma
+C 0xA097 0xD36F el dibujo de su espuma
+C 0xA09B 0xD371 que le pasa al destructor: 0 navega, 1 tocado, 2 se hunde, 3 no esta
+C 0xA0A0 con un torpedo se hunde
+C 0xA0A3 0xD373 los torpedos que aguanta el proximo
+C 0xA0A6 0xD376 las diez cargas de profundidad: 4 bytes cada una
+C 0xA0A9 las diez, 40 bytes
+C 0xA0AB D3h: fuera de la pantalla
+C 0xA0AE prepara_cargas: Las diez cargas, sin soltar
+C 0xA0B2 sin cargas todavia
+C 0xA0B7 0xD39F cada cuantos cuadros suelta una carga
+C 0xA0BA seis cargas a la vez, como mucho
+C 0xA0BC 0xD3A0 cuantas cargas hay a la vez
+C 0xA0C2 0xD346 por que columna del fondo se va
+C 0xA0C9 pinta_columna: Una columna del fondo del mar, en la columna A
+C 0xA0CD 0xD346 por que columna del fondo se va
+C 0xA0D1 0xD346 por que columna del fondo se va
+C 0xA0D5 32 columnas
+C 0xA0D8 prepara_decorado: Las 32 columnas del principio
+C 0xA0DB cada 16 cuadros
+C 0xA0DD 0xD348 cada cuantos cuadros corre el decorado
+C 0xA0E1 0xD349 los cuadros que lleva sin correr
+C 0xA0E5 0xD351 como acaba: bit 0, encallado; bit 1, sin aire; bit 2, le ha dado una carga
+C 0xA0EB ningun hundido
+C 0xA0F0 0xD429 los hundidos, en cifras
+C 0xA0F3 "0"
+C 0xA0F6 prepara_cifras: El marcador, "00000"
+C 0xA0F9 0xD3A5 los hundidos desde la ultima vez que subio la dificultad
+C 0xA0FC 0xD3A6 la dificultad, de 0 a 7
+C 0xA0FF sin chasquido de teclas
+C 0xA100 0xF3DB el chasquido de las teclas
+C 0xA106 apaga: Y apagada
+C 0xA109 los colores de las letras, a los otros dos tercios
+C 0xA10B las letras de arriba, copiadas mas abajo
+C 0xA10F copia_tercio: 2 KB de una parte a otra de la VRAM
+C 0xA114 copia_tercio: 2 KB de una parte a otra de la VRAM
+C 0xA119 y sus dibujos
+C 0xA122 copia_tercio: 2 KB de una parte a otra de la VRAM
+C 0xA127 copia_tercio: 2 KB de una parte a otra de la VRAM
+C 0xA12C los dibujos de los sprites
+C 0xA12F todos los dibujos salen de la pagina de 8000h
+C 0xA130 1856 bytes de dibujos
+C 0xA136 1 KB de cada vez
+C 0xA139 a_la_vram: BC bytes de HL a la VRAM
+C 0xA13C todo el fondo, a 0Fh
+C 0xA145 primero los dibujos y despues los colores
+C 0xA148 los colores del fondo del mar
+C 0xA149 el segundo KB de dibujos
+C 0xA14C del sprite 12 en adelante
+C 0xA152 a_la_vram: BC bytes de HL a la VRAM
+C 0xA155 en los primeros 64 KB de la VRAM
+C 0xA15E el color 9
+C 0xA165 el color 9, claro
+C 0xA167 pon_color: Un color
+C 0xA16A en los primeros 64 KB de la VRAM
+C 0xA16B el marcador y la superficie
+C 0xA171 seis filas
+C 0xA174 a_la_vram: BC bytes de HL a la VRAM
+C 0xA177 enciende: La pantalla, encendida
+C 0xA180 bucle: Un cuadro de la partida
+C 0xA183 ¿sin aire?
+C 0xA188 juega_ahogado: Acabo sin aire
+C 0xA18A muere_golpe: El submarino revienta: 40 explosiones pequenias al azar
+C 0xA18D juega_fin: La musica se va apagando
+C 0xA18F muere_ahogado: Sin aire: el alma sube 48 puntos
+C 0xA195 el ruido 6: se acabo
+C 0xA19C el ruido de la explosion
+C 0xA1A1 40 veces
+C 0xA1A4 R, que cambia solo: el azar
+C 0xA1A6 de 0 a 15
+C 0xA1A8 un sitio al azar
+C 0xA1A9 R, que cambia solo: el azar
+C 0xA1AE 0xD34A la X del submarino
+C 0xA1BC 0xD000 un sitio de paso
+C 0xA1C0 la Y del sprite
+C 0xA1C2 dos sprites
+C 0xA1C8 la Y del sprite
+C 0xA1CA su X
+C 0xA1CE hasta el cuadro siguiente
+C 0xA1CF en los primeros 64 KB de la VRAM
+C 0xA1D0 en los sprites 16 y 17
+C 0xA1D3 vram_escribe: La direccion de la VRAM donde se escribe
+C 0xA1D6 0xD102 el puerto de datos del VDP
+C 0xA1DC 0xD000 un sitio de paso
+C 0xA1E7 una cuenta a mano
+C 0xA1E9 muere_golpe_espera: Espera entre una y otra
+C 0xA1EF en los primeros 64 KB de la VRAM
+C 0xA1F0 los sprites 18 en adelante
+C 0xA1F2 quita los otros sprites
+C 0xA1F8 llena_vram: BC bytes iguales a la VRAM
+C 0xA1FB en los primeros 64 KB de la VRAM
+C 0xA1FC el segundo KB de colores
+C 0xA1FF otros colores para el alma
+C 0xA202 32 bytes de colores
+C 0xA205 a_la_vram: BC bytes de HL a la VRAM
+C 0xA208 48 pasos
+C 0xA20B 0xD34A la X del submarino
+C 0xA20E un punto mas arriba
+C 0xA20F 0xD34A la X del submarino
+C 0xA213 0xD000 un sitio de paso
+C 0xA217 la Y del sprite
+C 0xA219 su X
+C 0xA21F la Y del sprite
+C 0xA221 su X
+C 0xA22B la Y del sprite
+C 0xA22D su X
+C 0xA233 la Y del sprite
+C 0xA235 su X
+C 0xA239 hasta el cuadro siguiente
+C 0xA23A en los primeros 64 KB de la VRAM
+C 0xA23B en su sitio de la tabla
+C 0xA23E vram_escribe: La direccion de la VRAM donde se escribe
+C 0xA241 0xD102 el puerto de datos del VDP
+C 0xA247 0xD000 un sitio de paso
+C 0xA24E la espera
+C 0xA252 una cuenta a mano
+C 0xA254 muere_ahogado_espera: Espera entre paso y paso
+C 0xA257 muere_ahogado_paso: Un punto mas arriba
+C 0xA25A corre_decorado: Una casilla cada tantos cuadros
+C 0xA25D lee, mueve y pinta, cada cosa por su lado
+C 0xA260 torpedo: El torpedo, y lo pinta
+C 0xA263 burbujas: Las dos burbujas
+C 0xA266 aire: El aire: baja sumergido y se llena en la superficie
+C 0xA269 destructor: El destructor: navega, tocado, se hunde o no esta
+C 0xA26C cargas: Las cargas de profundidad
+C 0xA26F explosion: La explosion del torpedo
+C 0xA272 hasta el cuadro siguiente
+C 0xA273 manda_explosion: El dibujo de la explosion
+C 0xA276 manda_sprites: Los sprites, a la VRAM
+C 0xA279 manda_decorado: El decorado, a la pantalla
+C 0xA27C manda_puntos: Los hundidos
+C 0xA27F manda_aire: La barra del aire
+C 0xA282 ¿se ha acabado?
+C 0xA287 bucle: Un cuadro de la partida
+C 0xA28C la fila: las seis primeras son el cielo
+C 0xA28E la fila, por ocho
+C 0xA297 la columna: la X entre ocho
+C 0xA29F 32 casillas por fila
+C 0xA2A2 de 0 a 3, roca; de 4 en adelante, agua
+C 0xA2A4 ¿roca?
+C 0xA2A6 toca_roca_si: Hay roca
+C 0xA2AC toca_roca_si: Hay roca
+C 0xA2B2 toca_roca_si: Hay roca
+C 0xA2B8 la fila de abajo
+C 0xA2BF ¿roca, una fila mas abajo?
+C 0xA2C1 toca_roca_si: Hay roca
+C 0xA2C7 toca_roca_si: Hay roca
+C 0xA2CD toca_roca_si: Hay roca
+C 0xA2D3 toca_roca_si: Hay roca
+C 0xA2DB las seis primeras filas son cielo
+C 0xA2E6 la X entre ocho
+C 0xA2EE 0xD106 el decorado: 18 filas de 32 casillas
+C 0xA2F2 con acarreo: roca
+C 0xA2F6 0xD351 como acaba: bit 0, encallado; bit 1, sin aire; bit 2, le ha dado una carga
+C 0xA2FA 0xD363 el aire que queda, de 128
+C 0xA2FE 0xD34B la Y del submarino
+C 0xA301 ¿esta en la superficie?
+C 0xA303 aire_llena: Arriba del todo
+C 0xA305 0xD364 la cuenta para gastar aire
+C 0xA309 0xD364 la cuenta para gastar aire
+C 0xA30C cada 16 cuadros se gasta un punto
+C 0xA30E aire_barra: La barra: ocho casillas de ocho puntos
+C 0xA311 0xD364 la cuenta para gastar aire
+C 0xA315 aire_barra: La barra: ocho casillas de ocho puntos
+C 0xA317 se acabo: se ahoga
+C 0xA319 aire_barra: La barra: ocho casillas de ocho puntos
+C 0xA31D 128 es el deposito lleno
+C 0xA31F aire_barra: La barra: ocho casillas de ocho puntos
+C 0xA324 0xD351 como acaba: bit 0, encallado; bit 1, sin aire; bit 2, le ha dado una carga
+C 0xA328 0xD363 el aire que queda, de 128
+C 0xA32C 32 de 128
+C 0xA32E con menos de un cuarto, avisa
+C 0xA330 0xD42E la cuenta del aviso de que falta aire
+C 0xA334 0xD42E la cuenta del aviso de que falta aire
+C 0xA337 cada 64 cuadros
+C 0xA33C 0xD42E la cuenta del aviso de que falta aire
+C 0xA33F el pitido
+C 0xA347 0xD35B la barra del aire: 8 casillas
+C 0xA34C vacias
+C 0xA351 ocho puntos por casilla
+C 0xA352 entre ocho
+C 0xA354 divide_8: L entre C: el cociente en L y el resto en H
+C 0xA35F las que quedan
+C 0xA360 0xD35B la barra del aire: 8 casillas
+C 0xA363 una casilla llena
+C 0xA369 0xD349 los cuadros que lleva sin correr
+C 0xA36D arrastra: El decorado lo empuja hacia la izquierda si lo alcanza
+C 0xA371 primero el teclado
+C 0xA379 y si no, el mando
+C 0xA37C a donde vuelve cada direccion
+C 0xA37F cada salto ocupa tres bytes
+C 0xA386 la tabla de saltos
+C 0xA38B va_quieto: Quieto
+C 0xA38E va_arriba: Arriba
+C 0xA391 va_arriba_derecha: Arriba y a la derecha
+C 0xA394 va_derecha: A la derecha
+C 0xA397 va_abajo_derecha: Abajo y a la derecha
+C 0xA39A va_abajo: Abajo
+C 0xA39D va_abajo_izquierda: Abajo y a la izquierda
+C 0xA3A0 va_izquierda: A la izquierda
+C 0xA3A3 va_arriba_izquierda: Arriba y a la izquierda
+C 0xA3A6 lo que se mueve: en X y en Y
+C 0xA3A9 0xD34C lo que se mueve: en X y en Y
+C 0xA3AD Y -2
+C 0xA3B0 0xD34C lo que se mueve: en X y en Y
+C 0xA3B4 Y -2, X +2
+C 0xA3B7 0xD34C lo que se mueve: en X y en Y
+C 0xA3BC 0xD34E hacia donde mira: 1, a la derecha
+C 0xA3C0 X +2
+C 0xA3C3 0xD34C lo que se mueve: en X y en Y
+C 0xA3C8 0xD34E hacia donde mira: 1, a la derecha
+C 0xA3CC Y +2, X +2
+C 0xA3CF 0xD34C lo que se mueve: en X y en Y
+C 0xA3D4 0xD34E hacia donde mira: 1, a la derecha
+C 0xA3D8 Y +2
+C 0xA3DB 0xD34C lo que se mueve: en X y en Y
+C 0xA3DF Y +2, X -2
+C 0xA3E2 0xD34C lo que se mueve: en X y en Y
+C 0xA3E6 0xD34E hacia donde mira: 1, a la derecha
+C 0xA3EA X -2
+C 0xA3ED 0xD34C lo que se mueve: en X y en Y
+C 0xA3F1 0xD34E hacia donde mira: 1, a la derecha
+C 0xA3F5 Y -2, X -2
+C 0xA3F8 0xD34C lo que se mueve: en X y en Y
+C 0xA3FC 0xD34E hacia donde mira: 1, a la derecha
+C 0xA401 0xD34A la X del submarino
+C 0xA406 de la 32...
+C 0xA40C ...a la 160
+C 0xA419 16 puntos mas abajo
+C 0xA41D la barriga del submarino
+C 0xA424 roca: no sube ni baja
+C 0xA42A de la 8...
+C 0xA430 ...a la 232
+C 0xA43C la fila de su barriga
+C 0xA440 toca_roca_2x4: ¿Hay roca en cuatro casillas de ancho por dos de alto? Con acarreo, si
+C 0xA446 roca: no avanza
+C 0xA44A 0xD34A la X del submarino
+C 0xA44D 0xD350 la cuenta de la helice
+C 0xA451 0xD350 la cuenta de la helice
+C 0xA454 la helice, cada ocho cuadros
+C 0xA456 pinta_submarino: Sus seis sprites
+C 0xA459 0xD350 la cuenta de la helice
+C 0xA45C 0xD34F el dibujo de la helice
+C 0xA45F el primer dibujo
+C 0xA464 o el segundo
+C 0xA467 0xD34F el dibujo de la helice
+C 0xA46A 0xD34F el dibujo de la helice
+C 0xA46E seis dibujos por lado
+C 0xA477 0xD34A la X del submarino
+C 0xA47B 0xD3EF los sprites del submarino
+C 0xA47F la Y del sprite
+C 0xA481 su X
+C 0xA483 su dibujo
+C 0xA48A la Y del sprite
+C 0xA48C su X
+C 0xA48D dos arriba
+C 0xA48E su dibujo
+C 0xA493 0xD34E hacia donde mira: 1, a la derecha
+C 0xA49A donde va la proa y la popa
+C 0xA49E 0xD000 un sitio de paso
+C 0xA4AE la Y del sprite
+C 0xA4B0 su X
+C 0xA4B2 su dibujo
+C 0xA4B8 dos abajo
+C 0xA4B9 la Y del sprite
+C 0xA4BB su X
+C 0xA4BD su dibujo
+C 0xA4C1 0xD000 un sitio de paso
+C 0xA4C5 0xD34A la X del submarino
+C 0xA4D0 la Y del sprite
+C 0xA4D2 su X
+C 0xA4D4 su dibujo
+C 0xA4DB la Y del sprite
+C 0xA4DD su X
+C 0xA4DF su dibujo
+C 0xA4E5 0xD34A la X del submarino
+C 0xA4E9 a la altura de su barriga
+C 0xA4ED toca_roca_2x4: ¿Hay roca en cuatro casillas de ancho por dos de alto? Con acarreo, si
+C 0xA4F2 ocho puntos a la izquierda
+C 0xA4F3 ¿queda sitio?
+C 0xA4F8 0xD34A la X del submarino
+C 0xA4FC 0xD351 como acaba: bit 0, encallado; bit 1, sin aire; bit 2, le ha dado una carga
+C 0xA4FF aplastado contra el borde
+C 0xA501 0xD351 como acaba: bit 0, encallado; bit 1, sin aire; bit 2, le ha dado una carga
+C 0xA505 0xD352 las dos burbujas
+C 0xA509 mueve_burbuja: Una: sube y crece
+C 0xA50C 0xD356 la segunda burbuja
+C 0xA510 mueve_burbuja: Una: sube y crece
+C 0xA513 0xD352 las dos burbujas
+C 0xA516 0xD3CF los sprites de las burbujas
+C 0xA519 dos burbujas
+C 0xA51F la Y
+C 0xA522 D3h: fuera de la pantalla
+C 0xA524 sale_burbuja: Una nueva, cada 64 cuadros
+C 0xA527 su cuenta
+C 0xA530 dos cuadros por punto
+C 0xA536 la Y
+C 0xA539 un punto mas arriba
+C 0xA53A ha llegado arriba
+C 0xA53D la superficie
+C 0xA541 la Y
+C 0xA547 la Y
+C 0xA54A la X
+C 0xA54E toca_roca: ¿Hay roca en ese punto?
+C 0xA554 roca: revienta
+C 0xA560 cada ocho cuentas crece
+C 0xA566 los dos dibujos de la burbuja, por turnos
+C 0xA568 el dibujo
+C 0xA570 el dibujo
+C 0xA573 su cuenta
+C 0xA577 0xD35A los cuadros que faltan para otra burbuja
+C 0xA57B 0xD35A los cuadros que faltan para otra burbuja
+C 0xA57E cada 64 cuadros
+C 0xA582 0xD35A los cuadros que faltan para otra burbuja
+C 0xA585 0xD34A la X del submarino
+C 0xA588 cerca de la superficie no salen
+C 0xA58E la Y
+C 0xA591 sale de la torreta
+C 0xA595 0xD34E hacia donde mira: 1, a la derecha
+C 0xA59D la X
+C 0xA5A1 mueve_torpedo: Segun lo que este haciendo
+C 0xA5A4 0xD407 los sprites del torpedo
+C 0xA5A7 0xD365 la X del torpedo
+C 0xA5AC 0xD367 el dibujo del torpedo
+C 0xA5B0 la Y del sprite
+C 0xA5B2 su X
+C 0xA5B4 su dibujo
+C 0xA5BB la Y del sprite
+C 0xA5BD su X
+C 0xA5BF su dibujo
+C 0xA5C2 la barra
+C 0xA5C8 el gatillo del mando 1
+C 0xA5CA o el boton del mando
+C 0xA5CE 0xD368 que hace el torpedo
+C 0xA5D7 tres bytes por salto
+C 0xA5DC torpedo_espera: Sin lanzar: ¿aprieta?
+C 0xA5DF torpedo_izquierda: Va a la izquierda mientras no se suelte
+C 0xA5E2 torpedo_derecha: Va a la derecha mientras no se suelte
+C 0xA5E5 torpedo_gira_izquierda: Se ha soltado: gira hacia arriba
+C 0xA5E8 torpedo_gira_derecha: Lo mismo desde el otro lado
+C 0xA5EB torpedo_sube: Sube hasta la superficie
+C 0xA5F1 mientras se vea la explosion, no
+C 0xA5F7 el ruido de lanzar
+C 0xA5FC 0xD34B la Y del submarino
+C 0xA601 0xD366 la Y del torpedo
+C 0xA604 0xD34E hacia donde mira: 1, a la derecha
+C 0xA608 torpedo_a_la_derecha: Sale hacia donde mira
+C 0xA60A el dibujo que mira a la izquierda
+C 0xA60C 0xD367 el dibujo del torpedo
+C 0xA60F 0xD34A la X del submarino
+C 0xA612 sale por delante
+C 0xA614 0xD365 la X del torpedo
+C 0xA619 0xD368 que hace el torpedo
+C 0xA61D el que mira a la derecha
+C 0xA61F 0xD367 el dibujo del torpedo
+C 0xA622 0xD34A la X del submarino
+C 0xA627 0xD365 la X del torpedo
+C 0xA62C 2: va a la derecha
+C 0xA634 se ha soltado: a girar
+C 0xA636 0xD368 que hace el torpedo
+C 0xA639 0xD365 la X del torpedo
+C 0xA63C tres puntos por cuadro
+C 0xA63E 0xD365 la X del torpedo
+C 0xA643 torpedo_quita: Lo quita
+C 0xA647 0xD365 la X del torpedo
+C 0xA64A la punta del torpedo
+C 0xA64E toca_roca: ¿Hay roca en ese punto?
+C 0xA651 contra la roca, se pierde
+C 0xA659 4: gira
+C 0xA65B 0xD368 que hace el torpedo
+C 0xA65E 0xD365 la X del torpedo
+C 0xA663 0xD365 la X del torpedo
+C 0xA666 se sale por la derecha
+C 0xA66A torpedo_quita: Lo quita
+C 0xA66E 0xD365 la X del torpedo
+C 0xA679 toca_roca: ¿Hay roca en ese punto?
+C 0xA67C torpedo_quita: Lo quita
+C 0xA680 inclinado hacia la derecha
+C 0xA682 0xD367 el dibujo del torpedo
+C 0xA685 0xD365 la X del torpedo
+C 0xA688 toca_roca: ¿Hay roca en ese punto?
+C 0xA68D torpedo_quita: Lo quita
+C 0xA691 desde ahora, hacia arriba
+C 0xA693 0xD368 que hace el torpedo
+C 0xA697 inclinado hacia la izquierda
+C 0xA699 0xD367 el dibujo del torpedo
+C 0xA69C 0xD365 la X del torpedo
+C 0xA6A3 toca_roca: ¿Hay roca en ese punto?
+C 0xA6A8 torpedo_quita: Lo quita
+C 0xA6AC 5: sube
+C 0xA6AE 0xD368 que hace el torpedo
+C 0xA6B2 de pie
+C 0xA6B4 0xD367 el dibujo del torpedo
+C 0xA6B7 0xD366 la Y del torpedo
+C 0xA6BA tres puntos por cuadro
+C 0xA6BC 0xD366 la Y del torpedo
+C 0xA6BF la superficie
+C 0xA6C3 torpedo_quita: Lo quita
+C 0xA6C6 torpedo_llega: Ha llegado arriba: ¿le ha dado al destructor?
+C 0xA6C9 0xD365 la X del torpedo
+C 0xA6CF toca_roca: ¿Hay roca en ese punto?
+C 0xA6D2 torpedo_quita: Lo quita
+C 0xA6D7 empieza la explosion
+C 0xA6DA 0xD3A4 la cuenta de la explosion
+C 0xA6DD en la linea 18
+C 0xA6DF 0xD3A2 la Y de la explosion
+C 0xA6E2 0xD365 la X del torpedo
+C 0xA6E5 ¿habia ya uno tocado?
+C 0xA6E8 0xD371 que le pasa al destructor: 0 navega, 1 tocado, 2 se hunde, 3 no esta
+C 0xA6EC torpedo_falla: No le ha dado
+C 0xA6EE ocho puntos a cada lado
+C 0xA6F4 0xD369 la X del destructor
+C 0xA6F9 24 puntos de ancho
+C 0xA6FC torpedo_falla: No le ha dado
+C 0xA702 tocado
+C 0xA704 torpedo_falla: No le ha dado
+C 0xA706 1: tocado
+C 0xA708 0xD371 que le pasa al destructor: 0 navega, 1 tocado, 2 se hunde, 3 no esta
+C 0xA70C 0xD374 los cuadros que lleva tocado
+C 0xA70F el ruido de acertar
+C 0xA715 el de fallar
+C 0xA71C 0xD368 que hace el torpedo
+C 0xA71F 212: fuera de la pantalla
+C 0xA721 0xD366 la Y del torpedo
+C 0xA725 0xD3A3 por que dibujo va la explosion; FF, ninguna
+C 0xA72A explosion_quita: Sin explosion
+C 0xA72D cuatro sprites
+C 0xA732 0xD3D7 los sprites de la explosion
+C 0xA735 la Y del sprite
+C 0xA737 su X
+C 0xA73D la Y del sprite
+C 0xA73F su X
+C 0xA749 la Y del sprite
+C 0xA74B su X
+C 0xA751 la Y del sprite
+C 0xA753 su X
+C 0xA757 0xD3A4 la cuenta de la explosion
+C 0xA75B 0xD3A4 la cuenta de la explosion
+C 0xA75E cada cuatro cuadros
+C 0xA762 0xD3A4 la cuenta de la explosion
+C 0xA765 0xD3A3 por que dibujo va la explosion; FF, ninguna
+C 0xA769 doce dibujos
+C 0xA76D ya esta
+C 0xA76F 0xD3A3 por que dibujo va la explosion; FF, ninguna
+C 0xA773 0xD3D7 los sprites de la explosion
+C 0xA776 cuatro sprites: 16 bytes
+C 0xA778 D3h: fuera de la pantalla
+C 0xA77E las diez, aunque solo se usan seis
+C 0xA782 0xD3A0 cuantas cargas hay a la vez
+C 0xA787 mueve_carga: Una: baja, choca con la roca o con el submarino
+C 0xA78A cuatro bytes por carga
+C 0xA792 0xD376 las diez cargas de profundidad: 4 bytes cada una
+C 0xA795 0xD3A7 los 32 sprites: Y, X y dibujo
+C 0xA79B las diez, a los sprites
+C 0xA79E la Y
+C 0xA7A1 D3h: fuera de la pantalla
+C 0xA7A3 suelta_carga: Una nueva, si toca
+C 0xA7A6 su cuenta
+C 0xA7AF un punto cada dos cuadros
+C 0xA7B5 la Y
+C 0xA7B9 la Y
+C 0xA7BC 184: el fondo
+C 0xA7C0 la Y
+C 0xA7C6 la Y
+C 0xA7C9 la X
+C 0xA7CE toca_roca: ¿Hay roca en ese punto?
+C 0xA7D5 roca: desaparece
+C 0xA7DB su centro
+C 0xA7E3 0xD34A la X del submarino
+C 0xA7E8 lo que ocupa el submarino
+C 0xA7EC ocho puntos de margen
+C 0xA7F0 ¿por encima?
+C 0xA7F8 ¿por debajo?
+C 0xA7FC ¿a la izquierda?
+C 0xA804 ¿a la derecha?
+C 0xA807 le ha dado
+C 0xA80A el bit 2: le ha dado una carga
+C 0xA80C 0xD351 como acaba: bit 0, encallado; bit 1, sin aire; bit 2, le ha dado una carga
+C 0xA815 cada cuatro cuadros da una vuelta
+C 0xA81D el dibujo
+C 0xA822 cuatro dibujos
+C 0xA826 vuelta al primer dibujo
+C 0xA828 el dibujo
+C 0xA82B su cuenta
+C 0xA82F 0xD371 que le pasa al destructor: 0 navega, 1 tocado, 2 se hunde, 3 no esta
+C 0xA833 solo si el destructor navega
+C 0xA834 0xD39F cada cuantos cuadros suelta una carga
+C 0xA838 0xD39E los cuadros que lleva sin soltar otra
+C 0xA83F ¿toca ya?
+C 0xA843 0xD39E los cuadros que lleva sin soltar otra
+C 0xA848 0xD39E los cuadros que lleva sin soltar otra
+C 0xA84B desde la linea 48
+C 0xA84F 0xD369 la X del destructor
+C 0xA854 la X
+C 0xA857 un dibujo al azar
+C 0xA85F el dibujo
+C 0xA862 su cuenta
+C 0xA867 0xD371 que le pasa al destructor: 0 navega, 1 tocado, 2 se hunde, 3 no esta
+C 0xA86C destructor_tocado: Tiembla 32 cuadros
+C 0xA86F 2: se hunde
+C 0xA871 destructor_se_hunde: Baja hasta tocar la roca
+C 0xA874 3: no esta
+C 0xA876 destructor_vuelve: Y sale otro por un lado
+C 0xA879 0xD369 la X del destructor
+C 0xA87C 0xD36C cuantos cuadros va hacia el mismo lado
+C 0xA880 0xD36B los cuadros que lleva hacia el mismo lado
+C 0xA884 0xD36B los cuadros que lleva hacia el mismo lado
+C 0xA888 un rato al azar
+C 0xA88B 0xD36B los cuadros que lleva hacia el mismo lado
+C 0xA88E R, que cambia solo: el azar
+C 0xA890 hasta 112 cuadros
+C 0xA896 0xD36C cuantos cuadros va hacia el mismo lado
+C 0xA899 hacia donde este el submarino
+C 0xA8A3 a la derecha
+C 0xA8A6 0xD36D hacia donde va el destructor: 1, a la derecha
+C 0xA8A9 0xD36D hacia donde va el destructor: 1, a la derecha
+C 0xA8B0 el borde de la izquierda
+C 0xA8B5 se da la vuelta
+C 0xA8B7 0xD36D hacia donde va el destructor: 1, a la derecha
+C 0xA8C3 y el de la derecha
+C 0xA8C5 se da la vuelta
+C 0xA8C6 0xD36D hacia donde va el destructor: 1, a la derecha
+C 0xA8CC 0xD369 la X del destructor
+C 0xA8CF pinta_destructor: Sus seis sprites y la espuma
+C 0xA8D2 0xD374 los cuadros que lleva tocado
+C 0xA8D6 0xD374 los cuadros que lleva tocado
+C 0xA8DA tiembla un punto
+C 0xA8DE 0xD36A la Y del destructor
+C 0xA8E1 otro color
+C 0xA8E3 0xD36E el dibujo del destructor
+C 0xA8E9 32 cuadros
+C 0xA8EC vuelve a su sitio
+C 0xA8EE 0xD36A la Y del destructor
+C 0xA8F2 0xD36E el dibujo del destructor
+C 0xA8F5 0xD372 los torpedos que aguanta aun
+C 0xA8F9 un torpedo menos
+C 0xA8FD destructor_aguanta: Aun aguanta otro torpedo
+C 0xA900 0xD427 los hundidos
+C 0xA903 ¿ya no caben mas?
+C 0xA906 compara_de: HL con DE
+C 0xA90C 0xD427 los hundidos
+C 0xA90F se hunde
+C 0xA912 2: se hunde
+C 0xA914 0xD371 que le pasa al destructor: 0 navega, 1 tocado, 2 se hunde, 3 no esta
+C 0xA919 0xD36E el dibujo del destructor
+C 0xA91D 0xD375 la cuenta de hundirse
+C 0xA920 pinta_destructor: Sus seis sprites y la espuma
+C 0xA924 0xD371 que le pasa al destructor: 0 navega, 1 tocado, 2 se hunde, 3 no esta
+C 0xA927 pinta_destructor: Sus seis sprites y la espuma
+C 0xA92A 0xD369 la X del destructor
+C 0xA92D 0xD375 la cuenta de hundirse
+C 0xA931 0xD375 la cuenta de hundirse
+C 0xA936 cuatro puntos cada cuatro cuadros
+C 0xA938 cuatro puntos mas abajo
+C 0xA93D 0xD375 la cuenta de hundirse
+C 0xA941 debajo del agua mira si hay roca
+C 0xA949 toca_roca_2x4: ¿Hay roca en cuatro casillas de ancho por dos de alto? Con acarreo, si
+C 0xA94F 3: ya no esta
+C 0xA951 ha llegado al fondo
+C 0xA954 32 cuadros hasta el siguiente
+C 0xA956 0xD375 la cuenta de hundirse
+C 0xA959 el ruido de reventar
+C 0xA95E 0xD400 un sprite que se queda a medias
+C 0xA961 0xD369 la X del destructor
+C 0xA964 pinta_destructor: Sus seis sprites y la espuma
+C 0xA967 0xD375 la cuenta de hundirse
+C 0xA96B 0xD375 la cuenta de hundirse
+C 0xA96F pinta_destructor: Sus seis sprites y la espuma
+C 0xA972 por la izquierda o por la derecha, al azar
+C 0xA975 R, que cambia solo: el azar
+C 0xA97B o por la derecha
+C 0xA97D 0xD369 la X del destructor
+C 0xA980 sube_dificultad: Cada cuatro hundidos sube la dificultad
+C 0xA983 lo que aguanta segun la dificultad
+C 0xA986 0xD372 los torpedos que aguanta aun
+C 0xA98A 0xD371 que le pasa al destructor: 0 navega, 1 tocado, 2 se hunde, 3 no esta
+C 0xA98D 0xD36E el dibujo del destructor
+C 0xA990 0xD370 la cuenta de la espuma
+C 0xA994 0xD370 la cuenta de la espuma
+C 0xA997 la espuma, cada 12 cuadros
+C 0xA99C 0xD370 la cuenta de la espuma
+C 0xA99F 0xD36F el dibujo de su espuma
+C 0xA9AA 0xD36F el dibujo de su espuma
+C 0xA9AD 0xD369 la X del destructor
+C 0xA9B1 0xD40F los sprites del destructor
+C 0xA9B5 la Y del sprite
+C 0xA9B7 su X
+C 0xA9B9 0xD36E el dibujo del destructor
+C 0xA9C1 la Y del sprite
+C 0xA9C3 su X
+C 0xA9CA los del otro lado
+C 0xA9CC 24 dibujos mas alla
+C 0xA9CE 0xD36D hacia donde va el destructor: 1, a la derecha
+C 0xA9DA 0xD36D hacia donde va el destructor: 1, a la derecha
+C 0xA9E1 0xAA2C Lo mismo para el destructor
+C 0xA9E5 0xD000 un sitio de paso
+C 0xA9E8 0xD369 la X del destructor
+C 0xA9F5 la Y del sprite
+C 0xA9F7 su X
+C 0xA9F9 su dibujo
+C 0xAA00 la Y del sprite
+C 0xAA02 su X
+C 0xAA04 su dibujo
+C 0xAA08 0xD000 un sitio de paso
+C 0xAA0C 0xD369 la X del destructor
+C 0xAA12 0xD36F el dibujo de su espuma
+C 0xAA1B la Y del sprite
+C 0xAA1D su X
+C 0xAA1F su dibujo
+C 0xAA26 la Y del sprite
+C 0xAA28 su X
+C 0xAA2A su dibujo
+C 0xAA31 decenas de millar
+C 0xAA34 divide_16: DE entre BC: el cociente en DE y el resto en HL
+C 0xAA38 de numero a cifra
+C 0xAA3A 0xD429 los hundidos, en cifras
+C 0xAA3E los millares
+C 0xAA41 millares
+C 0xAA45 de numero a cifra
+C 0xAA47 0xD42A la segunda cifra
+C 0xAA4E las centenas
+C 0xAA51 centenas
+C 0xAA52 de numero a cifra
+C 0xAA54 0xD42B la tercera cifra
+C 0xAA57 entre diez
+C 0xAA59 decenas y unidades
+C 0xAA5D decenas y unidades
+C 0xAA5F 0xD42C la cuarta cifra
+C 0xAA62 decenas
+C 0xAA63 de numero a cifra
+C 0xAA65 0xD42D la quinta cifra
+C 0xAA69 0xD3A5 los hundidos desde la ultima vez que subio la dificultad
+C 0xAA6D 0xD3A5 los hundidos desde la ultima vez que subio la dificultad
+C 0xAA70 cada cuatro
+C 0xAA73 vuelve a contar
+C 0xAA74 0xD3A5 los hundidos desde la ultima vez que subio la dificultad
+C 0xAA77 0xD3A6 la dificultad, de 0 a 7
+C 0xAA7F siete, como mucho
+C 0xAA81 0xD3A6 la dificultad, de 0 a 7
+C 0xAA8A la tabla de saltos
+C 0xAA8F nivel_0: Como al principio
+C 0xAA92 nivel_1: Aguantan dos torpedos
+C 0xAA95 nivel_2: Cuatro torpedos
+C 0xAA98 nivel_3: Seis torpedos, y cargas mas a menudo
+C 0xAA9B nivel_4: Cargas mas a menudo aun
+C 0xAA9E nivel_5: El decorado corre mas
+C 0xAAA1 nivel_6: Y mas
+C 0xAAA5 dos torpedos
+C 0xAAA7 0xD373 los torpedos que aguanta el proximo
+C 0xAAAB cuatro torpedos
+C 0xAAAD 0xD373 los torpedos que aguanta el proximo
+C 0xAAB3 0xD373 los torpedos que aguanta el proximo
+C 0xAAB6 cada 208 cuadros
+C 0xAAB8 0xD39F cada cuantos cuadros suelta una carga
+C 0xAABC cada 112 cuadros
+C 0xAABE 0xD39F cada cuantos cuadros suelta una carga
+C 0xAAC2 cada 12 cuadros
+C 0xAAC4 0xD348 cada cuantos cuadros corre el decorado
+C 0xAAC8 cada 8 cuadros
+C 0xAACA 0xD348 cada cuantos cuadros corre el decorado
+C 0xAACE 0xD348 cada cuantos cuadros corre el decorado
+C 0xAAD2 0xD349 los cuadros que lleva sin correr
+C 0xAAD6 0xD349 los cuadros que lleva sin correr
+C 0xAAD9 aun no toca
+C 0xAADC 0xD349 los cuadros que lleva sin correr
+C 0xAADF 0xD346 por que columna del fondo se va
+C 0xAAE3 el fondo mide 256 columnas
+C 0xAAE6 compara_bc: HL con BC
+C 0xAAEB y vuelve a la 48
+C 0xAAEE 0xD346 por que columna del fondo se va
+C 0xAAF1 corre_filas: Todas las filas, una casilla a la izquierda
+C 0xAAF5 18 filas
+C 0xAAF7 0xD107 el decorado, una casilla a la derecha
+C 0xAAFA 0xD106 el decorado: 18 filas de 32 casillas
+C 0xAAFD 31 casillas
+C 0xAB0D una mas
+C 0xAB1D una mas
+C 0xAB2D una mas
+C 0xAB3D la fila siguiente
+C 0xAB41 la columna que entra, por la derecha
+C 0xAB43 pinta_columna: Una columna del fondo del mar, en la columna A
+C 0xAB4A 0xD106 el decorado: 18 filas de 32 casillas
+C 0xAB4F 0xD346 por que columna del fondo se va
+C 0xAB52 18 bytes por columna
+C 0xAB53 por dos
+C 0xAB57 por 18
+C 0xAB59 donde estan las columnas
+C 0xAB60 18 filas
+C 0xAB63 una casilla
+C 0xAB65 32 casillas mas abajo en la pantalla
+C 0xAB6F 0xD3A3 por que dibujo va la explosion; FF, ninguna
+C 0xAB75 0xD3A3 por que dibujo va la explosion; FF, ninguna
+C 0xAB7B que dibujo toca
+C 0xAB7F cuantos
+C 0xAB82 por 128
+C 0xAB84 128 bytes cada uno
+C 0xAB8A 0xC93E Los ocho dibujos de la explosion, de 32 x 32
+C 0xAB8F 0xD103 el puerto de ordenes del VDP
+C 0xAB95 R#14
+C 0xAB97 R#14: los bits altos de la direccion
+C 0xAB9E en 0x3E00
+C 0xABA4 128 bytes
+C 0xABA6 ocho de golpe
+C 0xABB8 16 veces
+C 0xABCA 0xD103 el puerto de ordenes del VDP
+C 0xABD2 R#14: los bits altos de la direccion
+C 0xABDB en 0x1E00
+C 0xABDF 0xD3A7 los 32 sprites: Y, X y dibujo
+C 0xABE2 128 bytes
+C 0xABE4 un sprite
+C 0xABEE los 32
+C 0xABF3 0xD103 el puerto de ordenes del VDP
+C 0xABFC R#14: los bits altos de la direccion
+C 0xAC04 en 0x18C0: la fila 6
+C 0xAC0A 0xD106 el decorado: 18 filas de 32 casillas
+C 0xAC0D 18 filas
+C 0xAC0F una fila entera de golpe
+C 0xAC1E sin comprobar nada: no hay tiempo
+C 0xAC2E mas
+C 0xAC3E y mas
+C 0xAC51 la fila siguiente
+C 0xAC55 0xD103 el puerto de ordenes del VDP
+C 0xAC5E R#14: los bits altos de la direccion
+C 0xAC68 en la primera fila, columna 23
+C 0xAC6C 0xD35B la barra del aire: 8 casillas
+C 0xAC82 0xD103 el puerto de ordenes del VDP
+C 0xAC8B R#14: los bits altos de la direccion
+C 0xAC95 en la primera fila, columna 9
+C 0xAC99 0xD429 los hundidos, en cifras
+C 0xACAE en los primeros 64 KB de la VRAM
+C 0xACAF por un sitio de paso
+C 0xACB1 vram_lee: Para leer
+C 0xACB4 0xD100 el puerto de leer datos del VDP
+C 0xACB8 0xD000 un sitio de paso
+C 0xACBE 256 bytes
+C 0xACC4 en los primeros 64 KB de la VRAM
+C 0xACC5 vram_escribe: La direccion de la VRAM donde se escribe
+C 0xACC8 0xD102 el puerto de datos del VDP
+C 0xACCC 0xD000 un sitio de paso
+C 0xACD2 y a su sitio
+C 0xACF0 16 bits
+C 0xACF4 un bit cada vez
+C 0xACF8 ¿cabe?
+C 0xAD06 ocho bits
+C 0xAD0A ¿cabe?
+C 0xAD13 lo que se escribe, aparte
+C 0xAD14 0xD103 el puerto de ordenes del VDP
+C 0xAD1A primero el valor
+C 0xAD1D y despues el registro
+C 0xAD22 0xF3E0 copia de R#1
+C 0xAD25 bit 6 de R#1
+C 0xAD27 0xF3E0 copia de R#1
+C 0xAD2D pon_registro: El registro C del VDP
+C 0xAD33 0xF3E0 copia de R#1
+C 0xAD36 todos menos el bit 6
+C 0xAD38 0xF3E0 copia de R#1
+C 0xAD3E pon_registro: El registro C del VDP
+C 0xAD45 ¿los 64 KB de arriba?
+C 0xAD4F R#14: los bits altos
+C 0xAD51 R#14: los bits altos de la direccion
+C 0xAD53 pon_registro: El registro C del VDP
+C 0xAD58 el bit 6: para escribir
+C 0xAD5A 0xD103 el puerto de ordenes del VDP
+C 0xAD6A ¿los 64 KB de arriba?
+C 0xAD76 R#14: los bits altos de la direccion
+C 0xAD78 pon_registro: El registro C del VDP
+C 0xAD7B 0xD103 el puerto de ordenes del VDP
+C 0xAD7F sin el bit 6: para leer
+C 0xAD81 sin el bit 6: para leer
+C 0xAD90 vram_escribe: La direccion de la VRAM donde se escribe
+C 0xAD95 0xD102 el puerto de datos del VDP
+C 0xAD99 siempre el mismo
+C 0xAD9E ¿quedan?
+C 0xAD9F ¿quedan?
+C 0xADAB vram_escribe: La direccion de la VRAM donde se escribe
+C 0xADB1 0xD102 el puerto de datos del VDP
+C 0xADB5 un byte
+C 0xADBD ¿quedan?
+C 0xADC8 el color, aparte
+C 0xADCC pon_registro: El registro C del VDP
+C 0xADCF rojo y azul
+C 0xADD3 y verde
+C 0xADD6 y verde

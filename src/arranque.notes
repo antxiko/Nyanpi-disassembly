@@ -1,0 +1,21 @@
+L 0xC01E arranca  La ROM de disco entra aqui
+D 0xC000 0xC01E ficha_disco  El principio de un disco de MSX-DOS, con la marca de este: "DS #NYAN"
+D 0xC04C 0xC054 cargando  "Loading ", su sitio para la marca del disco, el final de renglon y el "$"
+D 0xC054 0xC05F cargando_marca  Donde se copia la marca del disco: ocho letras, retorno, salto y "$"
+D 0xC05F 0xC200 arranque_ceros  Ceros hasta el final del sector
+C 0xC01E la primera vez llega sin acarreo, y vuelve
+C 0xC01F 0
+C 0xC020 La subranura 0 en todas las paginas
+C 0xC023 el nombre que MSX-DOS busca, a otro sitio
+C 0xC026 El mensaje, en su sitio
+C 0xC02C Ocho letras: la marca del disco
+C 0xC02E BDOS 9: "Loading DS #NYAN"
+C 0xC031 BDOS 9: escribir
+C 0xC033 El BDOS escribe LOADING y la marca
+C 0xC036 BDOS 1Ah: donde leer
+C 0xC03B Se le dice al disco
+C 0xC03E el sector 1408
+C 0xC041 31 sectores
+C 0xC044 BDOS 2Fh
+C 0xC046 Lee los 31 sectores
+C 0xC049 y salta a DMSYS

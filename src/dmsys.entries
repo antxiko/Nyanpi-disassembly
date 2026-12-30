@@ -1,0 +1,7 @@
+0x0179   # jp a un programa que aqui no esta (0x2EE1); nadie lo llama
+0x017C   # volver a encenderlo todo; nadie lo llama
+0x0E3F   # la llama el residente (0xC14C)
+0x0E64   # la llama el residente (0xC162)
+0x0E80   # la llama el residente (0xC179)
+0x0ED8   # cargar tambien el modulo siguiente; el jr de delante se lo salta
+0x0F93   # se copia a 0xC000 y se ejecuta alli

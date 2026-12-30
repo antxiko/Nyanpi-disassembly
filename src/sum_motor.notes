@@ -1,0 +1,700 @@
+L 0x4000 cuadro_e  Un cuadro de musica: aqui salta el gancho
+L 0x4003 toca_e  Tocar una musica
+L 0x4006 calla_e  Callar
+L 0x4014 cuadro  Si el cuadro anterior no ha acabado, no hace nada
+L 0x4092 toca  Empieza la partitura que esta en HL
+L 0x40B3 toca_tablas  Donde estan sus instrumentos, sus duraciones y sus vibratos
+L 0x40FE toca_tambores  El tono de los tambores
+L 0x410C toca_ya  Y a tocar
+L 0x410E pon_voces  Las seis voces de FM y las tres que se usan si no hay tambores
+L 0x4116 pon_voces_4116
+L 0x4136 pon_voces_4136
+L 0x4144 pon_voz  Los valores del principio de una voz
+L 0x4163 pon_partitura  Por donde empieza una voz
+L 0x4177 lee_puntero  Una direccion de la partitura: se cuenta desde su principio
+L 0x4183 calla  Callar
+L 0x418E calla_fm  Suelta las nueve voces de FM
+L 0x4196 calla_fm_4196
+L 0x419E borra_voces  Todas las voces, a cero
+L 0x41B1 musica  Las seis voces de FM, y los tambores o tres voces mas
+L 0x4201 musica_nueve  Sin tambores: nueve voces
+L 0x4216 apagandose  La musica baja un poco cada tantos cuadros
+L 0x423E apagandose_423E
+L 0x4242 voz  Una voz: ¿se ha acabado su nota?
+L 0x4264 voz_sigue  Lee lo que viene en la partitura
+L 0x426A voz_lee  Un byte: nota, o una orden si pasa de 7Fh
+L 0x429E o_compas  Orden 0: el compas
+L 0x42A2 o_desafina  Orden 1: desafinar
+L 0x42A6 o_vibrato  Orden 2: el vibrato, cinco datos detras
+L 0x42C9 o_octava_baja  Orden 3: una octava menos
+L 0x42CE o_octava_sube  Orden 4: una octava mas
+L 0x42D3 o_volumen  Orden 5: el volumen
+L 0x42D9 o_portamento  Orden 6: el portamento, de la tabla
+L 0x430A o_ligada  Orden 7: la nota siguiente, sin volver a atacar
+L 0x430E o_nada  Ordenes que aqui no hacen nada
+L 0x430F o_nada_1  Lleva un dato, y no se usa
+L 0x4310 o_nada_2  Lo mismo
+L 0x4311 o_sostenida  Orden 12: el pedal
+L 0x431E voz_instrumento  De 80h a BFh: el instrumento
+L 0x435D voz_instrumento_435D
+L 0x435F voz_instrumento_fijo  Uno de los 15 que lleva el chip
+L 0x4369 pon_instrumento  Uno propio: ocho registros
+L 0x436D pon_instrumento_436D
+L 0x4379 voz_volumen_mas  De C0h a CFh: el volumen sube o baja
+L 0x4394 voz_volumen_baja  Con el signo cambiado
+L 0x439C voz_volumen_pon  Y lo apunta
+L 0x43A2 voz_octava  De D0h a D7h: la octava
+L 0x43A8 voz_corte  De D8h a DFh: cuanto antes se corta la nota
+L 0x43AF voz_nota  Una nota: arriba lo que dura, abajo cual es; 0, silencio
+L 0x43C3 voz_nota_43C3
+L 0x4407 empieza_portamento  Si la voz lleva portamento, lo prepara
+L 0x440C calcula_portamento  De cuanto se aparta y cuanto cambia en cada paso
+L 0x4450 calcula_portamento_pon  Lo apunta
+L 0x4463 calcula_portamento_pon_4463
+L 0x4475 calcula_tono  El tono de la nota, con su octava y lo que se desafine
+L 0x449F pon_tono  El tono, al chip
+L 0x44D0 suelta_nota  Suelta la nota
+L 0x44D6 pon_volumen  El volumen y el instrumento, al chip
+L 0x44E3 pon_volumen_44E3
+L 0x44E5 pon_volumen_44E5
+L 0x44F7 voz_cada_cuadro  Lo de cada cuadro: el portamento y el vibrato
+L 0x4528 portamento_vuelta  Ida y vuelta
+L 0x4537 portamento_vuelta_4537
+L 0x453B portamento_paso  Un paso
+L 0x4543 vibrato  El vibrato
+L 0x457B vibrato_empieza  Media vuelta para empezar
+L 0x4588 vibrato_paso  Un paso
+L 0x45A0 vibrato_paso_45A0
+L 0x45A5 vibrato_paso_45A5
+L 0x45A8 vibrato_guarda  Hacia donde va
+L 0x45AF tono_sube  El tono sube
+L 0x45D1 tono_baja  El tono baja
+L 0x45F5 por_8  H por E: el resultado en HL
+L 0x45FA por_8_45FA
+L 0x45FE por_8_45FE
+L 0x4601 duracion  Lo que dura una nota, de la tabla de duraciones
+L 0x460E tambores  Los tambores
+L 0x4629 tambores_lee  Un byte de su partitura
+L 0x4647 tambores_orden  Las ordenes, de la segunda tabla
+L 0x4657 tambores_toca  Un golpe: un bit por tambor
+L 0x467B tambores_espera  Y cuanto se espera
+L 0x4684 tambores_espera_4684
+L 0x4687 tambores_espera_4687
+L 0x4691 tambores_suelta  Suelta alguno
+L 0x46A2 tambores_duracion  La duracion de los que no la traen
+L 0x46A9 tambores_mas  El volumen de uno, un poco mas o menos
+L 0x46BD tambores_mas_46BD
+L 0x46C3 tambores_mas_46C3
+L 0x46C8 tambores_volumen  El volumen de uno
+L 0x46D6 pon_volumen_tambores  Los cinco volumenes, al chip
+L 0x46F1 pon_volumen_tambores_46F1
+L 0x470B volumen_tope  Con lo que se haya apagado, hasta 15
+L 0x4712 o_duraciones  Orden 0: que tabla de duraciones
+L 0x4724 o_marca_mas  Orden 1: suma uno a una bandera
+L 0x472D o_marca  Orden 2: pone una bandera
+L 0x4738 o_vueltas  Orden 3: cuantas vueltas
+L 0x4748 o_repite  Orden 4: vuelve, si quedan vueltas
+L 0x4756 o_salta_a  Salta
+L 0x475B o_salta  Orden 5: salta
+L 0x475F o_llama  Orden 6: toca un trozo y vuelve
+L 0x4779 o_vuelve  Orden 7: vuelve
+L 0x478C o_acaba  Orden 15: la voz ha acabado; si no queda ninguna, calla
+L 0x47A1 lee_salto  Donde se salta, y que contador
+L 0x47AC pon_mezclador  El registro 7 del PSG, para el ruido
+L 0x47B6 pon_psg  Un registro del PSG: B cual, C cuanto
+L 0x47BD pon_fm  Un registro del FM
+L 0x47CC ruidos  Los ruidos, en dos voces del PSG
+L 0x47F6 ruido_empieza  ¿Manda mas que el que suena?
+L 0x483E ruido_voces  Que voces lleva
+L 0x4852 ruido_voces_4852
+L 0x485C ruido_voces_485C
+L 0x486E ruido_voces_486E
+L 0x4885 ruido_sigue  El que este sonando
+L 0x48AE ruido_sigue_48AE
+L 0x48B4 ruido_cada_voz  Una voz y la otra
+L 0x48BC ruido_cada_voz_48BC
+L 0x48EC ruido_cierra_voz  Se ha acabado: cierra la voz
+L 0x48F9 ruido_volumen  El volumen del cuarto de la nota que toque
+L 0x4917 ruido_pinta  Al chip, y a la nota siguiente si toca
+L 0x494E ruido_pinta_494E
+L 0x4966 ruido_tono  El tono, con lo que haya cambiado
+L 0x498A ruido_tono_498A
+L 0x4990 ruido_tono_tope  Como mucho, FFFh
+L 0x4998 ruido_tono_tope_4998
+L 0x49A6 ruido_otra_voz  La otra voz
+L 0x49C4 ruido_nota  Prepara el cambio de tono de una nota
+L 0x49D6 ruido_nota_49D6
+L 0x49E4 ruido_nota_49E4
+L 0x4A03 suma_tope  Suma, sin bajar de cero
+L 0x4A0B ruido_cambia  El cambio de tono de este cuadro
+L 0x4A1D ruido_cambia_4A1D
+L 0x4A22 ruido_cambia_fin  Ha dado una vuelta entera a la cuenta
+L 0x4A2B cambio_nada  Sin cambio
+L 0x4A34 cambio_rampa  Reparte el cambio entre los cuadros que dura
+L 0x4A51 cambio_rampa_4A51
+L 0x4A5A cambio_rampa_4A5A
+L 0x4A62 cambio_rampa_4A62
+L 0x4A64 cambio_rampa_4A64
+L 0x4A7D cambio_rampa_4A7D
+L 0x4A7E cambio_rampa_paso  Un paso
+L 0x4A94 cambio_rampa_paso_4A94
+L 0x4AAB cambio_rampa_paso_4AAB
+L 0x4AB2 cambio_rampa_paso_4AB2
+L 0x4ACB cambio_rampa_paso_4ACB
+D 0x4009 0x4014 variables  Si se apaga, si calla, las banderas y el ruido pedido
+F 0x4009 1
+D 0x4028 0x4048 ordenes_voz  Las 16 ordenes de las voces
+F 0x4028 w8
+D 0x4048 0x4068 ordenes_tambores  Las 16 de los tambores
+F 0x4048 w8
+D 0x4068 0x408C notas_fm  Las doce notas del FM: lo que hay hasta la siguiente, y el tono
+F 0x4068 3
+D 0x408C 0x4092 registros_tambores  Los seis registros del tono de los tambores
+F 0x408C 6
+D 0x4AD2 0x4AEA notas_psg  Las doce notas del PSG
+F 0x4AD2 w12
+D 0x4AEA 0x4CF3 fichas  Las fichas de las voces y las variables, a cero
+D 0x4CF3 0x4D3B ruidos_donde  Los 24 ruidos: donde estan y lo que mandan
+F 0x4CF3 3
+D 0x4D3B 0x4F48 ruidos_datos  Los ruidos: dos bytes de cabecera, a veces tres mas, y siete por nota
+D 0x4F48 0x4F76 sobra  Lo que hay en el fichero detras del motor: no se copia
+C 0x4000 cuadro: Si el cuadro anterior no ha acabado, no hace nada
+C 0x4003 toca: Empieza la partitura que esta en HL
+C 0x4006 calla: Callar
+C 0x4014 ¿aun esta tocando?
+C 0x401A 0x400B si ya se esta tocando un cuadro
+C 0x401D musica: Las seis voces de FM, y los tambores o tres voces mas
+C 0x4020 ruidos: Los ruidos, en dos voces del PSG
+C 0x4024 0x400B si ya se esta tocando un cuadro
+C 0x4094 borra_voces: Todas las voces, a cero
+C 0x4097 calla_fm: Suelta las nueve voces de FM
+C 0x409B 0x4CE7 la partitura
+C 0x409F la primera marca: con tambores o sin ellos
+C 0x40A2 la partitura: lo que sigue
+C 0x40A5 0x4CF2 si va sin tambores
+C 0x40AA pon_voces: Las seis voces de FM y las tres que se usan si no hay tambores
+C 0x40AD 0x4CE9 los instrumentos de la partitura
+C 0x40B3 lee_puntero: Una direccion de la partitura: se cuenta desde su principio
+C 0x40B6 por donde va la partitura
+C 0x40B9 y su parte alta
+C 0x40C0 toca_tablas: Donde estan sus instrumentos, sus duraciones y sus vibratos
+C 0x40C3 0x4009 si la musica se esta apagando, y cada cuanto
+C 0x40C6 0x400A si no hay musica
+C 0x40C9 0x4CE2 la cuenta del compas
+C 0x40CC 0x4CEF cuantas voces han acabado
+C 0x40CF 0x4CE6 si hay que volver a escribir los volumenes
+C 0x40D2 el compas del principio
+C 0x40D6 0x4CE3 los cuadros que faltan para bajar otro poco
+C 0x40DB 0x4CE1 lo que se suma al compas
+C 0x40DE el volumen de los tambores
+C 0x40E2 toca_ya: Y a tocar
+C 0x40E8 pon_fm: Un registro del FM
+C 0x40EC enciende los tambores del chip
+C 0x40F0 pon_fm: Un registro del FM
+C 0x40F3 los cinco volumenes
+C 0x40F6 pon_fm: Un registro del FM
+C 0x40F9 seis registros
+C 0x4101 la partitura: lo que sigue
+C 0x4106 pon_fm: Un registro del FM
+C 0x410A toca_tambores: El tono de los tambores
+C 0x4110 seis voces
+C 0x4117 pon_voz: Los valores del principio de una voz
+C 0x4123 0x4CCB la ficha de los tambores
+C 0x4127 pon_partitura: Por donde empieza una voz
+C 0x412A que voz es
+C 0x4130 las otras tres
+C 0x4137 pon_voz: Los valores del principio de una voz
+C 0x4144 pon_partitura: Por donde empieza una voz
+C 0x4147 la octava
+C 0x414B que voz es
+C 0x414E cuanto antes se corta
+C 0x4152 el volumen
+C 0x4156 lo que se desafina
+C 0x415A sin vibrato ni pedal
+C 0x415E como suena
+C 0x4163 lee_puntero: Una direccion de la partitura: se cuenta desde su principio
+C 0x4166 por donde va la partitura
+C 0x4169 y su parte alta
+C 0x416C a donde se vuelve
+C 0x416F y su parte alta
+C 0x4172 los cuadros que le quedan a la nota
+C 0x4177 la partitura: lo que sigue
+C 0x417A y su parte alta
+C 0x4184 calla_fm: Suelta las nueve voces de FM
+C 0x4189 0x400A si no hay musica
+C 0x418E de la 0Eh en adelante: los registros de soltar
+C 0x4191 pon_fm: Un registro del FM
+C 0x4196 pon_fm: Un registro del FM
+C 0x419E 0x4B24 las nueve voces de FM: 47 bytes cada una
+C 0x41A1 462 bytes a cero
+C 0x41AD 0x400A si no hay musica
+C 0x41B1 0x400A si no hay musica
+C 0x41B6 0x4CE2 la cuenta del compas
+C 0x41B9 el compas: solo se toca si la cuenta da la vuelta
+C 0x41BF 0x4CE5 si este cuadro no toca
+C 0x41C2 0x4009 si la musica se esta apagando, y cada cuanto
+C 0x41C6 apagandose: La musica baja un poco cada tantos cuadros
+C 0x41C9 la segunda voz
+C 0x41CD voz: Una voz: ¿se ha acabado su nota?
+C 0x41D0 la tercera
+C 0x41D4 voz: Una voz: ¿se ha acabado su nota?
+C 0x41D7 la cuarta
+C 0x41DB voz: Una voz: ¿se ha acabado su nota?
+C 0x41DE la quinta
+C 0x41E2 voz: Una voz: ¿se ha acabado su nota?
+C 0x41E5 la sexta
+C 0x41E9 voz: Una voz: ¿se ha acabado su nota?
+C 0x41F0 voz: Una voz: ¿se ha acabado su nota?
+C 0x41F3 0x4CF2 si va sin tambores
+C 0x41F7 musica_nueve: Sin tambores: nueve voces
+C 0x41FA los tambores van en su propia ficha
+C 0x41FE tambores: Los tambores
+C 0x4201 la septima
+C 0x4205 voz: Una voz: ¿se ha acabado su nota?
+C 0x4208 la octava
+C 0x420C voz: Una voz: ¿se ha acabado su nota?
+C 0x420F la novena
+C 0x4213 voz: Una voz: ¿se ha acabado su nota?
+C 0x4217 0x4CE6 si hay que volver a escribir los volumenes
+C 0x421A 0x4CE3 los cuadros que faltan para bajar otro poco
+C 0x421D aun no toca bajar
+C 0x421F 0x4009 si la musica se esta apagando, y cada cuanto
+C 0x4225 0x4CE6 si hay que volver a escribir los volumenes
+C 0x4228 0x4CE4 cuanto se ha bajado ya
+C 0x4230 ¿ya no se oye?
+C 0x4231 0x4009 si la musica se esta apagando, y cada cuanto
+C 0x4236 0x400A si no hay musica
+C 0x4239 calla_fm: Suelta las nueve voces de FM
+C 0x423E 0x4CE4 cuanto se ha bajado ya
+C 0x4242 ¿ya ha acabado?
+C 0x424B 0x4CE5 si este cuadro no toca
+C 0x4250 los cuadros que le quedan a la nota
+C 0x4253 voz_sigue: Lee lo que viene en la partitura
+C 0x4255 cuanto antes se corta
+C 0x4258 ¿ya toca soltarla?
+C 0x425C ¿va ligada con la siguiente?
+C 0x4261 la suelta
+C 0x4264 por donde va la partitura
+C 0x4267 y su parte alta
+C 0x426D a donde vuelve cada orden: al byte siguiente
+C 0x4276 voz_instrumento: De 80h a BFh: el instrumento
+C 0x427B voz_volumen_mas: De C0h a CFh: el volumen sube o baja
+C 0x4280 voz_octava: De D0h a D7h: la octava
+C 0x4285 voz_corte: De D8h a DFh: cuanto antes se corta la nota
+C 0x428A la orden, dentro de la propia instruccion que lee la tabla
+C 0x4298 0x4028 Las 16 ordenes de las voces
+C 0x429E 0x4CE1 lo que se suma al compas
+C 0x42A2 lo que se desafina
+C 0x42A6 ¿lleva vibrato?
+C 0x42AC 22h: donde guarda la ficha el vibrato
+C 0x42C4 ¿ya ha empezado el vibrato?
+C 0x42CA la octava
+C 0x42CF la octava
+C 0x42D3 el volumen
+C 0x42D6 pon_volumen: El volumen y el instrumento, al chip
+C 0x42D9 ¿lleva portamento?
+C 0x42DF ¿lleva portamento?
+C 0x42E9 0x4CED sus vibratos
+C 0x42EF 29h: donde guarda el portamento
+C 0x4301 ¿esta sonando?
+C 0x4305 calcula_portamento: De cuanto se aparta y cuanto cambia en cada paso
+C 0x430A ¿sigue sin volver a atacar?
+C 0x4311 ¿sostenida?
+C 0x4317 como suena
+C 0x431A como suena
+C 0x4323 de 16 en adelante, propio
+C 0x4333 14 bytes por instrumento
+C 0x433B o_vibrato: Orden 2: el vibrato, cinco datos detras
+C 0x433F 0x4CF0 el instrumento que esta puesto en el FM
+C 0x4347 ¿es el que ya estaba?
+C 0x4348 0x4CF0 el instrumento que esta puesto en el FM
+C 0x434F que voz es
+C 0x4352 de numero a cifra
+C 0x4357 pon_fm: Un registro del FM
+C 0x435A pon_instrumento: Uno propio: ocho registros
+C 0x4363 el instrumento
+C 0x4366 el instrumento, en los cuatro bits de arriba
+C 0x4371 los ocho, uno a uno
+C 0x4379 el volumen
+C 0x4386 lo que cambia, con su signo
+C 0x438E voz_volumen_pon: Y lo apunta
+C 0x4392 voz_volumen_pon: Y lo apunta
+C 0x4397 voz_volumen_pon: Y lo apunta
+C 0x439C sin salirse
+C 0x439F pon_volumen: El volumen y el instrumento, al chip
+C 0x43A4 la octava
+C 0x43A8 duracion: Lo que dura una nota, de la tabla de duraciones
+C 0x43AB cuanto antes se corta
+C 0x43B0 por donde va la partitura
+C 0x43B3 y su parte alta
+C 0x43B6 ¿va ligada con la siguiente?
+C 0x43BB ¿la siguiente va ligada?
+C 0x43BF ¿va ligada con la siguiente?
+C 0x43C8 duracion: Lo que dura una nota, de la tabla de duraciones
+C 0x43CB los cuadros que le quedan a la nota
+C 0x43D1 15: sigue la que habia
+C 0x43D7 calcula_tono: El tono de la nota, con su octava y lo que se desafine
+C 0x43DA como suena
+C 0x43DD ¿sigue sin volver a atacar?
+C 0x43E3 el vibrato empieza otra vez
+C 0x43E8 vibrato: lo que tarda en empezar
+C 0x43EB los cuadros para el vibrato
+C 0x43EF lo que se aparta del tono
+C 0x43F2 y su parte alta
+C 0x43F5 los decimales de lo que se aparta
+C 0x43F9 la nota esta sonando
+C 0x43FC ¿ya ha empezado el vibrato?
+C 0x4400 ¿esta sonando?
+C 0x4404 pon_tono: El tono, al chip
+C 0x4407 ¿lleva portamento?
+C 0x440C ¿el portamento ha acabado?
+C 0x4410 portamento: lo deprisa que va
+C 0x4413 lo que hay hasta el semitono
+C 0x4416 por_8: H por E: el resultado en HL
+C 0x4419 el intervalo por el semitono
+C 0x441C y su parte alta
+C 0x441F lo que baja
+C 0x4422 y su parte alta
+C 0x4426 portamento: cuantos semitonos
+C 0x4429 por_8: H por E: el resultado en HL
+C 0x442F por_8: H por E: el resultado en HL
+C 0x443B 7.5 de redondeo
+C 0x4444 portamento: cada cuanto y hacia donde
+C 0x4448 calcula_portamento_pon: Lo apunta
+C 0x4450 lo que se aparta del tono
+C 0x4453 y su parte alta
+C 0x4456 como esta la voz
+C 0x445B portamento: cada cuanto y hacia donde
+C 0x4463 portamento: lo que tarda en empezar
+C 0x4466 portamento: los cuadros para el paso
+C 0x4469 portamento: cuantos pasos
+C 0x446C los pasos que quedan
+C 0x4471 como esta la voz
+C 0x4479 la tabla de notas esta en 0x4068: tres bytes cada una
+C 0x4482 0x4068 Las doce notas del FM: lo que hay hasta la siguiente, y el tono
+C 0x4485 lo que hay hasta el semitono
+C 0x448B lo que se desafina
+C 0x4493 la octava
+C 0x4498 el tono de la nota
+C 0x449B y su parte alta
+C 0x449F el tono de la nota
+C 0x44A2 y su parte alta
+C 0x44A5 lo que se aparta del tono
+C 0x44A8 a 0x10: la parte baja del tono
+C 0x44B0 que voz es
+C 0x44B7 pon_fm: Un registro del FM
+C 0x44BB a 0x20: octava, pedal y si suena
+C 0x44BE como suena
+C 0x44CD pon_fm: Un registro del FM
+C 0x44D0 ¿esta sonando?
+C 0x44D4 pon_tono: El tono, al chip
+C 0x44D6 lo que se haya apagado
+C 0x44DB el volumen
+C 0x44E8 y con el instrumento
+C 0x44EA el instrumento
+C 0x44EE que voz es
+C 0x44F1 de numero a cifra
+C 0x44F4 pon_fm: Un registro del FM
+C 0x44F7 0x4CE6 si hay que volver a escribir los volumenes
+C 0x44FB pon_volumen: El volumen y el instrumento, al chip
+C 0x44FE como esta la voz
+C 0x4503 vibrato: El vibrato
+C 0x4507 vibrato: El vibrato
+C 0x4509 portamento: los cuadros para el paso
+C 0x450D portamento: cada cuanto y hacia donde
+C 0x4512 cada cuantos cuadros
+C 0x4515 los pasos que quedan
+C 0x4518 portamento_paso: Un paso
+C 0x451A portamento: cada cuanto y hacia donde
+C 0x451E portamento_vuelta: Ida y vuelta
+C 0x4522 como esta la voz
+C 0x4525 vibrato: El vibrato
+C 0x4528 portamento: cuantos pasos
+C 0x452B los pasos que quedan
+C 0x4538 como esta la voz
+C 0x453D tono_baja: El tono baja
+C 0x4540 tono_sube: El tono sube
+C 0x4546 los cuadros para el vibrato
+C 0x454A ¿ya ha empezado el vibrato?
+C 0x454E ¿ya ha empezado?
+C 0x4550 lo que hay hasta el semitono
+C 0x4553 vibrato: lo que sube
+C 0x4556 por_8: H por E: el resultado en HL
+C 0x4559 lo que sube
+C 0x455C y su parte alta
+C 0x455F vibrato: lo que baja
+C 0x4562 por_8: H por E: el resultado en HL
+C 0x4565 lo que baja
+C 0x4568 y su parte alta
+C 0x456D vibrato: cuantos pasos baja
+C 0x4570 vibrato: cada cuanto, y hacia donde empieza
+C 0x4574 vibrato_empieza: Media vuelta para empezar
+C 0x4578 vibrato: cuantos pasos sube
+C 0x457D los pasos que quedan
+C 0x4580 los decimales de lo que se aparta
+C 0x4584 ¿ya ha empezado el vibrato?
+C 0x4588 vibrato: cada cuanto, y hacia donde empieza
+C 0x458D los cuadros para el vibrato
+C 0x4590 los pasos que quedan
+C 0x4593 vibrato_guarda: Hacia donde va
+C 0x459B vibrato: cuantos pasos sube
+C 0x45A2 vibrato: cuantos pasos baja
+C 0x45A5 los pasos que quedan
+C 0x45A8 como esta la voz
+C 0x45AD tono_baja: El tono baja
+C 0x45AF lo que sube
+C 0x45B2 y su parte alta
+C 0x45B5 los decimales de lo que se aparta
+C 0x45B9 los decimales que se arrastran
+C 0x45C0 lo que se aparta del tono
+C 0x45C4 lo que se aparta del tono
+C 0x45C7 y su parte alta
+C 0x45CB y su parte alta
+C 0x45CE pon_tono: El tono, al chip
+C 0x45D1 lo que baja
+C 0x45D4 y su parte alta
+C 0x45D7 los decimales de lo que se aparta
+C 0x45DB los decimales de lo que se aparta
+C 0x45E3 lo que se aparta del tono
+C 0x45E7 lo que se aparta del tono
+C 0x45EA y su parte alta
+C 0x45EF y su parte alta
+C 0x45F2 pon_tono: El tono, al chip
+C 0x45F7 ocho bits
+C 0x45FA suma si el bit es 1
+C 0x4603 su tabla de duraciones
+C 0x4607 y su parte alta
+C 0x460E ¿ya ha acabado?
+C 0x4613 0x4CE6 si hay que volver a escribir los volumenes
+C 0x4617 los volumenes, otra vez
+C 0x461A 0x4CE5 si este cuadro no toca
+C 0x461F los cuadros que le quedan a la nota
+C 0x4623 por donde va la partitura
+C 0x4626 y su parte alta
+C 0x462C tambores_toca: Un golpe: un bit por tambor
+C 0x4635 tambores_suelta: Suelta alguno
+C 0x463A tambores_duracion: La duracion de los que no la traen
+C 0x463F tambores_mas: El volumen de uno, un poco mas o menos
+C 0x4644 tambores_volumen: El volumen de uno
+C 0x4649 dos bytes por orden
+C 0x4651 la direccion, de la segunda tabla
+C 0x465A tambores_espera: Y cuanto se espera
+C 0x465F y su parte alta
+C 0x4664 los que se van a tocar, se sueltan antes
+C 0x4667 pon_fm: Un registro del FM
+C 0x466F y se tocan
+C 0x4672 y su parte alta
+C 0x4678 pon_fm: Un registro del FM
+C 0x4680 bit 5: trae detras lo que dura
+C 0x4684 el instrumento
+C 0x4687 los cuadros que le quedan a la nota
+C 0x468A por donde va la partitura
+C 0x468D y su parte alta
+C 0x4694 y su parte alta
+C 0x4697 los que no se han soltado
+C 0x4699 y su parte alta
+C 0x469F pon_fm: Un registro del FM
+C 0x46A2 duracion: Lo que dura una nota, de la tabla de duraciones
+C 0x46A5 el instrumento
+C 0x46B1 0x4CDA los cinco volumenes de los tambores
+C 0x46B6 no menos que 0
+C 0x46BD ni mas que 15
+C 0x46C5 pon_volumen_tambores: Los cinco volumenes, al chip
+C 0x46D0 0x4CDA los cinco volumenes de los tambores
+C 0x46D7 lo que se haya apagado
+C 0x46E1 0x4CDA los cinco volumenes de los tambores
+C 0x46E6 volumen_tope: Con lo que se haya apagado, hasta 15
+C 0x46EA registro 36h: el bombo
+C 0x46EC pon_fm: Un registro del FM
+C 0x46F3 volumen_tope: Con lo que se haya apagado, hasta 15
+C 0x46FD volumen_tope: Con lo que se haya apagado, hasta 15
+C 0x4703 pon_fm: Un registro del FM
+C 0x4715 ocho duraciones por tabla
+C 0x471A ocho bytes por tabla
+C 0x471B su tabla de duraciones
+C 0x4720 y su parte alta
+C 0x4727 las banderas, en la misma pagina que el motor
+C 0x4730 en la pagina 40h, desde 0Ch
+C 0x473B el contador, dentro de la instruccion
+C 0x4744 cuantas vueltas quedan
+C 0x4748 lee_salto: Donde se salta, y que contador
+C 0x474E cuantas vueltas quedan
+C 0x4756 0x4CE7 la partitura
+C 0x475D o_salta_a: Salta
+C 0x4762 a donde se vuelve
+C 0x4765 aqui se vuelve
+C 0x4768 su tabla de duraciones
+C 0x476B y su parte alta
+C 0x476E cuenta desde el principio de la partitura
+C 0x4771 y su parte alta
+C 0x4774 0x4CE7 la partitura
+C 0x4779 a donde se vuelve
+C 0x477C y su parte alta
+C 0x477F las duraciones que habia
+C 0x4782 y su parte alta
+C 0x4785 su tabla de duraciones
+C 0x4788 y su parte alta
+C 0x478D ¿ya ha acabado?
+C 0x4791 siete partes: seis voces y los tambores
+C 0x479B 0x400A si no hay musica
+C 0x479E calla_fm: Suelta las nueve voces de FM
+C 0x47A5 los dos bits de arriba: que contador
+C 0x47A9 el registro de la ficha: del 6 al 9
+C 0x47AC 0x4013 el registro 7 del PSG, para el ruido
+C 0x47B7 el puerto A0h: que registro del PSG
+C 0x47BA el puerto A1h: lo que se escribe
+C 0x47BD una espera: el FM es lento
+C 0x47C2 por los puertos 7Ch y 7Dh
+C 0x47CC 0x400E el ruido que se pide
+C 0x47D0 ¿se pide alguno?
+C 0x47D9 0x400E el ruido que se pide
+C 0x47DE 0x400F donde esta el ruido que se pide con el bit 7
+C 0x47E1 el bit 7: esta fuera de la tabla
+C 0x47E9 tres bytes por ruido
+C 0x47EB 0x4CF3 donde esta cada ruido y lo que manda
+C 0x47F6 0x4012 lo que manda el ruido que suena
+C 0x47FA el que suena manda mas
+C 0x47FF 0x4012 lo que manda el ruido que suena
+C 0x4804 0x4011 si hay un ruido en marcha
+C 0x4809 0x4013 el registro 7 del PSG, para el ruido
+C 0x4813 38h: sin ruido blanco
+C 0x4815 ruido_voces: Que voces lleva
+C 0x481C 0x4AEB el tono del ruido
+C 0x4827 0x4AF0 como cambia el ruido blanco
+C 0x4830 0x4AFC lo que cambia
+C 0x4836 0x4AFB lo que tarda en cambiar
+C 0x483A 0x4AFA la cuenta del cambio
+C 0x483E 0x4AEC si lleva ruido blanco
+C 0x4842 pon_mezclador: El registro 7 del PSG, para el ruido
+C 0x4846 0x4AFE las dos voces del ruido
+C 0x484A 0x4013 el registro 7 del PSG, para el ruido
+C 0x485A de dos voces, las que diga el primer byte
+C 0x485C por que cuarto de la nota va
+C 0x485F los cuadros que lleva en ese cuarto
+C 0x4863 la nota que sigue
+C 0x4866 y su parte alta
+C 0x486E ¿esta voz lleva ruido?
+C 0x4878 siete bytes por nota
+C 0x4882 0x4AED lo que hay que saltar para la nota siguiente
+C 0x4885 0x4011 si hay un ruido en marcha
+C 0x488B 0x4AEF si queda alguna voz del ruido
+C 0x488E 0x4AEC si lleva ruido blanco
+C 0x4892 ruido_cada_voz: Una voz y la otra
+C 0x4894 0x4AF0 como cambia el ruido blanco
+C 0x4898 ruido_cambia: El cambio de tono de este cuadro
+C 0x489B 0x4AF7 cuanto ha cambiado ya
+C 0x489E 0x4AEB el tono del ruido
+C 0x48A4 el registro 6 llega a 31
+C 0x48B1 pon_psg: Un registro del PSG: B cual, C cuanto
+C 0x48B4 0x4AFE las dos voces del ruido
+C 0x48B9 0x4AEA de que voz del PSG se trata
+C 0x48BC ¿esta voz lleva ruido?
+C 0x48C0 ruido_otra_voz: La otra voz
+C 0x48C3 la nota que sigue
+C 0x48C6 y su parte alta
+C 0x48CD por que cuarto de la nota va
+C 0x48D0 los cuadros que lleva en ese cuarto
+C 0x48D3 ruido_nota: Prepara el cambio de tono de una nota
+C 0x48D6 por que cuarto de la nota va
+C 0x48DB cuatro cuartos por nota
+C 0x48DF 0x4AEA de que voz del PSG se trata
+C 0x48E3 ruido_cierra_voz: Se ha acabado: cierra la voz
+C 0x48E8 ruido_cierra_voz: Se ha acabado: cierra la voz
+C 0x48EC 0x4013 el registro 7 del PSG, para el ruido
+C 0x48EF el bit de esa voz, cerrado
+C 0x48F0 0x4013 el registro 7 del PSG, para el ruido
+C 0x48F3 pon_mezclador: El registro 7 del PSG, para el ruido
+C 0x48F7 ruido_pinta: Al chip, y a la nota siguiente si toca
+C 0x48FA 0x4011 si hay un ruido en marcha
+C 0x48FD 0x4AEF si queda alguna voz del ruido
+C 0x4902 dos volumenes por byte
+C 0x4911 ruido_pinta: Al chip, y a la nota siguiente si toca
+C 0x491A 0x4AEA de que voz del PSG se trata
+C 0x4920 pon_psg: Un registro del PSG: B cual, C cuanto
+C 0x4923 ruido_cambia: El cambio de tono de este cuadro
+C 0x4926 los cuadros que lleva en ese cuarto
+C 0x4929 los cuadros que lleva en ese cuarto
+C 0x492C cuantos cuadros dura cada cuarto
+C 0x492F ruido_tono: El tono, con lo que haya cambiado
+C 0x4931 ¿se ha acabado el cuarto?
+C 0x4934 los cuadros que lleva en ese cuarto
+C 0x4938 por que cuarto de la nota va
+C 0x493F ¿el cambio vuelve a empezar en cada cuarto?
+C 0x4943 ruido_tono: El tono, con lo que haya cambiado
+C 0x4945 ¿el cambio vuelve a empezar?
+C 0x4949 ruido_cambia: El cambio de tono de este cuadro
+C 0x494C ruido_tono: El tono, con lo que haya cambiado
+C 0x494E ¿es la ultima nota?
+C 0x4952 era la ultima
+C 0x4958 0x4AED lo que hay que saltar para la nota siguiente
+C 0x495C la nota que sigue
+C 0x495F y su parte alta
+C 0x4962 por que cuarto de la nota va
+C 0x4966 la nota y la octava
+C 0x496E las doce notas
+C 0x4970 0x4AD2 Las doce notas del PSG
+C 0x4977 cuanto ha cambiado ya
+C 0x497A y su parte alta
+C 0x497D suma_tope: Suma, sin bajar de cero
+C 0x4987 ruido_tono_tope: Como mucho, FFFh
+C 0x498A una octava, la mitad
+C 0x4998 0x4AEA de que voz del PSG se trata
+C 0x499E dos registros por voz
+C 0x49A3 pon_psg: Un registro del PSG: B cual, C cuanto
+C 0x49AB 0x4AEA de que voz del PSG se trata
+C 0x49B5 0x4AEF si queda alguna voz del ruido
+C 0x49B8 0x4011 si hay un ruido en marcha
+C 0x49BD 0x4012 lo que manda el ruido que suena
+C 0x49C0 0x4AEC si lleva ruido blanco
+C 0x49C4 cuanto, y de que clase
+C 0x49CC lo que cambia el tono
+C 0x49D7 por_8: H por E: el resultado en HL
+C 0x49E4 lo que cambia
+C 0x49E7 y su parte alta
+C 0x49F5 que clase de cambio: ninguno, rampa, onda o golpes
+C 0x49F8 lo que tarda
+C 0x49FB lo que tarda
+C 0x49FE ¿ya ha empezado el cambio?
+C 0x4A0F ¿ya ha empezado el cambio?
+C 0x4A13 que clase de cambio: ninguno, rampa, onda o golpes
+C 0x4A1B cambio_rampa_paso: Un paso
+C 0x4A1E cambio_nada: Sin cambio
+C 0x4A20 ¿ha empezado?
+C 0x4A22 ¿ya ha empezado el cambio?
+C 0x4A26 ¿ya ha empezado el cambio?
+C 0x4A2B cuanto ha cambiado ya
+C 0x4A2F y su parte alta
+C 0x4A34 lo que tarda
+C 0x4A37 cuantos cuadros dura
+C 0x4A3A lo que cambia
+C 0x4A3D con su signo
+C 0x4A40 lo que tiene que cambiar
+C 0x4A43 y su parte alta
+C 0x4A51 cuantos cuadros dura
+C 0x4A5A division de 16 bits
+C 0x4A66 el resto, aparte
+C 0x4A6A cuanto cambia en cada cuadro
+C 0x4A6D y su parte alta
+C 0x4A70 lo que sobra de la division
+C 0x4A74 cuanto ha cambiado ya
+C 0x4A77 y su parte alta
+C 0x4A7A el resto que se arrastra
+C 0x4A7E cuanto cambia en cada cuadro
+C 0x4A81 y su parte alta
+C 0x4A84 lo que falta
+C 0x4A87 y su parte alta
+C 0x4A8E el signo
+C 0x4A94 cuanto ha cambiado ya
+C 0x4A97 y su parte alta
+C 0x4A9B el resto que se arrastra
+C 0x4A9E lo que sobra se reparte
+C 0x4AA3 cuantos cuadros dura
+C 0x4AA8 cuantos cuadros dura
+C 0x4AB2 cuanto ha cambiado ya
+C 0x4AB5 y su parte alta
+C 0x4AB8 el resto que se arrastra
+C 0x4ABB ¿ya ha llegado?
+C 0x4AC2 lo que tiene que cambiar
+C 0x4AC7 y su parte alta
+C 0x4ACB cuanto ha cambiado ya
+C 0x4ACE lo nuevo

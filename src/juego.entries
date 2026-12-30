@@ -1,0 +1,13 @@
+0x4293   # la interrupcion: 0x4287 apunta aqui el gancho
+0x4322   # la rutina del gato: su direccion se escribe en la ficha de la tarea (0xD000)
+0x4991   # la rutina de un torno: la pone 0x460A en la ficha
+0x4B76   # la rutina de un brazo del torno: la pone 0x4B59 en la ficha
+0x4286   # la vuelta que se mete en la pila en 0x402A
+0x4003   # probar la ronda: la llama el editor (0x8699 del menu)
+0x4317   # la vuelta que se mete en la pila en 0x4311
+0x5058   # la rutina de la marca de elegir gato: la pone 0x5D5A
+0x511E   # el gato que corre: la pone 0x5EC1
+0x5160   # el que se para: la pone 0x5EC6
+0x5440   # rellenar un bloque; nadie la llama
+0x59A4   # otra copia de vram_escribe; nadie la llama
+0x426A   # llamar al gancho que habia; nadie la llama

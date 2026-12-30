@@ -1,0 +1,3 @@
+!tabla 0x4028 32   # las ordenes de las partituras: saltan 0x429C y 0x4655
+0x44F7   # la vuelta que se mete en la pila en 0x4247: lo que se hace en cada cuadro
+0x4A22   # la vuelta que se mete en la pila en 0x4A0B

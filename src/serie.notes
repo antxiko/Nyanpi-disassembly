@@ -1,0 +1,359 @@
+L 0x4000 entrada_serie  Prepara la pantalla y toca la musica 1 de DMSYS
+L 0x402A editor  El editor de rondas
+L 0x4056 serie_bucle  Espera a que se elija
+L 0x40AA serie_basic  Un juego en BASIC: escribe RUN "fichero" y arranca el BASIC
+L 0x40BD serie_basic_40BD
+L 0x40C7 serie_basic_40C7
+L 0x40D6 serie_com  Un programa .COM: lo carga y lo ejecuta como si estuviera MSX-DOS
+L 0x40F2 serie_com_40F2
+L 0x40FB serie_com_40FB
+L 0x416D com_salto  Se copia a 0xD000: baja el programa a 0x0100 y salta
+L 0x417B com_bdos  Se copia a 0xD600 y hace de BDOS para el programa
+L 0x418D com_bdos_418D
+L 0x418E com_bdos_pasa  Lo demas, al BDOS de verdad
+L 0x4191 com_bdos_pasa_4191
+L 0x4196 com_bdos_fcb  Las que llevan un FCB, con el FCB copiado arriba
+L 0x41DF serie_disco  Un disco con su propio arranque: lee su sector y salta
+L 0x4202 serie_modulo  Otro modulo de DMSYS
+L 0x421E bdos_corrido  Se copia a 0xD800: suma 32 a cada sector que se pida
+L 0x422B bdos_corrido_422B
+L 0x422F mira_f1  Con F1 apretada, sin musica de FM
+L 0x424A serie_mueve  ¿Se mueve la marca?
+L 0x4260 serie_mueve_4260
+L 0x426C serie_mueve_426C
+L 0x4278 serie_atras  El juego de antes
+L 0x4285 serie_atras_4285
+L 0x4291 serie_color  La marca, con el color del juego elegido
+L 0x42BD serie_cambia_disco  Mira que disco hace falta y espera a que se ponga
+L 0x42D2 serie_disco_1  Los tres ultimos juegos estan en el disco 1
+L 0x42E0 serie_pide_disco  Ensenia que disco hay que poner
+L 0x42E5 serie_pide_disco_42E5
+L 0x42E8 serie_pide_disco_42E8
+L 0x42F1 serie_pide_disco_42F1
+L 0x430C lee_arranque  Lee el sector 0 del disco
+L 0x4321 mira_marca  Compara su etiqueta
+L 0x4326 mira_marca_4326
+L 0x4330 mira_marca_4330
+L 0x4342 serie_recuadro  Un recuadro alrededor del juego elegido: lo pinta o lo quita
+L 0x43A1 pinta_bloque  Escribe letras seguidas. Nadie la llama
+L 0x43A3 pinta_bloque_43A3
+L 0x43A4 pinta_bloque_43A4
+L 0x43C1 espera_vdp  Espera a que el VDP acabe
+L 0x43C9 lee_estado  El registro de estado 2
+L 0x43E8 desempaqueta  Datos comprimidos, a la VRAM
+L 0x43F5 desempaqueta_43F5
+L 0x43FA desempaqueta_43FA
+L 0x4400 vram_escribe  La direccion de la VRAM donde se escribe
+L 0x441E copia_bloque  Copia un bloque de la VRAM a otra parte
+L 0x4460 rellena_bloque  Rellena un bloque de un color. Nadie la llama
+L 0x4499 abre_recuadro  El recuadro del juego elegido llena la pantalla linea a linea. Nadie la llama
+L 0x4538 abre_recuadro_4538
+D 0x41BA 0x41DF fcb_corrido  Sitio para el FCB: va detras de com_bdos
+D 0x42AB 0x42BD colores_juegos  El color de la marca en cada juego, dos bytes: solo hay nueve, y para los cuatro ultimos lee los bytes del programa que sigue
+F 0x42AB 2
+D 0x4332 0x433A etiqueta_2  "DS #SUMS"
+D 0x433A 0x4342 etiqueta_1  "DS #NYAN"
+D 0x455B 0x4568 fcb_com  "        COM": el principio de un FCB
+D 0x4568 0x4588 colores_serie  Los colores de la lamina
+F 0x4568 w8
+D 0x4588 0x45A8 colores_serie_negro  Todo negro
+F 0x4588 w8
+D 0x45A8 0x45C8 colores_ahora  Los que se ven
+F 0x45A8 w8
+D 0x45C8 0x45E8 colores_destino_s  A los que se funde
+F 0x45C8 w8
+D 0x45E8 0x45F5 que_hacer  Que hacer con cada juego: del 80h en adelante, RUN
+F 0x45E8 13
+D 0x45F5 0x460F nombres_donde  Donde esta cada nombre
+F 0x45F5 w13
+D 0x460F 0x468B nombres_basic  MOUSE, MOON, SUM, CAR, SUM3, SSR, SUMSIO, HARADER, AHODEMO, SUM64, SM, DARUMA y OPEN, todos .BAS
+D 0x468B 0x46BF recuadros  El recuadro de cada juego, en casillas: columna, fila, ancho y alto
+F 0x468B 4
+D 0x46BF 0x6D14 lamina  La lamina de los trece juegos, comprimida: 256 x 184 puntos
+F 0x46BF 32
+D 0x6D14 0x6E00 restos_serie  Lo que hubiera en la memoria: casi todo ceros
+C 0x4000 la pantalla 4 de DMSYS
+C 0x4002 DMSYS: el modo de pantalla
+C 0x4005 los colores
+C 0x4008 0x45A8 los colores de ahora
+C 0x4010 0x45C8 los colores a los que se funde
+C 0x4013 DMSYS: los 16 colores de golpe
+C 0x4016 0xFF: para siempre
+C 0x4018 la musica 1
+C 0x401A DMSYS: tocar un sonido
+C 0x401D sin esperas entre letras
+C 0x401F 0xC028 lo deprisa que sale el texto
+C 0x4024 0xC011 el color del texto
+C 0x4027 la segunda pagina
+C 0x402A vram_escribe: La direccion de la VRAM donde se escribe
+C 0x402D la lamina con los 13 juegos
+C 0x4030 desempaqueta: Datos comprimidos, a la VRAM
+C 0x4033 los dibujos de la mano y de las herramientas
+C 0x4036 los dibujos de los sprites, en 0x7800
+C 0x4039 256 x 192 puntos
+C 0x403C copia_bloque: Copia un bloque de la VRAM a otra parte
+C 0x4040 0xC023 el modulo que esta puesto
+C 0x4043 un `ret`: nada en cada paso del fundido
+C 0x4045 0xC04B el gancho de cada paso de un fundido
+C 0x4048 0x45C8 los colores a los que se funde
+C 0x404B de los de ahora a los suyos
+C 0x404E la mitad de rapido que se puede
+C 0x4050 DMSYS: fundido de unos colores a otros
+C 0x4053 el recuadro del primero
+C 0x4056 con interrupciones
+C 0x4057 hasta el cuadro siguiente
+C 0x4058 DMSYS: leer el teclado y los mandos
+C 0x405B DMSYS: que la direccion se repita
+C 0x405E 0xC024 las teclas y los botones, sin apretar a 1
+C 0x4061 la barra
+C 0x4063 serie_mueve: ¿Se mueve la marca?
+C 0x4066 la musica se va apagando
+C 0x406B DMSYS: que la musica se vaya apagando
+C 0x406E 0xC023 el modulo que esta puesto
+C 0x4071 el color de cada juego
+C 0x4075 que brazos tiene cada una
+C 0x407A 0x45CA el color 1 del juego elegido
+C 0x407F 0x45CB el color 1, el verde
+C 0x4082 0x45A8 los colores de ahora
+C 0x4085 0x45C8 los colores a los que se funde
+C 0x4088 lo mas despacio que se puede
+C 0x408A DMSYS: fundido de unos colores a otros
+C 0x408D DMSYS: callar la musica
+C 0x4090 serie_cambia_disco: Mira que disco hace falta y espera a que se ponga
+C 0x4093 0xC023 el modulo que esta puesto
+C 0x4099 0x45E8 Que hacer con cada juego: del 80h en adelante, RUN
+C 0x409C que se hace con cada juego
+C 0x409E 0xC023 el modulo que esta puesto
+C 0x40A1 por debajo de 80h, un disco
+C 0x40A3 serie_disco: Un disco con su propio arranque: lee su sector y salta
+C 0x40A6 ¿un .COM?
+C 0x40A8 serie_com: Un programa .COM: lo carga y lo ejecuta como si estuviera MSX-DOS
+C 0x40AA el nombre del fichero
+C 0x40B0 0x45F5 Donde esta cada nombre
+C 0x40B8 a la linea de ordenes
+C 0x40BD una letra
+C 0x40C1 a la linea de ordenes
+C 0x40C8 y un retorno
+C 0x40CB 0x0080 la linea de ordenes: su largo
+C 0x40CE como si no hubiera ROM de arranque
+C 0x40D0 0xFBB1 si esta puesta la ROM del BASIC
+C 0x40D3 DMSYS: dejar el sistema y arrancar el BASIC
+C 0x40D6 "        COM": el principio de un FCB
+C 0x40D9 0xC800 el FCB: la ficha del fichero
+C 0x40DF la ficha del fichero
+C 0x40E7 0x460F MOUSE, MOON, SUM, CAR, SUM3, SSR, SUMSIO, HARADER, AHODEMO, SUM64, SM, DARUMA y OPEN, todos .BAS
+C 0x40EF 0xC801 el nombre del fichero
+C 0x40F2 el nombre
+C 0x40FF el BDOS: el disco
+C 0x4102 BDOS 1Ah: donde leer
+C 0x4107 donde leer
+C 0x410A BDOS 0Fh: abrir un fichero
+C 0x410C 0xC800 el FCB: la ficha del fichero
+C 0x410F abre el fichero
+C 0x4112 16 KB
+C 0x4115 0xC80E el FCB: lo que mide cada registro
+C 0x411B 0xC80C el FCB: por donde se va
+C 0x411E 0xC821 el FCB: que registro
+C 0x4121 0xC823 el FCB: que registro, lo alto
+C 0x4126 0xC800 el FCB: la ficha del fichero
+C 0x412C lo lee
+C 0x412F DMSYS: dejar la maquina como estaba
+C 0x413D un `jp` en 0x0005, la entrada de MSX-DOS
+C 0x413F 0x0005 la entrada del BDOS, como en MSX-DOS
+C 0x4145 0x0006 hasta donde llega la memoria
+C 0x4153 0xC017 el puerto de escribir en el VDP
+C 0x4158 0xFFE7 copia de R#8
+C 0x415B sprites encendidos
+C 0x415D 0xFFE7 copia de R#8
+C 0x4162 R#8: sprites si o no
+C 0x417D de la 0Fh a la 17h, y de la 21h a la 29h, llevan un FCB
+C 0x418E el BDOS: el disco
+C 0x419A 0xD63F el FCB, apartado
+C 0x41A4 0xD63F el FCB, apartado
+C 0x41A7 el BDOS de verdad
+C 0x41AE 0xD63F el FCB, apartado
+C 0x41E1 mira_f1: Con F1 apretada, sin musica de FM
+C 0x41E3 el numero de disco
+C 0x41E5 32 casillas por fila
+C 0x41E8 por 32
+C 0x41F1 BDOS 1Ah: donde leer
+C 0x41F3 el BDOS: el disco
+C 0x41FA BDOS 2Fh: leer sectores
+C 0x41FC el BDOS: el disco
+C 0x41FF DMSYS: dejar la maquina como estaba
+C 0x420D 0xF37E a donde salta el BDOS
+C 0x4210 donde estaba el BDOS
+C 0x4216 0xF37E a donde salta el BDOS
+C 0x4219 como hace la ROM: con acarreo
+C 0x4220 ¿leer sectores?
+C 0x4225 32 sectores mas alla
+C 0x422C el BDOS: el disco
+C 0x422F 0xFCC1 EXPTBL: que ranuras estan divididas
+C 0x4239 la fila 6
+C 0x423E el bit 4
+C 0x4240 DMSYS: volver a cargar el modulo que sigue
+C 0x4243 como si no hubiera FM
+C 0x4244 0xC014 que chip de sonido hay
+C 0x4247 DMSYS: volver a cargar el modulo que sigue
+C 0x424A 0xC025 la direccion: 1 izquierda, 3 abajo, 4 quieto, 5 arriba, 7 derecha
+C 0x424D ¿arriba?
+C 0x424F serie_atras: El juego de antes
+C 0x4251 ¿derecha?
+C 0x4255 ¿abajo?
+C 0x425B serie_atras: El juego de antes
+C 0x425D serie_bucle: Espera a que se elija
+C 0x4260 serie_recuadro: Un recuadro alrededor del juego elegido: lo pinta o lo quita
+C 0x4263 0xC023 el modulo que esta puesto
+C 0x4267 trece juegos
+C 0x426C 0xC023 el modulo que esta puesto
+C 0x426F serie_color: La marca, con el color del juego elegido
+C 0x4272 serie_recuadro: Un recuadro alrededor del juego elegido: lo pinta o lo quita
+C 0x4275 serie_bucle: Espera a que se elija
+C 0x4278 serie_recuadro: Un recuadro alrededor del juego elegido: lo pinta o lo quita
+C 0x427B 0xC023 el modulo que esta puesto
+C 0x4285 0xC023 el modulo que esta puesto
+C 0x4288 serie_color: La marca, con el color del juego elegido
+C 0x428B serie_recuadro: Un recuadro alrededor del juego elegido: lo pinta o lo quita
+C 0x428E serie_bucle: Espera a que se elija
+C 0x4291 0xC023 el modulo que esta puesto
+C 0x4298 0x42AB El color de la marca en cada juego, dos bytes
+C 0x429D 0x45AA el color 1: el de la marca
+C 0x42A2 0x45AB el color 1, el verde
+C 0x42A5 0x45A8 los colores de ahora
+C 0x42A8 DMSYS: los 16 colores de golpe
+C 0x42BD 0xC023 el modulo que esta puesto
+C 0x42C0 los diez primeros, en el disco 2
+C 0x42C2 serie_disco_1: Los tres ultimos juegos estan en el disco 1
+C 0x42C4 lee_arranque: Lee el sector 0 del disco
+C 0x42C9 "DS #SUMS"
+C 0x42CC mira_marca: Compara su etiqueta
+C 0x42D2 lee_arranque: Lee el sector 0 del disco
+C 0x42D5 serie_pide_disco: Ensenia que disco hay que poner
+C 0x42D7 "DS #NYAN"
+C 0x42DA mira_marca: Compara su etiqueta
+C 0x42DD serie_pide_disco: Ensenia que disco hay que poner
+C 0x42E0 el dibujo del disco 1
+C 0x42E5 o el del disco 2
+C 0x42EE copia_bloque: Copia un bloque de la VRAM a otra parte
+C 0x42F1 con interrupciones
+C 0x42F2 hasta el cuadro siguiente
+C 0x42F3 DMSYS: leer el teclado y los mandos
+C 0x42F6 0xC024 las teclas y los botones, sin apretar a 1
+C 0x42F9 hasta que se apriete
+C 0x4306 copia_bloque: Copia un bloque de la VRAM a otra parte
+C 0x4309 serie_cambia_disco: Mira que disco hace falta y espera a que se ponga
+C 0x430C BDOS 1Ah: donde leer
+C 0x4311 el BDOS: el disco
+C 0x4317 un sector
+C 0x431A BDOS 2Fh: leer sectores
+C 0x431C el BDOS: el disco
+C 0x4321 0xB003 la etiqueta del disco que hay puesto
+C 0x4327 ¿la misma letra?
+C 0x4342 0xC023 el modulo que esta puesto
+C 0x4346 cuatro bytes por recuadro
+C 0x434B 0x468B El recuadro de cada juego, en casillas: columna, fila, ancho y alto
+C 0x4352 espera_vdp: Espera a que el VDP acabe
+C 0x4355 0xC017 el puerto de escribir en el VDP
+C 0x435E R#17: por que registro se empieza
+C 0x4360 R#17: a partir de que registro
+C 0x4364 ocho puntos por casilla
+C 0x436A a X
+C 0x436D X, lo alto
+C 0x436F la fila
+C 0x4375 a Y
+C 0x4378 a que pagina
+C 0x437A lo que mide de ancho
+C 0x4380 un punto menos: el borde
+C 0x4381 el ancho
+C 0x4384 el ancho, lo alto
+C 0x4386 lo que mide de alto
+C 0x438D el alto
+C 0x4390 el alto, lo alto
+C 0x4392 color 1
+C 0x4394 el color
+C 0x4397 en que sentido
+C 0x4399 83h: linea o recuadro con XOR
+C 0x439B y la orden: el VDP empieza
+C 0x439E espera_vdp: Espera a que el VDP acabe
+C 0x43A2 desde la letra 0
+C 0x43A8 DMSYS: escribir una letra en un sitio
+C 0x43AC cuatro puntos a la derecha
+C 0x43B3 la letra siguiente
+C 0x43B8 ocho puntos mas abajo
+C 0x43C1 lee_estado: El registro de estado 2
+C 0x43C4 el bit 0: sigue ocupado
+C 0x43C6 espera_vdp: Espera a que el VDP acabe
+C 0x43C9 que nada se cuele entre las dos escrituras al VDP
+C 0x43CA 0xC017 el puerto de escribir en el VDP
+C 0x43CF R#2: ¿sigue ocupado?
+C 0x43D3 R#15: que estado se lee
+C 0x43D7 0xC017 el puerto de escribir en el VDP
+C 0x43DE y se deja como estaba
+C 0x43F3 desempaqueta: Datos comprimidos, a la VRAM
+C 0x43F5 cuantas veces
+C 0x43FE desempaqueta: Datos comprimidos, a la VRAM
+C 0x4400 que nada se cuele entre las dos escrituras al VDP
+C 0x4401 0xC017 el puerto de escribir en el VDP
+C 0x4409 la direccion, bits 14 y 15
+C 0x440D R#14: los bits altos
+C 0x4415 0x40: para escribir
+C 0x441F espera_vdp: Espera a que el VDP acabe
+C 0x4422 que nada se cuele entre las dos escrituras al VDP
+C 0x4423 0xC017 el puerto de escribir en el VDP
+C 0x4428 desde el registro 32
+C 0x442C R#17: desde el registro 32
+C 0x442E R#17: a partir de que registro
+C 0x4431 desde el registro 32
+C 0x4432 copiar desde X
+C 0x4435 X, lo alto
+C 0x4438 desde Y
+C 0x443B de que pagina
+C 0x443E a X
+C 0x4441 X, lo alto
+C 0x4444 a Y
+C 0x4447 a que pagina
+C 0x444A el ancho
+C 0x444D el ancho, lo alto
+C 0x4450 el alto
+C 0x4453 el alto, lo alto
+C 0x4456 el color
+C 0x4458 en que sentido
+C 0x445A D0h: copiar
+C 0x445C D0h: copiar
+C 0x4461 espera_vdp: Espera a que el VDP acabe
+C 0x4464 que nada se cuele entre las dos escrituras al VDP
+C 0x4465 0xC017 el puerto de escribir en el VDP
+C 0x446E R#17: desde el registro 36
+C 0x4470 R#17: a partir de que registro
+C 0x4474 a X
+C 0x4477 X, lo alto
+C 0x447A a Y
+C 0x447D a que pagina
+C 0x4480 el ancho
+C 0x4483 el ancho, lo alto
+C 0x4486 el alto
+C 0x4489 el alto, lo alto
+C 0x448C el color
+C 0x448F en que sentido
+C 0x4491 C0h: rellenar
+C 0x4493 y la orden: el VDP empieza
+C 0x4496 espera_vdp: Espera a que el VDP acabe
+C 0x4499 espera_vdp: Espera a que el VDP acabe
+C 0x449C que nada se cuele entre las dos escrituras al VDP
+C 0x449D 0xC017 el puerto de escribir en el VDP
+C 0x44A6 R#17: por que registro se empieza
+C 0x44BE C0h: rellenar
+C 0x44D0 0xC023 el modulo que esta puesto
+C 0x44D3 seis bytes por juego: otra tabla, que ya no esta
+C 0x44E0 la columna del recuadro
+C 0x44E7 la fila
+C 0x44F0 lo que mide de alto
+C 0x44F7 espera_vdp: Espera a que el VDP acabe
+C 0x44FA que nada se cuele entre las dos escrituras al VDP
+C 0x44FB 0xC017 el puerto de escribir en el VDP
+C 0x4504 R#17: por que registro se empieza
+C 0x4531 D0h: copiar
+C 0x4536 96 lineas desde arriba y 96 desde abajo
+C 0x4545 copia_bloque: Copia un bloque de la VRAM a otra parte
+C 0x4549 191 menos la linea
+C 0x4554 copia_bloque: Copia un bloque de la VRAM a otra parte

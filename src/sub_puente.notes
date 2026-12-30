@@ -1,0 +1,29 @@
+L 0xDD00 toca_e  Tocar la musica
+L 0xDD03 calla_e  Callar
+L 0xDD06 apaga_e  Que se vaya apagando
+L 0xDD09 ruido_e  El ruido A
+L 0xDD0C toca  Pone el gancho y empieza
+L 0xDD1F calla  Calla y quita el gancho
+L 0xDD32 apaga  Se lo dice al motor
+L 0xDD3F ruido  Se lo pide al motor
+C 0xDD00 toca: Pone el gancho y empieza
+C 0xDD03 calla: Calla y quita el gancho
+C 0xDD06 apaga: Se lo dice al motor
+C 0xDD09 ruido: Se lo pide al motor
+C 0xDD0D F7h: el gancho llama al motor
+C 0xDD0F 0xFD9F el gancho de cada cuadro
+C 0xDD12 0xF341 en que ranura esta la memoria de la pagina 0
+C 0xDD16 el motor: tocar
+C 0xDD1A CALSLT: llamar a otra ranura
+C 0xDD1F 0xF341 en que ranura esta la memoria de la pagina 0
+C 0xDD23 el motor: callar
+C 0xDD27 CALSLT: llamar a otra ranura
+C 0xDD2B un `ret`
+C 0xDD2D 0xFD9F el gancho de cada cuadro
+C 0xDD32 0x400F si la musica se apaga, dentro del motor
+C 0xDD35 cada cuatro cuadros
+C 0xDD37 0xF342 en que ranura esta la memoria de la pagina 1
+C 0xDD3A WRSLT: escribir en otra ranura
+C 0xDD3F 0x400C el ruido que se pide, dentro del motor
+C 0xDD43 0xF342 en que ranura esta la memoria de la pagina 1
+C 0xDD46 WRSLT: escribir en otra ranura

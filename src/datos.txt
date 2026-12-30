@@ -1,0 +1,114 @@
+# Que hay en cada tramo del disco: sector+byte donde empieza, bytes, tipo y que es. Lo comprueba tools/plano.py.
+000+000    512  programa  src/arranque.asm
+001+000   1536  marca     la FAT: que sectores son de cada fichero
+004+000   1536  marca     la segunda copia de la FAT
+007+000    800  lista     el directorio: 23 ficheros, con su fecha y su hora; el de NYAN.DAT, del 12 de octubre de 1990
+008+120   2784  resto     restos: lo que hubiera en la memoria o en el disco al grabarlo
+00E+000    512  relleno   00
+00F+000   1024  resto     restos: lo que hubiera en la memoria o en el disco al grabarlo
+011+000    512  relleno   00
+012+000   4856  basic     src/daruma.bas
+01B+0F8    264  resto     restos: detras del final del programa
+01C+000      7  cabecera  DARUMA.M5S: la de BSAVE, 0000 a 769F
+01C+007  30368  dibujos   DARUMA.M5S: la pantalla de Last Darumadedon: SCREEN 5, 256 x 212
+057+0A7    345  resto     restos: detras de los datos
+058+000   1876  basic     src/end.bas
+05B+154    172  resto     restos: el final del ultimo grupo del fichero
+05C+000      4  cabecera  END.M5: la de COPY, 256 x 48 puntos
+05C+004   6144  dibujos   END.M5: los dibujos del final de Sum the Forever
+068+004    508  resto     restos: detras de los datos
+069+000    512  relleno   E5
+06A+000      7  cabecera  MAPPAT.DAT: la de BSAVE, B280 a C17F
+06A+007   3840  dibujos   MAPPAT.DAT: los decorados de Sum the Forever
+071+107    249  resto     restos: detras de los datos
+072+000      7  cabecera  MARIN2.M5S: la de BSAVE, 0000 a 769F
+072+007  30368  dibujos   MARIN2.M5S: la portada de Summarine 707: SCREEN 5, 256 x 212
+0AD+0A7    345  resto     restos: detras de los datos
+0AE+000      4  cabecera  MOJI.M5: la de COPY, 240 x 56 puntos
+0AE+004   6720  dibujos   MOJI.M5: los rotulos de la presentacion
+0BB+044    444  resto     restos: detras de los datos
+0BC+000      7  cabecera  MUSICSUM.COM: la de BSAVE, donde se carga y donde empieza
+0BC+007   5000  programa  src/sum_carga.asm (MUSICSUM.COM)
+0C5+18F    251  programa  src/sum_puente.asm (MUSICSUM.COM)
+0C6+08A   3958  programa  src/sum_motor.asm (MUSICSUM.COM)
+0CE+000   1832  basic     src/open.bas
+0D1+128    216  resto     restos: el final del ultimo grupo del fichero
+0D2+000   1922  basic     src/sumfe.bas
+0D5+182    126  resto     restos: el final del ultimo grupo del fichero
+0D6+000  15360  rondas    NYAN.DAT: las 20 rondas del usuario; vienen nueve de las del juego, una que no esta en el juego y diez vacias
+0F4+000   9216  texto     un trozo del manual de los juegos de la serie Sum, en japones (Shift-JIS): se quedo en sectores libres
+106+000   2048  resto     restos: un trozo de una version anterior de open.bas, dos veces
+10A+000      4  cabecera  OPEN.M5: la de COPY, 130 x 130 puntos
+10A+004   8450  dibujos   OPEN.M5: el titulo de la presentacion
+11A+106    250  relleno   00
+11B+000    512  relleno   E5
+11C+000      4  cabecera  RNDSEL.M5: la de COPY, 256 x 72 puntos
+11C+004   9216  dibujos   RNDSEL.M5: los retratos y los nombres para elegir escenario
+12E+004    508  resto     restos: detras de los datos
+12F+000    512  relleno   E5
+130+000   1781  basic     src/sm.bas
+133+0F5    267  resto     restos: detras del final del programa
+134+000      4  cabecera  SMOVER.M5: la de COPY, 256 x 96 puntos
+134+004  12288  dibujos   SMOVER.M5: los dos dibujos del final de Summarine 707: el capitan y el degradado
+14C+004    508  resto     restos: detras de los datos
+14D+000    512  relleno   E5
+14E+000      7  cabecera  SPRPAT.DAT: la de BSAVE, 9000 a B27F
+14E+007   8832  dibujos   SPRPAT.DAT: los dibujos de los sprites de Sum the Forever
+15F+087    377  relleno   E5
+160+000      7  cabecera  STFE.COL: la de BSAVE, 8800 a 8FFF
+160+007   2048  dibujos   STFE.COL: los colores de las letras y del decorado de Sum the Forever
+164+007    505  relleno   00
+165+000    512  relleno   E5
+166+000      7  cabecera  STFE.PAT: la de BSAVE, 8000 a 87FF
+166+007   2048  dibujos   STFE.PAT: y sus dibujos
+16A+007    505  resto     restos: el final del ultimo grupo del fichero
+16B+000    512  relleno   E5
+16C+000   2560  resto     restos: una version anterior de sumfe.bas
+171+000    512  relleno   E5
+172+000      7  cabecera  SUMFE.BIN: la de BSAVE, donde se carga y donde empieza
+172+007   3422  programa  src/forever.asm (SUMFE.BIN)
+178+165    155  resto     restos: el final del ultimo grupo del fichero
+179+000    512  relleno   E5
+17A+000      7  cabecera  SUMMR.BIN: la de BSAVE, donde se carga y donde empieza
+17A+007  11582  programa  src/submarino.asm (SUMMR.BIN)
+190+145    187  resto     restos: el final del ultimo grupo del fichero
+191+000    512  relleno   E5
+192+000      7  cabecera  SUMMR.COL: la de BSAVE, 8800 a 8FFF
+192+007   2048  dibujos   SUMMR.COL: los colores de las letras y del decorado de Summarine 707
+196+007    505  resto     restos: el final del ultimo grupo del fichero
+197+000    512  relleno   E5
+198+000      7  cabecera  SUMMR.PAT: la de BSAVE, 8000 a 87FF
+198+007   2048  dibujos   SUMMR.PAT: y sus dibujos
+19C+007    505  resto     restos: el final del ultimo grupo del fichero
+19D+000    512  relleno   E5
+19E+000      7  cabecera  SUMUSIC1.COM: la de BSAVE, donde se carga y donde empieza
+19E+007     66  programa  src/sub_carga.asm (SUMUSIC1.COM)
+19E+049     75  programa  src/sub_puente.asm (SUMUSIC1.COM)
+19E+094   6044  programa  src/sub_motor.asm (SUMUSIC1.COM)
+1AA+030    464  resto     restos: el final del ultimo grupo del fichero
+1AB+000    512  relleno   E5
+1AC+000   4096  resto     restos: otra version anterior de open.bas, dos veces
+1B4+000 104448  relleno   E5
+280+000  16384  programa  src/juego.asm
+2A0+000  16384  dibujos   modulo 21: la hoja de casillas y letras, 256 x 128 puntos de SCREEN 5
+2C0+000  11264  programa  src/menu.asm
+2D6+000   5120  relleno   E5
+2E0+000  15360  rondas    modulo 23: las rondas 1 a 20, 24 filas de 32 casillas cada una
+2FE+000   1024  relleno   E5
+300+000  15360  rondas    modulo 24: las rondas 21 a 40
+31E+000   1024  relleno   E5
+320+000   8963  imagen    modulo 25: la pantalla de elegir gato, comprimida
+331+103    253  relleno   00
+332+000   7168  relleno   E5
+340+000  12288  dibujos   modulo 26: seis juegos de 54 dibujos de sprite: los otros gatos
+358+000 266240  relleno   E5
+560+000  11776  programa  src/serie.asm
+577+000   4608  relleno   E5
+580+000   4017  programa  src/dmsys.asm
+587+1B1    634  programa  src/residente.asm
+589+02B     27  programa  src/psg.asm
+589+046     13  programa  src/gancho.asm
+589+053   9645  programa  src/sonido.asm
+59C+000   1536  relleno   E5
+59F+000      2  partida   la ronda a la que se ha llegado, y la misma en decimal: aqui, la 3
+59F+002    510  igual     sector 0: el juego guarda la ronda encima de una copia del arranque

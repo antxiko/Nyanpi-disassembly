@@ -1,0 +1,8 @@
+0x40D6   # el programa .COM: la tabla 0x45E8 no trae ninguno
+0x416D   # se copia a 0xD000 y se ejecuta alli
+0x417B   # se copia a 0xD600 y se ejecuta alli
+0x421E   # se copia a 0xD800 y se ejecuta alli
+0x422F   # mirar una tecla; nadie la llama
+0x43A1   # escribir letras seguidas; nadie la llama
+0x4460   # rellenar un bloque; nadie la llama
+0x4499   # restos de otra version: el recuadro que crece; nadie la llama

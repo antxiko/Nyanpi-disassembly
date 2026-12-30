@@ -1,0 +1,2113 @@
+L 0x4000 entrada  Aqui salta DMSYS al cargar el modulo
+L 0x4003 probar_ronda  Lo que llama el editor con PLAY: jugar la ronda que se esta haciendo
+L 0x4035 arranca  Prepara la pantalla, trae los dibujos y las rondas, y mira hasta donde se ha llegado
+L 0x4062 arranca_4062
+L 0x4064 a_la_portada  Volver a la portada
+L 0x4072 a_la_portada_4072
+L 0x4098 a_la_portada_4098
+L 0x409C a_la_portada_409C
+L 0x40BF parte  Salta a la parte del juego que diga D790
+L 0x40D6 empieza_ronda  Trae el mapa de la ronda, lo pinta y pone al gato
+L 0x40DB empieza_ronda_40DB
+L 0x40DF empieza_ronda_40DF
+L 0x410C empieza_ronda_410C
+L 0x4124 empieza_ronda_4124
+L 0x4135 empieza_ronda_4135
+L 0x414D empieza_ronda_414D
+L 0x4156 empieza_ronda_4156
+L 0x4172 bucle  Un cuadro de la partida
+L 0x41A7 bucle_espera  Espera a que la interrupcion pinte
+L 0x41B1 bucle_espera_41B1
+L 0x41BE espera_cuadro  Espera un cuadro
+L 0x41C9 espera_cuadro_41C9
+L 0x41D5 parpadean  Mientras queden ovillos, cambia los colores cada 16 cuadros
+L 0x4205 mira_escape  STOP, a la portada; ESC, la ronda otra vez
+L 0x4229 mira_escape_4229
+L 0x422E mira_escape_422E
+L 0x4235 mira_escape_4235
+L 0x425B fila_teclado  Lee la fila A del teclado
+L 0x426A gancho_viejo  Llamar al gancho que habia. Nadie la llama
+L 0x426E pon_interrupcion  El gancho de cada cuadro, a la interrupcion del juego
+L 0x4286 quita_interrupcion  Deja el gancho que habia: para leer el disco
+L 0x4293 interrupcion  Sprites, colores, dibujos y musica, en cada cuadro
+L 0x42BE interrupcion_42BE
+L 0x42C1 interrupcion_42C1
+L 0x42E0 interrupcion_42E0
+L 0x42E6 pon_borde  El color del borde. Nadie la llama
+L 0x42FE tareas  Llama a las ocho tareas: el gato y los tornos
+L 0x4304 tareas_4304
+L 0x4317 tareas_vuelta  Aqui vuelve cada tarea
+L 0x431A tareas_vuelta_431A
+L 0x4322 gato  El gato: lee las teclas y sigue por donde iba
+L 0x4340 gato_4340
+L 0x4347 gato_salta  Quieto con el boton de saltar apretado: elige hacia donde
+L 0x4352 gato_salta_4352
+L 0x4393 gato_salta_4393
+L 0x43A0 gato_salta_nada  Lo ha soltado: se queda como estaba
+L 0x43B6 gato_sube  Subiendo
+L 0x43E8 gato_sube_43E8
+L 0x43F8 gato_sobre_borde  Ha encontrado un borde: se mete en el
+L 0x4423 gato_sube_cuenta  ¿Se acaba la subida?
+L 0x442A gato_sube_cuenta_442A
+L 0x443B gato_arriba  En lo mas alto, cinco cuadros quieto
+L 0x447C gato_a_caer  Nada debajo: a caer
+L 0x4496 gato_avanza  Entra en el borde, ocho puntos
+L 0x44AA gato_avanza_44AA
+L 0x44CC gato_sentado  Quieto mucho rato: se sienta y mueve la cola
+L 0x44EA gato_sentado_44EA
+L 0x4504 gato_cae  Cayendo
+L 0x452C gato_cae_452C
+L 0x4539 gato_empuja  Empujando un torno: anda con el
+L 0x455F gato_empuja_455F
+L 0x458E gato_empuja_458E
+L 0x4598 gato_empuja_4598
+L 0x459E gato_empuja_459E
+L 0x45B6 gato_anda  De pie: anda, empuja, coge, sale o se cae
+L 0x45D2 gato_anda_45D2
+L 0x45E7 gato_anda_45E7
+L 0x45F5 gato_anda_45F5
+L 0x4657 gato_coge  ¿Tiene al lado un ovillo?
+L 0x4673 gato_sale  ¿Tiene al lado la salida, y no queda ninguno?
+L 0x4680 gato_sale_4680
+L 0x4698 ronda_acabada  La pantalla se va a oscuras, la ronda sube uno y suena la musica
+L 0x46A2 ronda_acabada_46A2
+L 0x46C3 ronda_acabada_46C3
+L 0x4707 gato_en_el_aire  ¿Hay suelo?
+L 0x4723 gato_mira_salto  ¿Aprieta el boton de saltar?
+L 0x474E gato_mira_salto_474E
+L 0x4752 gato_mira_lado  ¿Izquierda o derecha?
+L 0x4763 gato_mira_lado_4763
+L 0x476F gato_mira_lado_476F
+L 0x477E gato_quieto  Cuenta lo que lleva parado
+L 0x4781 gato_quieto_4781
+L 0x4799 gato_patas  Mueve las patas cada cuatro cuadros
+L 0x47AE gato_patas_47AE
+L 0x47B5 gato_pinta  La mueve y la pinta: dos sprites de dos colores
+L 0x47EA coge  Quita el ovillo del mapa: 2 x 2 casillas
+L 0x4800 coge_4800
+L 0x480E coge_480E
+L 0x482B coge_482B
+L 0x4831 gato_celebra  Ronda acabada: da vueltas sobre si misma durante 320 cuadros
+L 0x4845 gato_celebra_4845
+L 0x4858 gato_celebra_4858
+L 0x487A mueve  Suma la velocidad a la posicion, y saca la casilla
+L 0x48B9 choca  Mira que casillas tiene delante y debajo, o encima
+L 0x48F4 choca_48F4
+L 0x4906 choca_4906
+L 0x4908 choca_4908
+L 0x492B choca_alto  Lo mismo, de arriba abajo
+L 0x495A choca_alto_495A
+L 0x495F choca_alto_495F
+L 0x497E choca_alto_497E
+L 0x4990 choca_alto_4990
+L 0x4991 torno  Un torno empujado: busca el eje, quita los brazos y mira si pueden girar
+L 0x49A2 torno_49A2
+L 0x49A4 torno_49A4
+L 0x49C8 torno_49C8
+L 0x49CD torno_49CD
+L 0x49E4 torno_49E4
+L 0x49EB torno_49EB
+L 0x49FA torno_49FA
+L 0x4A1D torno_4A1D
+L 0x4A33 torno_4A33
+L 0x4A48 torno_4A48
+L 0x4A5E torno_4A5E
+L 0x4A7F torno_4A7F
+L 0x4A97 torno_4A97
+L 0x4AB0 torno_4AB0
+L 0x4ACE torno_izquierdas  Hacia la izquierda: al reves que las agujas del reloj
+L 0x4AE9 torno_izquierdas_4AE9
+L 0x4B02 torno_izquierdas_4B02
+L 0x4B1A torno_izquierdas_4B1A
+L 0x4B34 torno_suena  Si no se ha atascado, suena
+L 0x4B40 torno_suena_4B40
+L 0x4B49 torno_atascado  No puede girar: todos los brazos vuelven a su sitio
+L 0x4B4F crea_brazo  Una tarea por cada brazo que gira
+L 0x4B76 brazo  Un brazo que gira: tres dibujos, ocho cuadros cada uno
+L 0x4B8A brazo_arriba_derecha  Del brazo de arriba al de la derecha
+L 0x4BB4 brazo_arriba_derecha_4BB4
+L 0x4BCA brazo_arriba_derecha_4BCA
+L 0x4BE0 brazo_arriba_derecha_4BE0
+L 0x4C00 brazo_queda_derecha  Lo deja escrito en el mapa: a la derecha del eje
+L 0x4C11 brazo_derecha_abajo  Del de la derecha al de abajo
+L 0x4C3B brazo_derecha_abajo_4C3B
+L 0x4C4D brazo_derecha_abajo_4C4D
+L 0x4C63 brazo_derecha_abajo_4C63
+L 0x4C86 brazo_queda_abajo  Escrito abajo
+L 0x4C97 brazo_abajo_izquierda  Del de abajo al de la izquierda
+L 0x4CC1 brazo_abajo_izquierda_4CC1
+L 0x4CD3 brazo_abajo_izquierda_4CD3
+L 0x4CE9 brazo_abajo_izquierda_4CE9
+L 0x4D0C brazo_queda_izquierda  Escrito a la izquierda
+L 0x4D1D brazo_izquierda_arriba  Del de la izquierda al de arriba
+L 0x4D47 brazo_izquierda_arriba_4D47
+L 0x4D5D brazo_izquierda_arriba_4D5D
+L 0x4D73 brazo_izquierda_arriba_4D73
+L 0x4D93 brazo_queda_arriba  Escrito arriba
+L 0x4DA4 brazo_al_reves  Los cuatro giros al reves
+L 0x4DAC brazo_abajo_derecha  Al reves: de abajo a la derecha
+L 0x4DD6 brazo_abajo_derecha_4DD6
+L 0x4DF5 brazo_abajo_derecha_4DF5
+L 0x4E0B brazo_abajo_derecha_4E0B
+L 0x4E21 brazo_derecha_arriba  Al reves: de la derecha arriba
+L 0x4E4B brazo_derecha_arriba_4E4B
+L 0x4E6B brazo_derecha_arriba_4E6B
+L 0x4E81 brazo_derecha_arriba_4E81
+L 0x4E97 brazo_arriba_izquierda  Al reves: de arriba a la izquierda
+L 0x4EC1 brazo_arriba_izquierda_4EC1
+L 0x4EE5 brazo_arriba_izquierda_4EE5
+L 0x4EFB brazo_arriba_izquierda_4EFB
+L 0x4F0D brazo_izquierda_abajo  Al reves: de la izquierda abajo
+L 0x4F37 brazo_izquierda_abajo_4F37
+L 0x4F5A brazo_izquierda_abajo_4F5A
+L 0x4F70 brazo_izquierda_abajo_4F70
+L 0x4F82 brazo_acaba  La tarea se borra
+L 0x4F9B brazo_sitio  Donde va el sprite: la casilla y lo que diga DE
+L 0x4FB0 brazo_pinta  Los dos sprites del brazo
+L 0x4FDB libre_ancho  ¿Estan vacias tres casillas de ancho por dos de alto? Con acarreo, no
+L 0x4FE3 libre_ancho_4FE3
+L 0x4FE6 libre_ancho_4FE6
+L 0x5014 libre_ancho_5014
+L 0x5016 libre_alto  ¿Y dos de ancho por tres de alto?
+L 0x501E libre_alto_501E
+L 0x5021 libre_alto_5021
+L 0x504C libre_alto_504C
+L 0x504E salta_tabla  Salta a la direccion A de la tabla HL
+L 0x5058 marca  La marca de elegir gato: cuatro columnas y dos filas
+L 0x5071 marca_5071
+L 0x5077 marca_5077
+L 0x507D marca_507D
+L 0x5093 marca_5093
+L 0x5099 marca_5099
+L 0x509F marca_509F
+L 0x50A7 marca_50A7
+L 0x50B9 marca_50B9
+L 0x50C2 marca_50C2
+L 0x50C8 marca_50C8
+L 0x50CD marca_50CD
+L 0x50DB marca_50DB
+L 0x50DF marca_50DF
+L 0x50E4 marca_50E4
+L 0x5100 marca_5100
+L 0x511E corre  El gato de los nombres: corre sin parar
+L 0x5138 corre_5138
+L 0x5160 corre_y_para  La ultima: corre hasta el centro y se sienta
+L 0x516E corre_y_para_516E
+L 0x518B corre_y_para_518B
+L 0x51A7 corre_sentado  Un segundo sentado
+L 0x51BF corre_fin  Y se queda mirando
+L 0x51C2 carga_dibujos  Los dibujos a la pantalla escondida y la portada de elegir gato, comprimida, a la VRAM
+L 0x51E4 carga_dibujos_51E4
+L 0x51EB carga_menu  El modulo 22: la portada y el editor
+L 0x51F3 carga_gatos  El modulo 26: los otros gatos
+L 0x51FB carga_rondas  Las 40 rondas, a la VRAM
+L 0x5220 guarda_ronda  Apunta en el disco hasta donde se ha llegado
+L 0x525C guarda_ronda_mal  No es el disco del juego: no se guarda
+L 0x5261 lee_ronda  Lee del disco hasta donde se llego
+L 0x5294 lee_ronda_5294
+L 0x5296 mira_disco  ¿Es el disco del juego? Mira la etiqueta "DS #NYAN"
+L 0x52B4 mira_disco_52B4
+L 0x52BE mira_disco_52BE
+L 0x52C8 lee_teclas  Las teclas, y cuales acaban de apretarse
+L 0x52DC espera_teclas  Un cuadro, y ¿ha apretado para seguir?
+L 0x52E8 pon_pantalla  SCREEN 5, con sprites de 16 x 16
+L 0x5327 ver_pagina  Que pagina se ve
+L 0x533E espera_vdp  Espera a que el VDP acabe
+L 0x5346 lee_estado  El registro de estado 2
+L 0x5365 manda_bloque  Copia un bloque de la memoria a la pantalla: DE sitio y BC tamano, de ocho en ocho puntos
+L 0x53CD manda_bloque_53CD
+L 0x53D4 copia_bloque  Copia un bloque de una parte a otra de la VRAM
+L 0x5440 rellena_bloque  Rellena un bloque de un color. Nadie la llama
+L 0x5495 pinta_sprites  Los sprites y sus colores, a la VRAM
+L 0x54C3 pinta_sprites_54C3
+L 0x54CA vram_escribe  La direccion de la VRAM donde se escribe
+L 0x54E8 vram_escribe_alta  La misma, en los 64 KB de arriba
+L 0x5508 vram_lee_alta  Para leer de los 64 KB de arriba
+L 0x5526 pon_sprite  Apunta un sprite: D la Y, E la X, B el dibujo y HL sus colores
+L 0x5554 pon_casilla  Pinta la casilla A en la columna D y la fila E
+L 0x556D pinta_ronda  Pinta el mapa, busca al gato y cuenta los ovillos
+L 0x5592 pinta_ronda_5592
+L 0x5595 pinta_ronda_5595
+L 0x559C pinta_ronda_559C
+L 0x55C7 pinta_ronda_55C7
+L 0x55D2 pinta_ronda_55D2
+L 0x55E9 pinta_ronda_55E9
+L 0x55F5 pinta_ronda_55F5
+L 0x55F8 pinta_ronda_55F8
+L 0x560C pon_colores  Los 16 colores
+L 0x5621 pon_dibujos  Los dibujos de los sprites: 54, y lo demas a cero
+L 0x563C pon_dibujos_563C
+L 0x563D pon_dibujos_563D
+L 0x5646 pon_marca  Los dos dibujos de la marca de elegir
+L 0x5655 pide_dibujo  Apunta un dibujo de sprite para cambiarlo en la interrupcion
+L 0x5671 cambia_dibujos  Los cambia
+L 0x567C cambia_dibujos_567C
+L 0x56A8 cambia_dibujos_56A8
+L 0x56A9 pon_numero  Escribe un numero de dos cifras
+L 0x56B5 pon_numero_56B5
+L 0x56B7 pon_numero_56B7
+L 0x56CD pon_numero_56CD
+L 0x56CF pon_numero_56CF
+L 0x56D2 borra_casillas  Borra un trozo del mapa y de la pantalla
+L 0x56D3 borra_casillas_56D3
+L 0x56D6 borra_casillas_56D6
+L 0x56F1 borra_mapa  Solo del mapa
+L 0x56F3 borra_mapa_56F3
+L 0x56F6 borra_mapa_56F6
+L 0x570C que_casilla  Que hay en la columna B y la fila C del mapa
+L 0x571F pon_mapa  Escribe A en el mapa
+L 0x5736 pon_brazo  Lo escribe en el mapa y en la pantalla
+L 0x5754 limpia  La pantalla entera, con el espacio
+L 0x575B limpia_575B
+L 0x575E limpia_575E
+L 0x5774 pon_rotulo  Un rotulo: HL las letras, DE el sitio y BC lo que mide
+L 0x577D pon_rotulo_577D
+L 0x5782 pon_rotulo_5782
+L 0x5799 funde_sube  Un paso de los colores, de menos a mas
+L 0x579B funde_sube_579B
+L 0x57BD funde_sube_57BD
+L 0x57DC funde_sube_57DC
+L 0x57ED funde_acerca  Un paso, cada color uno mas cerca del suyo
+L 0x57EF funde_acerca_57EF
+L 0x580C funde_acerca_580C
+L 0x580E funde_acerca_580E
+L 0x580F funde_acerca_580F
+L 0x5829 funde_acerca_5829
+L 0x582B funde_acerca_582B
+L 0x582C funde_acerca_582C
+L 0x583D aparece  De negro a los colores de la partida
+L 0x584D aparece_584D
+L 0x586B aparece_586B
+L 0x587C funde_a  De lo que haya a los colores HL
+L 0x5884 funde_a_5884
+L 0x58A3 funde_a_58A3
+L 0x58B4 aparece_con  De negro a los colores HL
+L 0x58C7 aparece_con_58C7
+L 0x58E6 aparece_con_58E6
+L 0x58F9 desaparece  A negro
+L 0x58FE desaparece_58FE
+L 0x591C desaparece_591C
+L 0x592D funde_a_2  Lo mismo que 587C
+L 0x5935 funde_a_2_5935
+L 0x5954 funde_a_2_5954
+L 0x5965 descomprime  Una pantalla comprimida que esta en la VRAM, a la pantalla
+L 0x5972 descomprime_5972
+L 0x597E descomprime_597E
+L 0x5988 descomprime_5988
+L 0x598F descomprime_598F
+L 0x5995 descomprime_fin  Para la orden del VDP
+L 0x59A4 vram_escribe_2  Otra copia de vram_escribe. Nadie la llama
+L 0x59C2 abre_pantalla  Empieza a mandar la pantalla entera, byte a byte
+L 0x5A05 cartel_ronda  El cartel "ROUND nn"; pasada la ultima, los nombres
+L 0x5A10 cartel_ronda_5A10
+L 0x5A1E cartel_ronda_5A1E
+L 0x5A40 cartel_ronda_5A40
+L 0x5A56 portada  La portada y su menu
+L 0x5A79 menu_principal  START GAME o EDIT GAME
+L 0x5A85 menu_principal_5A85
+L 0x5AB4 menu_principal_5AB4
+L 0x5ABA menu_principal_5ABA
+L 0x5ABF menu_rondas  INTERNAL o USER DATA
+L 0x5AC7 menu_rondas_5AC7
+L 0x5AD3 menu_rondas_5AD3
+L 0x5B02 menu_rondas_5B02
+L 0x5B08 menu_rondas_5B08
+L 0x5B13 menu_elegido  Las rondas del disco o las del usuario
+L 0x5B47 menu_elegido_5B47
+L 0x5B54 menu_elegido_5B54
+L 0x5B60 menu_elegido_5B60
+L 0x5B65 menu_elegido_5B65
+L 0x5B73 menu_elegido_5B73
+L 0x5B82 menu_elegido_5B82
+L 0x5B8A a_elegir_gato  A elegir gato
+L 0x5B8E a_elegir_gato_5B8E
+L 0x5B90 a_elegir_gato_5B90
+L 0x5BA4 menu_ronda  Por que ronda se empieza: de la 1 a la mas alta a la que se ha llegado
+L 0x5BB7 menu_ronda_5BB7
+L 0x5BE6 menu_ronda_5BE6
+L 0x5C03 menu_ronda_5C03
+L 0x5C11 menu_ronda_usuario  Con las del usuario, cualquiera de las 20
+L 0x5C23 menu_ronda_usuario_5C23
+L 0x5C52 menu_ronda_usuario_5C52
+L 0x5C69 menu_ronda_usuario_5C69
+L 0x5D43 mira_esc  ¿ESC?
+L 0x5D4B elige_gato  Los ocho gatos
+L 0x5D6E elige_gato_5D6E
+L 0x5DE6 al_editor  Al editor
+L 0x5DF2 nombres  Los nombres, al acabar la ultima ronda
+L 0x5DF7 nombres_5DF7
+L 0x5E11 nombres_5E11
+L 0x5E33 nombres_5E33
+L 0x5E75 nombres_5E75
+L 0x5E7C nombres_5E7C
+L 0x5EB5 nombres_gato  Una orden del guion: que gato corre
+L 0x5EC6 nombres_gato_5EC6
+L 0x5EC9 nombres_gato_5EC9
+L 0x5EE3 pon_gato  Los dibujos y los colores del gato A
+D 0x40C8 0x40D6 partes  Las siete partes: portada, cartel, partida, nombres, editor, prueba y elegir gato
+F 0x40C8 w7
+D 0x42F5 0x42FE test_play  "TEST PLAY"
+D 0x4BAE 0x4BB4 pasos_1  Los tres dibujos del giro, del ultimo al primero
+F 0x4BAE w3
+D 0x4C35 0x4C3B pasos_2  Los del segundo giro
+F 0x4C35 w3
+D 0x4CBB 0x4CC1 pasos_3  Los del tercero
+F 0x4CBB w3
+D 0x4D41 0x4D47 pasos_4  Los del cuarto
+F 0x4D41 w3
+D 0x4DD0 0x4DD6 pasos_5  Al reves, el primero
+F 0x4DD0 w3
+D 0x4E45 0x4E4B pasos_6  Al reves, el segundo
+F 0x4E45 w3
+D 0x4EBB 0x4EC1 pasos_7  Al reves, el tercero
+F 0x4EBB w3
+D 0x4F31 0x4F37 pasos_8  Al reves, el cuarto
+F 0x4F31 w3
+D 0x4F8B 0x4F9B giros  Los ocho giros: cuatro como las agujas del reloj y cuatro al reves
+F 0x4F8B w4
+D 0x52C0 0x52C8 etiqueta  "DS #NYAN": la marca del disco del juego
+D 0x58F7 0x58F9 colores_destino  A que colores se va
+D 0x5A50 0x5A56 round  "ROUND "
+D 0x5C77 0x5CAF ventana  La ventana del menu, con su marco: "START GAME" y "EDIT  GAME", 14 x 4 casillas
+F 0x5C77 14
+D 0x5CAF 0x5CB3 marcas  La marca del menu, "=>" en un renglon o en el otro
+F 0x5CAF 2
+D 0x5CB3 0x5CCB r_internal  "INTERNAL / USER DATA"
+F 0x5CB3 12
+D 0x5CCB 0x5CE3 r_cargando  "NOW LOADING"
+F 0x5CCB 12
+D 0x5CE3 0x5CFB r_error  "LOAD ERROR"
+F 0x5CE3 12
+D 0x5CFB 0x5D13 r_cargado  "LOAD COMPLETED"
+F 0x5CFB 12
+D 0x5D13 0x5D2B r_elige_ronda  "SELECT ROUND"
+F 0x5D13 12
+D 0x5D2B 0x5D43 r_disco  "SET GAMEDISK PUSH SPACE"
+F 0x5D2B 12
+D 0x5F08 0x60B2 guion_nombres  El guion de los nombres: que gato corre, sitio, medida, cuanto se queda y el rotulo
+D 0x60B2 0x60C2 color_gato  El color 10 en las 16 lineas: el cuerpo
+F 0x60B2 16
+D 0x60C2 0x60D2 color_gato_2  El color 1, sumado al otro sprite: el contorno
+F 0x60C2 16
+D 0x60D2 0x60E2 color_torno  El color 14: los brazos que giran
+F 0x60D2 16
+D 0x60E2 0x60F2 color_marca  El color de la marca de elegir gato: cambia en cada cuadro
+F 0x60E2 16
+D 0x60F2 0x6102 color_gato_3  El color 3, sumado al otro sprite
+F 0x60F2 16
+D 0x6102 0x6122 colores  Los 16 colores de la partida
+F 0x6102 w8
+D 0x6122 0x6142 colores_2  Los mismos con los ovillos y la salida cambiados: van por turnos
+F 0x6122 w8
+D 0x6142 0x6162 colores_negro  Todo negro
+F 0x6142 w8
+D 0x6162 0x6182 colores_acabada  Al acabar una ronda, solo quedan los del gato
+F 0x6162 w8
+D 0x6182 0x61A2 colores_portada  Los de la portada
+F 0x6182 w8
+D 0x61A2 0x61C2 colores_elegir  Los de elegir gato
+F 0x61A2 w8
+D 0x61C2 0x61E2 colores_nombres  Los de los nombres
+F 0x61C2 w8
+D 0x61E2 0x6202 colores_fondo  Todos del color del fondo
+F 0x61E2 w8
+D 0x6202 0x6232 gatos  Los ocho gatos: donde estan sus dibujos y sus dos colores
+F 0x6202 w3
+D 0x6232 0x68F2 dibujos  Los 54 dibujos de los sprites, de 16 x 16: andar, saltar, sentarse, correr
+F 0x6232 16
+D 0x68F2 0x69B2 giro_derecha_abajo  El brazo que gira entre la derecha y abajo: tres posturas de dos dibujos
+F 0x68F2 16
+D 0x69B2 0x6A72 giro_abajo_izquierda  Entre abajo y la izquierda
+F 0x69B2 16
+D 0x6A72 0x6B32 giro_arriba_derecha  Entre arriba y la derecha
+F 0x6A72 16
+D 0x6B32 0x6BF2 giro_izquierda_arriba  Entre la izquierda y arriba
+F 0x6B32 16
+D 0x6BF2 0x6C32 dibujo_marca  La esquina y el lado de la marca de elegir gato
+F 0x6BF2 16
+D 0x6C32 0x6C52 sitios_marca  Donde va cada uno de sus 16 sprites
+F 0x6C32 2
+D 0x6C52 0x6C5A casillas_brazos  Las dos casillas de cada brazo quieto: derecha, abajo, izquierda y arriba
+F 0x6C52 2
+D 0x6C5A 0x6C7A titulo_partida  La fila de arriba: "*NYAN PUZZLE  ROUND 00  )00"
+F 0x6C5A 32
+D 0x6C7A 0x6C8E tablas_musica  Donde esta cada tabla: sonidos, envolventes, vibratos, tambores e instrumentos
+F 0x6C7A w5
+D 0x6C8E 0x6D76 instrumentos  Los instrumentos de FM: registros de los operadores
+F 0x6C8E 8
+D 0x6D76 0x6DBE tambores_psg  Los ocho tambores del PSG
+F 0x6D76 9
+D 0x6DBE 0x6E06 tambores_fm  Los ocho del FM
+F 0x6DBE 9
+D 0x6E06 0x6E32 sonidos  Donde empieza cada sonido, del 0 al 21
+F 0x6E06 w11
+D 0x6E32 0x6E3C vibratos  Donde empieza cada vibrato
+F 0x6E32 w5
+D 0x6E3C 0x6E99 vibratos_datos  Sus pasos
+D 0x6E99 0x6EC3 envolventes  Donde empieza cada envolvente
+F 0x6E99 w7
+D 0x6EC3 0x70FD envolventes_datos  El volumen, cuadro a cuadro
+D 0x70FD 0x7114 son_00  Sonido 0: silencio
+D 0x7114 0x729D son_01  Musica 1: la portada
+D 0x729D 0x761B son_02  Musica 2: la partida
+D 0x761B 0x7D80 son_03  Musica 3: los nombres
+D 0x7D80 0x7E6F son_04  Musica 4: ronda acabada
+D 0x7E6F 0x7EBF son_21  Ruido 21: ya no quedan ovillos. Los numeros 5 a 15, que nadie pide, apuntan aqui
+D 0x7EBF 0x7ED1 son_16  Ruido 16: saltar
+D 0x7ED1 0x7EED son_17  Ruido 17: coger un ovillo
+D 0x7EED 0x7F03 son_18  Ruido 18: el torno
+D 0x7F03 0x7F13 son_19  Ruido 19: la marca, y ronda acabada
+D 0x7F13 0x7F2E son_20  Ruido 20: la ronda nueva
+D 0x7F2E 0x8000 ceros  Ceros hasta el final del modulo
+C 0x4000 arranca: Prepara la pantalla, trae los dibujos y las rondas, y mira hasta donde se ha llegado
+C 0x4003 pon_interrupcion: El gancho de cada cuadro, a la interrupcion del juego
+C 0x4006 callado mientras se prepara
+C 0x4007 todo a negro
+C 0x400A 0xD105 los 16 colores que se ven
+C 0x4012 pon_colores: Los 16 colores
+C 0x4015 pon_dibujos: Los dibujos de los sprites: 54, y lo demas a cero
+C 0x401A 0xD700 los sprites: Y, X y dibujo
+C 0x401F 0xD103 cuantos sprites van en este cuadro
+C 0x4022 espera_cuadro: Espera un cuadro
+C 0x4027 0xD790 en que parte esta el juego
+C 0x402A a donde volver al acabar la prueba: quita la interrupcion y vuelve al editor
+C 0x402E se guarda la pila, para salir desde cualquier sitio
+C 0x4032 parte: Salta a la parte del juego que diga D790
+C 0x4039 DMSYS: la memoria en la pagina 0
+C 0x403C pon_pantalla: SCREEN 5, con sprites de 16 x 16
+C 0x403F 0x6142 Todo negro
+C 0x4042 0xD105 los 16 colores que se ven
+C 0x404A pon_colores: Los 16 colores
+C 0x404D carga_rondas: Las 40 rondas, a la VRAM
+C 0x4050 carga_dibujos: Los dibujos a la pantalla escondida y la portada de elegir gato, comprimida, a la VRAM
+C 0x4053 lee_ronda: Lee del disco hasta donde se llego
+C 0x4056 ¿habia algo guardado?
+C 0x4058 si no, por la ronda 1
+C 0x405B 0xD791 la ronda
+C 0x405F 0xD796 hasta que ronda se ha llegado
+C 0x4064 0x6142 Todo negro
+C 0x4067 0xD105 los 16 colores que se ven
+C 0x406F pon_colores: Los 16 colores
+C 0x4072 que nada se cuele entre las dos escrituras al VDP
+C 0x4073 0xC017 el puerto de escribir en el VDP
+C 0x4078 0xFFE7 copia de R#8
+C 0x407B bit 5: el color 0 tambien se pinta
+C 0x407D bit 1: sprites encendidos
+C 0x407F 0xFFE7 copia de R#8
+C 0x4084 R#8: sprites si o no
+C 0x408A 0xF3E6 copia de R#7
+C 0x408F R#7: el borde, de color 1
+C 0x4095 0xD000 la ficha del gato; detras, las de los tornos: 8 tareas de 32 bytes
+C 0x409A 512 bytes: tareas y variables, a cero
+C 0x40A0 un solo sprite, fuera de la pantalla
+C 0x40A2 0xD700 los sprites: Y, X y dibujo
+C 0x40A7 0xD103 cuantos sprites van en este cuadro
+C 0x40AA pon_interrupcion: El gancho de cada cuadro, a la interrupcion del juego
+C 0x40AD donde estan las musicas del juego
+C 0x40B0 3: las tablas
+C 0x40B2 DMSYS: donde estan los sonidos
+C 0x40B5 DMSYS: callar la musica
+C 0x40B9 0xD797 que gato va: de la 0 a la 7
+C 0x40BC 0xD790 en que parte esta el juego
+C 0x40BF 0xD790 en que parte esta el juego
+C 0x40C2 0x40C8 Las siete partes
+C 0x40C5 salta_tabla: Salta a la direccion A de la tabla HL
+C 0x40D6 borra las tareas
+C 0x40D8 0xD000 la ficha del gato; detras, las de los tornos: 8 tareas de 32 bytes
+C 0x40E3 como si no se apretara nada
+C 0x40E5 0xD126 las teclas del cuadro anterior
+C 0x40E8 0xD795 las banderas de la partida
+C 0x40EB solo se guardan bit 7 y bit 6
+C 0x40ED 0xD795 las banderas de la partida
+C 0x40F0 la primera fila: el rotulo "*NYAN PUZZLE  ROUND 00"
+C 0x40F3 0xD200 el mapa de la ronda: 24 filas de 32 casillas
+C 0x40FB 0xD790 en que parte esta el juego
+C 0x40FE en la prueba, el mapa sale de la memoria del editor
+C 0x4102 0xB000 el mapa que se esta haciendo en el editor
+C 0x410C 0xD791 la ronda
+C 0x410F las rondas cuentan desde 1
+C 0x4112 768 bytes cada una: 0x300
+C 0x4117 las del disco empiezan en 0x10000 de la VRAM
+C 0x411A 0xD795 las banderas de la partida
+C 0x4121 y las del usuario, en 0x1C000
+C 0x4125 vram_lee_alta: Para leer de los 64 KB de arriba
+C 0x4128 las 23 filas que quedan
+C 0x4135 pinta_ronda: Pinta el mapa, busca al gato y cuenta los ovillos
+C 0x4138 0xD790 en que parte esta el juego
+C 0x413F "TEST PLAY"
+C 0x4148 pon_rotulo: Un rotulo: HL las letras, DE el sitio y BC lo que mide
+C 0x4150 0xD792 la ronda, para escribirla
+C 0x4153 pon_numero: Escribe un numero de dos cifras
+C 0x4159 0xD128 cuantos ovillos quedan, para escribirlo
+C 0x415C pon_numero: Escribe un numero de dos cifras
+C 0x415F la tarea 0: el gato
+C 0x4162 0xD000 la ficha del gato; detras, las de los tornos: 8 tareas de 32 bytes
+C 0x4165 0xD000 la ficha del gato; detras, las de los tornos: 8 tareas de 32 bytes
+C 0x4169 aparece la pantalla
+C 0x416C la musica de la partida
+C 0x416E DMSYS: tocar un sonido
+C 0x4172 tareas: Llama a las ocho tareas: el gato y los tornos
+C 0x4175 el sprite de detras del ultimo se pone fuera
+C 0x417D 0xD700 los sprites: Y, X y dibujo
+C 0x4181 D8h: el VDP no mira mas sprites
+C 0x4183 parpadean: Mientras queden ovillos, cambia los colores cada 16 cuadros
+C 0x4186 mira_escape: STOP, a la portada; ESC, la ronda otra vez
+C 0x4189 0xD795 las banderas de la partida
+C 0x418C ¿ya se ha acabado la ronda?
+C 0x418E bucle_espera: Espera a que la interrupcion pinte
+C 0x4194 0xD700 los sprites: Y, X y dibujo
+C 0x4199 0xD103 cuantos sprites van en este cuadro
+C 0x419C desaparece: A negro
+C 0x41A1 la parte 1: el cartel de la siguiente
+C 0x41A4 parte: Salta a la parte del juego que diga D790
+C 0x41A9 0xD100 si se espera al cuadro: la interrupcion lo pone a cero
+C 0x41AC 0xD101 la cuenta de cuadros
+C 0x41B1 0xD102 otra cuenta de cuadros
+C 0x41B5 lo pondra a cero la interrupcion
+C 0x41BB bucle: Un cuadro de la partida
+C 0x41C1 0xD100 si se espera al cuadro: la interrupcion lo pone a cero
+C 0x41C4 0xD101 la cuenta de cuadros
+C 0x41C9 0xD102 otra cuenta de cuadros
+C 0x41CD 0xD100 si se espera al cuadro: la interrupcion lo pone a cero
+C 0x41D5 0xD127 cuantos ovillos quedan
+C 0x41D8 si no queda ninguno, ya no parpadea
+C 0x41DA 0xD101 la cuenta de cuadros
+C 0x41DD una vez cada 16 cuadros
+C 0x41E0 0xD795 las banderas de la partida
+C 0x41E3 dos juegos de colores, por turnos
+C 0x41F2 0xD109 los colores 2 a 7
+C 0x41FA 0xD795 las banderas de la partida
+C 0x41FD que se ponga en la interrupcion
+C 0x4201 0xD795 las banderas de la partida
+C 0x4206 la fila 7: ESC, TAB, STOP
+C 0x4208 fila_teclado: Lee la fila A del teclado
+C 0x420B ¿STOP?
+C 0x420F DMSYS: callar la musica
+C 0x4212 desaparece: A negro
+C 0x4217 0xD700 los sprites: Y, X y dibujo
+C 0x421C 0xD103 cuantos sprites van en este cuadro
+C 0x421F espera_cuadro: Espera un cuadro
+C 0x4222 0xD790 en que parte esta el juego
+C 0x4229 en la prueba, al editor
+C 0x422F quita_interrupcion: Deja el gancho que habia: para leer el disco
+C 0x4232 a_la_portada: Volver a la portada
+C 0x4235 ¿ESC?
+C 0x4238 DMSYS: callar la musica
+C 0x423B desaparece: A negro
+C 0x4240 0xD700 los sprites: Y, X y dibujo
+C 0x4245 0xD103 cuantos sprites van en este cuadro
+C 0x4248 espera_cuadro: Espera un cuadro
+C 0x424B 0xD790 en que parte esta el juego
+C 0x4250 y en la prueba, lo mismo que STOP
+C 0x4253 la parte 1: el cartel, y la misma ronda
+C 0x4255 0xD790 en que parte esta el juego
+C 0x4258 parte: Salta a la parte del juego que diga D790
+C 0x425C 0xFCC1 EXPTBL: que ranuras estan divididas
+C 0x4267 CALSLT: llamar a otra ranura
+C 0x426E 0xFD9F el gancho de cada cuadro
+C 0x4271 se guarda el gancho que habia
+C 0x427A un `jp`
+C 0x427C 0xFD9F el gancho de cada cuadro
+C 0x4282 0xFDA0 a donde salta el gancho de cada cuadro
+C 0x428A 0xFD9F el gancho de cada cuadro
+C 0x42A2 0xD100 si se espera al cuadro: la interrupcion lo pone a cero
+C 0x42A5 ¿la partida espera?
+C 0x42A9 0xD100 si se espera al cuadro: la interrupcion lo pone a cero
+C 0x42AC los sprites
+C 0x42AF 0xD795 las banderas de la partida
+C 0x42B2 ¿hay colores nuevos?
+C 0x42B6 0xD795 las banderas de la partida
+C 0x42BB pon_colores: Los 16 colores
+C 0x42BE los dibujos que cambian
+C 0x42C1 la ranura de la memoria
+C 0x42CB la musica, dentro de DMSYS
+C 0x42DD y despues, el gancho que habia
+C 0x42E0 cinco bytes: aqui se copia el gancho que hubiera
+C 0x42E8 0xC017 el puerto de escribir en el VDP
+C 0x42FE 0xD000 la ficha del gato; detras, las de los tornos: 8 tareas de 32 bytes
+C 0x4302 ocho tareas
+C 0x4304 la rutina de la tarea
+C 0x4307 y su parte alta
+C 0x430A rutina 0: libre
+C 0x4311 a donde vuelve cada tarea
+C 0x431A 32 bytes por tarea
+C 0x4324 lee_teclas: Las teclas, y cuales acaban de apretarse
+C 0x4329 la primera vez
+C 0x4332 el paso en el que esta
+C 0x4335 y su parte alta
+C 0x4338 los cuadros que lleva quieto
+C 0x433C ¿ya ha empezado?
+C 0x4340 el paso en el que esta
+C 0x4343 y su parte alta
+C 0x4347 0xC024 las teclas y los botones, sin apretar a 1
+C 0x434A con arriba o abajo apretados
+C 0x434E ¿la barra, Z o el boton 2?
+C 0x4350 el boton de saltar se ha soltado
+C 0x4353 izquierda o derecha
+C 0x4357 1, a la izquierda
+C 0x435E como esta: mira a la izquierda, da un paso, salta
+C 0x4364 como esta: mira a la izquierda, da un paso, salta
+C 0x4367 como esta: mira a la izquierda, da un paso, salta
+C 0x436C el dibujo de saltar: 8 o 10
+C 0x436F que dibujo lleva
+C 0x4372 lo que se mueve en X
+C 0x4376 sube dos puntos por cuadro
+C 0x437D el paso en el que esta
+C 0x4380 y su parte alta
+C 0x4383 durante 13 cuadros
+C 0x4387 ¿ha tropezado al subir?
+C 0x438B el ruido de saltar
+C 0x438D DMSYS: tocar un sonido
+C 0x4390 gato_sube: Subiendo
+C 0x4393 como esta: mira a la izquierda, da un paso, salta
+C 0x4396 agachado, listo para saltar
+C 0x439A que dibujo lleva
+C 0x439D gato_pinta: La mueve y la pinta: dos sprites de dos colores
+C 0x43A3 el paso en el que esta
+C 0x43A6 y su parte alta
+C 0x43A9 el dibujo que llevaba
+C 0x43AC que dibujo lleva
+C 0x43AF los cuadros que lleva quieto
+C 0x43B3 gato_anda: De pie: anda, empuja, coge, sale o se cae
+C 0x43B6 los cuadros que le quedan de subir
+C 0x43B9 los cuadros que le quedan de subir
+C 0x43BC solo mira cada cuatro cuadros
+C 0x43BE gato_sube_cuenta: ¿Se acaba la subida?
+C 0x43C1 como esta: mira a la izquierda, da un paso, salta
+C 0x43C6 1 o -1
+C 0x43CB lo que se mueve en X
+C 0x43CE choca: Mira que casillas tiene delante y debajo, o encima
+C 0x43D1 no se mueve de lado mientras sube
+C 0x43D5 ¿choca de lado?
+C 0x43DB hay algo al lado: el borde de una plataforma
+C 0x43DF ¿choca por arriba o pisa?
+C 0x43E5 gato_sube_cuenta: ¿Se acaba la subida?
+C 0x43E8 ¿habia algo al lado hace un momento?
+C 0x43EC gato_sobre_borde: Ha encontrado un borde: se mete en el
+C 0x43EF ¿choca por arriba o pisa?
+C 0x43F5 gato_sube_cuenta: ¿Se acaba la subida?
+C 0x43F8 ya no: ha pasado el borde
+C 0x43FB el paso en el que esta
+C 0x43FE y su parte alta
+C 0x4401 los cuadros que le quedan en lo alto
+C 0x4405 como esta: mira a la izquierda, da un paso, salta
+C 0x440F lo que se mueve en X
+C 0x4412 lo que se mueve en Y
+C 0x4416 como esta: mira a la izquierda, da un paso, salta
+C 0x441D que dibujo lleva
+C 0x4420 gato_avanza: Entra en el borde, ocho puntos
+C 0x4423 los cuadros que le quedan de subir
+C 0x4427 gato_pinta: La mueve y la pinta: dos sprites de dos colores
+C 0x442D el paso en el que esta
+C 0x4430 y su parte alta
+C 0x4433 cinco cuadros arriba
+C 0x4437 lo que se mueve en Y
+C 0x443B los cuadros que le quedan en lo alto
+C 0x443E los cuadros que le quedan en lo alto
+C 0x4442 gato_pinta: La mueve y la pinta: dos sprites de dos colores
+C 0x4445 lo que se mueve en X
+C 0x4449 y a probar si hay suelo
+C 0x444D la casilla que tiene de lado
+C 0x4451 choca: Mira que casillas tiene delante y debajo, o encima
+C 0x4454 ¿choca por arriba o pisa?
+C 0x4458 gato_a_caer: Nada debajo: a caer
+C 0x445A lo que se mueve en Y
+C 0x445E quieto en el suelo
+C 0x4465 el paso en el que esta
+C 0x4468 y su parte alta
+C 0x446B como esta: mira a la izquierda, da un paso, salta
+C 0x4472 que dibujo lleva
+C 0x4475 los cuadros que lleva quieto
+C 0x4479 gato_anda: De pie: anda, empuja, coge, sale o se cae
+C 0x447F el paso en el que esta
+C 0x4482 y su parte alta
+C 0x4485 como esta: mira a la izquierda, da un paso, salta
+C 0x448C el dibujo que llevaba
+C 0x448F cinco cuadros antes de caer
+C 0x4493 gato_cae: Cayendo
+C 0x4496 los cuadros que le quedan en lo alto
+C 0x4499 los cuadros que le quedan en lo alto
+C 0x44A1 gato_pinta: La mueve y la pinta: dos sprites de dos colores
+C 0x44A4 choca: Mira que casillas tiene delante y debajo, o encima
+C 0x44A7 gato_pinta: La mueve y la pinta: dos sprites de dos colores
+C 0x44AA lo que se mueve en X
+C 0x44AE lo que se mueve en Y
+C 0x44B5 el paso en el que esta
+C 0x44B8 y su parte alta
+C 0x44BB como esta: mira a la izquierda, da un paso, salta
+C 0x44C2 que dibujo lleva
+C 0x44C5 los cuadros que lleva quieto
+C 0x44C9 gato_anda: De pie: anda, empuja, coge, sale o se cae
+C 0x44CC 0xC024 las teclas y los botones, sin apretar a 1
+C 0x44CF ¿alguna tecla?
+C 0x44D7 el paso en el que esta
+C 0x44DA y su parte alta
+C 0x44DD el dibujo que llevaba
+C 0x44E0 que dibujo lleva
+C 0x44E3 los cuadros que lleva quieto
+C 0x44E7 gato_anda: De pie: anda, empuja, coge, sale o se cae
+C 0x44EA 0xD101 la cuenta de cuadros
+C 0x44EF la cola se mueve cada cuatro cuadros
+C 0x44F6 como esta: mira a la izquierda, da un paso, salta
+C 0x44FE que dibujo lleva
+C 0x4501 gato_pinta: La mueve y la pinta: dos sprites de dos colores
+C 0x4504 los cuadros que lleva cayendo
+C 0x4507 los cuadros que lleva cayendo
+C 0x450E para de caer: ha tocado suelo
+C 0x4512 y sus decimales
+C 0x4519 el paso en el que esta
+C 0x451C y su parte alta
+C 0x451F el dibujo que llevaba
+C 0x4522 que dibujo lleva
+C 0x4525 los cuadros que lleva quieto
+C 0x4529 gato_anda: De pie: anda, empuja, coge, sale o se cae
+C 0x452C el dibujo de caer: 10 u 11, segun a donde mire
+C 0x4533 que dibujo lleva
+C 0x4536 gato_pinta: La mueve y la pinta: dos sprites de dos colores
+C 0x4539 0xD795 las banderas de la partida
+C 0x453C ¿se ha atascado el torno?
+C 0x4540 ¿tiene que andar mas para seguir el brazo?
+C 0x4545 lo que se mueve en X
+C 0x4548 como esta: mira a la izquierda, da un paso, salta
+C 0x4550 que dibujo lleva
+C 0x4553 los cuadros que le quedan de empujar
+C 0x4556 los cuadros que le quedan de empujar
+C 0x455C gato_pinta: La mueve y la pinta: dos sprites de dos colores
+C 0x455F como esta: mira a la izquierda, da un paso, salta
+C 0x4569 lo que se mueve en X
+C 0x456C los cuadros que le quedan de empujar
+C 0x456F los cuadros que le quedan de empujar
+C 0x4575 los cuadros para cambiar de dibujo
+C 0x4578 los cuadros para cambiar de dibujo
+C 0x457D gato_pinta: La mueve y la pinta: dos sprites de dos colores
+C 0x4580 cuatro dibujos para andar
+C 0x4586 ¿mira a la izquierda?
+C 0x458E que dibujo lleva
+C 0x4591 los cuadros para cambiar de dibujo
+C 0x4595 gato_pinta: La mueve y la pinta: dos sprites de dos colores
+C 0x4598 el dibujo que llevaba
+C 0x459B que dibujo lleva
+C 0x459E lo que se mueve en X
+C 0x45A2 lo que se mueve en Y
+C 0x45A9 el paso en el que esta
+C 0x45AC y su parte alta
+C 0x45AF los cuadros que lleva quieto
+C 0x45B3 gato_anda: De pie: anda, empuja, coge, sale o se cae
+C 0x45B6 ¿esta dando un paso?
+C 0x45BC los cuadros que le quedan al paso
+C 0x45BF los cuadros que le quedan al paso
+C 0x45C3 gato_quieto: Cuenta lo que lleva parado
+C 0x45C6 el paso se ha acabado
+C 0x45CA lo que se mueve en X
+C 0x45CE cae dos puntos por cuadro, si puede
+C 0x45D2 lo que se mueve en Y
+C 0x45D6 y sus decimales
+C 0x45DA choca: Mira que casillas tiene delante y debajo, o encima
+C 0x45DD la casilla que tiene de lado
+C 0x45E3 ¿aun no ha soltado el salto?
+C 0x45E7 0xC024 las teclas y los botones, sin apretar a 1
+C 0x45EA con el boton 1 apretado no se empuja
+C 0x45EE la casilla que tiene de lado
+C 0x45F2 gato_sale: ¿Tiene al lado la salida, y no queda ninguno?
+C 0x45F5 la casilla que tiene de lado
+C 0x45F8 las casillas 2 a 4 son el brazo de pie de un torno
+C 0x45FA gato_coge: ¿Tiene al lado un ovillo?
+C 0x45FE gato_coge: ¿Tiene al lado un ovillo?
+C 0x4603 la ficha siguiente: la del torno
+C 0x460A empieza por el torno
+C 0x460D la rutina de la tarea
+C 0x4610 y su parte alta
+C 0x4613 como esta: mira a la izquierda, da un paso, salta
+C 0x4617 la casilla que tiene de lado
+C 0x461A la casilla que tiene de lado
+C 0x461D como esta: mira a la izquierda, da un paso, salta
+C 0x4622 como esta: mira a la izquierda, da un paso, salta
+C 0x4625 la columna
+C 0x4628 la columna
+C 0x462B la fila
+C 0x462E la fila
+C 0x4631 la casilla que tiene de lado
+C 0x4638 el paso en el que esta
+C 0x463B y su parte alta
+C 0x463E 25 cuadros empujando
+C 0x4642 lo que se mueve en X
+C 0x4646 lo que se mueve en Y
+C 0x464A ¿esta dando un paso?
+C 0x464E que dibujo lleva
+C 0x4651 el dibujo que llevaba
+C 0x4654 gato_pinta: La mueve y la pinta: dos sprites de dos colores
+C 0x4657 la casilla que tiene de lado
+C 0x465A las casillas 8 y 9 son un ovillo
+C 0x465C gato_sale: ¿Tiene al lado la salida, y no queda ninguno?
+C 0x4660 gato_sale: ¿Tiene al lado la salida, y no queda ninguno?
+C 0x4662 coge: Quita el ovillo del mapa: 2 x 2 casillas
+C 0x4665 la casilla que tiene de lado
+C 0x4669 0xD795 las banderas de la partida
+C 0x466C sin salida en el mapa, basta con cogerlos todos
+C 0x4670 gato_en_el_aire: ¿Hay suelo?
+C 0x4673 la casilla que tiene de lado
+C 0x4676 las casillas 12 a 15 son la salida
+C 0x4678 gato_en_el_aire: ¿Hay suelo?
+C 0x467D gato_en_el_aire: ¿Hay suelo?
+C 0x4680 ¿queda alguno?
+C 0x4684 gato_en_el_aire: ¿Hay suelo?
+C 0x4687 0xD790 en que parte esta el juego
+C 0x468A en la prueba se acaba aqui
+C 0x468C ronda_acabada: La pantalla se va a oscuras, la ronda sube uno y suena la musica
+C 0x468E DMSYS: callar la musica
+C 0x4691 0xD793 la pila que habia en el editor
+C 0x4695 desaparece: A negro
+C 0x4698 el ruido de acabar
+C 0x469A DMSYS: tocar un sonido
+C 0x469F 0xD104 cuantos pasos le quedan al fundido
+C 0x46A2 0xD105 los 16 colores que se ven
+C 0x46A5 los colores a los que se va la pantalla
+C 0x46A8 funde_acerca: Un paso, cada color uno mas cerca del suyo
+C 0x46AD 0xD795 las banderas de la partida
+C 0x46B2 espera_cuadro: Espera un cuadro
+C 0x46B5 espera_cuadro: Espera un cuadro
+C 0x46B8 espera_cuadro: Espera un cuadro
+C 0x46BB espera_cuadro: Espera un cuadro
+C 0x46BE espera_cuadro: Espera un cuadro
+C 0x46C3 0xD795 las banderas de la partida
+C 0x46C8 espera_cuadro: Espera un cuadro
+C 0x46CB espera_cuadro: Espera un cuadro
+C 0x46CE espera_cuadro: Espera un cuadro
+C 0x46D1 espera_cuadro: Espera un cuadro
+C 0x46D4 espera_cuadro: Espera un cuadro
+C 0x46D7 la musica de ronda acabada
+C 0x46D9 DMSYS: tocar un sonido
+C 0x46DC 0xD791 la ronda
+C 0x46DF la ronda siguiente
+C 0x46E4 en decimal
+C 0x46E7 0xD101 la cuenta de cuadros
+C 0x46ED el paso en el que esta
+C 0x46F0 y su parte alta
+C 0x46F3 lo que se mueve en X
+C 0x46F7 lo que se mueve en Y
+C 0x46FB 320 cuadros de fiesta
+C 0x46FE los cuadros que faltan para acabar
+C 0x4701 los cuadros que le quedan de empujar
+C 0x4704 gato_pinta: La mueve y la pinta: dos sprites de dos colores
+C 0x4707 lo que se mueve en Y
+C 0x470B gato_mira_salto: ¿Aprieta el boton de saltar?
+C 0x4710 el paso en el que esta
+C 0x4713 y su parte alta
+C 0x4716 que dibujo lleva
+C 0x4719 el dibujo que llevaba
+C 0x471C los cuadros que lleva cayendo
+C 0x4720 gato_cae: Cayendo
+C 0x4723 0xC024 las teclas y los botones, sin apretar a 1
+C 0x4726 ¿la barra, Z o el boton 2?
+C 0x472A ¿aun no ha soltado el salto?
+C 0x472E gato_mira_lado: ¿Izquierda o derecha?
+C 0x4733 el paso en el que esta
+C 0x4736 y su parte alta
+C 0x4739 que dibujo lleva
+C 0x473C el dibujo que llevaba
+C 0x473F ¿esta dando un paso?
+C 0x4743 no vuelve a saltar hasta que se suelte
+C 0x4747 lo que se mueve en X
+C 0x474B gato_pinta: La mueve y la pinta: dos sprites de dos colores
+C 0x474E ¿aun no ha soltado el salto?
+C 0x4752 0xC024 las teclas y los botones, sin apretar a 1
+C 0x4755 ¿derecha?
+C 0x4759 a la derecha
+C 0x475D lo que se mueve en X
+C 0x4767 a la izquierda
+C 0x476B lo que se mueve en X
+C 0x476F ¿esta dando un paso?
+C 0x4773 cada paso son ocho puntos
+C 0x4777 los cuadros que lleva quieto
+C 0x477B choca: Mira que casillas tiene delante y debajo, o encima
+C 0x477E los cuadros para cambiar de dibujo
+C 0x4781 los cuadros que lleva quieto
+C 0x4784 los cuadros que lleva quieto
+C 0x4787 256 cuadros quieto
+C 0x4788 gato_patas: Mueve las patas cada cuatro cuadros
+C 0x478D el paso en el que esta
+C 0x4790 y su parte alta
+C 0x4793 que dibujo lleva
+C 0x4796 el dibujo que llevaba
+C 0x4799 los cuadros para cambiar de dibujo
+C 0x479E gato_pinta: La mueve y la pinta: dos sprites de dos colores
+C 0x47A0 que dibujo lleva
+C 0x47A6 los dibujos 0 a 3 miran a la derecha y los 4 a 7, a la izquierda
+C 0x47AE que dibujo lleva
+C 0x47B1 los cuadros para cambiar de dibujo
+C 0x47B5 mueve: Suma la velocidad a la posicion, y saca la casilla
+C 0x47B8 los colores del dibujo
+C 0x47BB la X, en puntos
+C 0x47BE la Y, en puntos
+C 0x47C1 que dibujo lleva
+C 0x47C8 pon_sprite: Apunta un sprite: D la Y, E la X, B el dibujo y HL sus colores
+C 0x47CB los del contorno
+C 0x47CE la X, en puntos
+C 0x47D1 la Y, en puntos
+C 0x47D4 que dibujo lleva
+C 0x47DD pon_sprite: Apunta un sprite: D la Y, E la X, B el dibujo y HL sus colores
+C 0x47E3 cuantos quedan, arriba a la derecha
+C 0x47E6 pon_numero: Escribe un numero de dos cifras
+C 0x47EA ¿mira a la izquierda?
+C 0x47F0 a la derecha, dos casillas mas alla
+C 0x47F3 la fila
+C 0x47F8 que_casilla: Que hay en la columna B y la fila C del mapa
+C 0x47FB tiene que ser la esquina del ovillo
+C 0x4800 la columna
+C 0x4803 la fila
+C 0x4806 a la izquierda, dos casillas antes
+C 0x4808 que_casilla: Que hay en la columna B y la fila C del mapa
+C 0x4810 dos por dos casillas
+C 0x4813 borra_casillas: Borra un trozo del mapa y de la pantalla
+C 0x4816 uno menos
+C 0x481A 0xD128 cuantos ovillos quedan, para escribirlo
+C 0x4820 0xD128 cuantos ovillos quedan, para escribirlo
+C 0x4826 el ruido de que ya no quedan
+C 0x4828 DMSYS: tocar un sonido
+C 0x482B el de coger un ovillo
+C 0x482D DMSYS: tocar un sonido
+C 0x4831 0xD101 la cuenta de cuadros
+C 0x4834 cada 32 cuadros se vuelve
+C 0x4839 que dibujo lleva
+C 0x4840 que dibujo lleva
+C 0x4849 como esta: mira a la izquierda, da un paso, salta
+C 0x484E como esta: mira a la izquierda, da un paso, salta
+C 0x4855 que dibujo lleva
+C 0x4858 los cuadros que faltan para acabar
+C 0x485B los cuadros que le quedan de empujar
+C 0x4864 los cuadros que faltan para acabar
+C 0x4867 los cuadros que le quedan de empujar
+C 0x486A gato_pinta: La mueve y la pinta: dos sprites de dos colores
+C 0x486D 0xD795 las banderas de la partida
+C 0x4870 la ronda se ha acabado
+C 0x4872 con las rondas del usuario no se guarda nada
+C 0x4874 guarda_ronda: Apunta en el disco hasta donde se ha llegado
+C 0x4877 gato_pinta: La mueve y la pinta: dos sprites de dos colores
+C 0x487A la X, en puntos
+C 0x487D y sus decimales
+C 0x4880 lo que se mueve en X
+C 0x4883 y sus decimales
+C 0x4887 la X, en puntos
+C 0x488A y sus decimales
+C 0x488D la Y, en puntos
+C 0x4890 y sus decimales
+C 0x4893 lo que se mueve en Y
+C 0x4896 y sus decimales
+C 0x489A la Y, en puntos
+C 0x489D y sus decimales
+C 0x48A0 la X, en puntos
+C 0x48A9 la columna
+C 0x48AC la Y, en puntos
+C 0x48B5 la fila
+C 0x48B9 con que choca
+C 0x48BC sin choques
+C 0x48BE con que choca
+C 0x48C1 lo que se mueve en X
+C 0x48C4 y sus decimales
+C 0x48CD choca_alto: Lo mismo, de arriba abajo
+C 0x48D0 ¿hacia donde va?
+C 0x48D3 la fila
+C 0x48D6 32 casillas por fila
+C 0x48DE la columna
+C 0x48E1 a la derecha, la casilla de detras de su cuerpo
+C 0x48E7 0xD200 el mapa de la ronda: 24 filas de 32 casillas
+C 0x48ED la de los pies
+C 0x48EF si no, la de debajo
+C 0x48F4 la casilla que tiene de lado
+C 0x48FA choca: se para
+C 0x48FE lo que se mueve en X
+C 0x4902 y sus decimales
+C 0x4906 choca_alto: Lo mismo, de arriba abajo
+C 0x4908 la fila
+C 0x4913 la columna
+C 0x4916 a la izquierda, la de delante
+C 0x491C 0xD200 el mapa de la ronda: 24 filas de 32 casillas
+C 0x492B lo que se mueve en Y
+C 0x492E y sus decimales
+C 0x493D la fila
+C 0x4940 hacia abajo, la fila de debajo de los pies
+C 0x494A la columna
+C 0x4950 0xD200 el mapa de la ronda: 24 filas de 32 casillas
+C 0x4958 cada pie en una casilla
+C 0x495A la que tiene debajo o encima
+C 0x495F la fila
+C 0x4962 hacia arriba, la de encima de la cabeza
+C 0x496C la columna
+C 0x4972 0xD200 el mapa de la ronda: 24 filas de 32 casillas
+C 0x497E la que tiene debajo o encima
+C 0x4984 ¿choca por arriba o pisa?
+C 0x4988 lo que se mueve en Y
+C 0x498C y sus decimales
+C 0x4991 0xD795 las banderas de la partida
+C 0x4998 como esta: mira a la izquierda, da un paso, salta
+C 0x499E el eje esta un poco mas a la derecha o a la izquierda
+C 0x49A4 la columna
+C 0x49A8 la X, en puntos
+C 0x49AB la casilla que tiene de lado
+C 0x49AE ¿la punta del brazo de arriba?
+C 0x49B2 la X, en puntos
+C 0x49B5 la fila
+C 0x49BB que_casilla: Que hay en la columna B y la fila C del mapa
+C 0x49BE ¿el eje, justo debajo?
+C 0x49C3 0xD795 las banderas de la partida
+C 0x49C6 hay que andar una casilla mas
+C 0x49C8 la Y, en puntos
+C 0x49CD ¿el medio del brazo?
+C 0x49D1 la fila
+C 0x49D5 la X, en puntos
+C 0x49D8 que_casilla: Que hay en la columna B y la fila C del mapa
+C 0x49DB el eje, encima o debajo
+C 0x49DD torno_atascado: No puede girar: todos los brazos vuelven a su sitio
+C 0x49E6 0xD795 las banderas de la partida
+C 0x49EB la fila
+C 0x49EF la Y, en puntos
+C 0x49F2 como esta: mira a la izquierda, da un paso, salta
+C 0x49F5 si se empuja el brazo de abajo, gira al reves
+C 0x49F7 como esta: mira a la izquierda, da un paso, salta
+C 0x49FE con que choca
+C 0x4A02 la X, en puntos
+C 0x4A05 la Y, en puntos
+C 0x4A0A que_casilla: Que hay en la columna B y la fila C del mapa
+C 0x4A0D ¿la punta del brazo de arriba?
+C 0x4A11 ¿choca de lado?
+C 0x4A15 se borra del mapa: el dibujo sigue hasta que gire
+C 0x4A1A borra_mapa: Solo del mapa
+C 0x4A20 que_casilla: Que hay en la columna B y la fila C del mapa
+C 0x4A23 4... la punta del de abajo: 3 es el medio
+C 0x4A27 ¿brazo de abajo?
+C 0x4A30 borra_mapa: Solo del mapa
+C 0x4A35 que_casilla: Que hay en la columna B y la fila C del mapa
+C 0x4A38 6: el medio del de la derecha
+C 0x4A3C ¿choca por arriba o pisa?
+C 0x4A45 borra_mapa: Solo del mapa
+C 0x4A4B que_casilla: Que hay en la columna B y la fila C del mapa
+C 0x4A4E 5: la punta del de la izquierda
+C 0x4A52 ¿brazo de la izquierda?
+C 0x4A5B borra_mapa: Solo del mapa
+C 0x4A5E 0: como las agujas del reloj
+C 0x4A62 torno_izquierdas: Hacia la izquierda: al reves que las agujas del reloj
+C 0x4A65 ¿choca de lado?
+C 0x4A6B la X, en puntos
+C 0x4A6E la Y, en puntos
+C 0x4A74 ¿hay sitio arriba a la derecha?
+C 0x4A77 torno_atascado: No puede girar: todos los brazos vuelven a su sitio
+C 0x4A7C crea_brazo: Una tarea por cada brazo que gira
+C 0x4A7F ¿choca por arriba o pisa?
+C 0x4A85 la X, en puntos
+C 0x4A88 la Y, en puntos
+C 0x4A8C ¿y abajo a la derecha?
+C 0x4A8F torno_atascado: No puede girar: todos los brazos vuelven a su sitio
+C 0x4A94 crea_brazo: Una tarea por cada brazo que gira
+C 0x4A97 ¿brazo de abajo?
+C 0x4A9D la X, en puntos
+C 0x4AA0 la Y, en puntos
+C 0x4AA5 ¿y abajo a la izquierda?
+C 0x4AA8 torno_atascado: No puede girar: todos los brazos vuelven a su sitio
+C 0x4AAD crea_brazo: Una tarea por cada brazo que gira
+C 0x4AB0 ¿brazo de la izquierda?
+C 0x4AB4 torno_suena: Si no se ha atascado, suena
+C 0x4AB6 la X, en puntos
+C 0x4AB9 la Y, en puntos
+C 0x4AC0 ¿y arriba a la izquierda?
+C 0x4AC3 torno_atascado: No puede girar: todos los brazos vuelven a su sitio
+C 0x4AC8 crea_brazo: Una tarea por cada brazo que gira
+C 0x4ACB torno_suena: Si no se ha atascado, suena
+C 0x4ACE ¿choca de lado?
+C 0x4AD4 la X, en puntos
+C 0x4AD7 la Y, en puntos
+C 0x4ADE libre_alto: ¿Y dos de ancho por tres de alto?
+C 0x4AE1 torno_atascado: No puede girar: todos los brazos vuelven a su sitio
+C 0x4AE4 el bit 7: al reves
+C 0x4AE6 crea_brazo: Una tarea por cada brazo que gira
+C 0x4AE9 ¿choca por arriba o pisa?
+C 0x4AEF la X, en puntos
+C 0x4AF2 la Y, en puntos
+C 0x4AF7 libre_ancho: ¿Estan vacias tres casillas de ancho por dos de alto? Con acarreo, no
+C 0x4AFA torno_atascado: No puede girar: todos los brazos vuelven a su sitio
+C 0x4AFF crea_brazo: Una tarea por cada brazo que gira
+C 0x4B02 ¿brazo de abajo?
+C 0x4B08 la X, en puntos
+C 0x4B0B la Y, en puntos
+C 0x4B0F libre_alto: ¿Y dos de ancho por tres de alto?
+C 0x4B12 torno_atascado: No puede girar: todos los brazos vuelven a su sitio
+C 0x4B17 crea_brazo: Una tarea por cada brazo que gira
+C 0x4B1A ¿brazo de la izquierda?
+C 0x4B1E torno_suena: Si no se ha atascado, suena
+C 0x4B20 la X, en puntos
+C 0x4B23 la Y, en puntos
+C 0x4B29 libre_ancho: ¿Estan vacias tres casillas de ancho por dos de alto? Con acarreo, no
+C 0x4B2C torno_atascado: No puede girar: todos los brazos vuelven a su sitio
+C 0x4B31 crea_brazo: Una tarea por cada brazo que gira
+C 0x4B34 0xD795 las banderas de la partida
+C 0x4B37 si se atasca, no suena
+C 0x4B3B el del torno
+C 0x4B3D DMSYS: tocar un sonido
+C 0x4B40 la rutina de la tarea
+C 0x4B44 y su parte alta
+C 0x4B49 0xD795 las banderas de la partida
+C 0x4B59 la rutina del brazo
+C 0x4B5C la rutina de la tarea
+C 0x4B5F y su parte alta
+C 0x4B62 como esta: mira a la izquierda, da un paso, salta
+C 0x4B65 la X, en puntos
+C 0x4B68 la Y, en puntos
+C 0x4B6B la columna
+C 0x4B6E la fila
+C 0x4B71 24 cuadros
+C 0x4B76 la columna
+C 0x4B79 la fila
+C 0x4B7C como esta: mira a la izquierda, da un paso, salta
+C 0x4B7F bit 7: al reves
+C 0x4B81 brazo_al_reves: Los cuatro giros al reves
+C 0x4B84 0x4F8B Los ocho giros: cuatro como las agujas del reloj y cuatro al reves
+C 0x4B87 salta_tabla: Salta a la direccion A de la tabla HL
+C 0x4B8A 0xD795 las banderas de la partida
+C 0x4B8D ¿se ha atascado?
+C 0x4B8F brazo_queda_arriba: Escrito arriba
+C 0x4B92 los cuadros para cambiar de dibujo
+C 0x4B96 se acabo la cuenta
+C 0x4B99 solo cambia cada ocho cuadros
+C 0x4B9B brazo_pinta: Los dos sprites del brazo
+C 0x4B9E los cuadros para cambiar de dibujo
+C 0x4BA1 cual de los tres dibujos
+C 0x4BA8 0x4BAE Los tres dibujos del giro, del ultimo al primero
+C 0x4BAB salta_tabla: Salta a la direccion A de la tabla HL
+C 0x4BB4 lo que se aparta del eje
+C 0x4BB7 brazo_sitio: Donde va el sprite: la casilla y lo que diga DE
+C 0x4BBA los dibujos de girar por arriba a la derecha
+C 0x4BC4 pide_dibujo: Apunta un dibujo de sprite para cambiarlo en la interrupcion
+C 0x4BC7 brazo_pinta: Los dos sprites del brazo
+C 0x4BCD brazo_sitio: Donde va el sprite: la casilla y lo que diga DE
+C 0x4BD0 0x6A72 Entre arriba y la derecha
+C 0x4BDA pide_dibujo: Apunta un dibujo de sprite para cambiarlo en la interrupcion
+C 0x4BDD brazo_pinta: Los dos sprites del brazo
+C 0x4BE4 borra de la pantalla el brazo quieto
+C 0x4BE7 borra_casillas: Borra un trozo del mapa y de la pantalla
+C 0x4BEA que dibujo lleva
+C 0x4BF1 brazo_sitio: Donde va el sprite: la casilla y lo que diga DE
+C 0x4BF4 0x6A72 Entre arriba y la derecha
+C 0x4BFA pide_dibujo: Apunta un dibujo de sprite para cambiarlo en la interrupcion
+C 0x4BFD brazo_pinta: Los dos sprites del brazo
+C 0x4C00 las casillas 6 y 7
+C 0x4C06 pon_brazo: Lo escribe en el mapa y en la pantalla
+C 0x4C0B pon_brazo: Lo escribe en el mapa y en la pantalla
+C 0x4C0E brazo_acaba: La tarea se borra
+C 0x4C11 0xD795 las banderas de la partida
+C 0x4C16 brazo_queda_derecha: Lo deja escrito en el mapa: a la derecha del eje
+C 0x4C19 los cuadros para cambiar de dibujo
+C 0x4C1D brazo_queda_abajo: Escrito abajo
+C 0x4C22 brazo_pinta: Los dos sprites del brazo
+C 0x4C25 los cuadros para cambiar de dibujo
+C 0x4C2F 0x4C35 Los del segundo giro
+C 0x4C32 salta_tabla: Salta a la direccion A de la tabla HL
+C 0x4C3E brazo_sitio: Donde va el sprite: la casilla y lo que diga DE
+C 0x4C41 0x68F2 El brazo que gira entre la derecha y abajo
+C 0x4C47 pide_dibujo: Apunta un dibujo de sprite para cambiarlo en la interrupcion
+C 0x4C4A brazo_pinta: Los dos sprites del brazo
+C 0x4C50 brazo_sitio: Donde va el sprite: la casilla y lo que diga DE
+C 0x4C53 0x68F2 El brazo que gira entre la derecha y abajo
+C 0x4C5D pide_dibujo: Apunta un dibujo de sprite para cambiarlo en la interrupcion
+C 0x4C60 brazo_pinta: Los dos sprites del brazo
+C 0x4C69 borra_casillas: Borra un trozo del mapa y de la pantalla
+C 0x4C6C que dibujo lleva
+C 0x4C73 brazo_sitio: Donde va el sprite: la casilla y lo que diga DE
+C 0x4C76 0x68F2 El brazo que gira entre la derecha y abajo
+C 0x4C80 pide_dibujo: Apunta un dibujo de sprite para cambiarlo en la interrupcion
+C 0x4C83 brazo_pinta: Los dos sprites del brazo
+C 0x4C86 las casillas 3 y 4
+C 0x4C8C pon_brazo: Lo escribe en el mapa y en la pantalla
+C 0x4C91 pon_brazo: Lo escribe en el mapa y en la pantalla
+C 0x4C94 brazo_acaba: La tarea se borra
+C 0x4C97 0xD795 las banderas de la partida
+C 0x4C9C brazo_queda_abajo: Escrito abajo
+C 0x4C9F los cuadros para cambiar de dibujo
+C 0x4CA3 brazo_queda_izquierda: Escrito a la izquierda
+C 0x4CA8 brazo_pinta: Los dos sprites del brazo
+C 0x4CAB los cuadros para cambiar de dibujo
+C 0x4CB5 0x4CBB Los del tercero
+C 0x4CB8 salta_tabla: Salta a la direccion A de la tabla HL
+C 0x4CC4 brazo_sitio: Donde va el sprite: la casilla y lo que diga DE
+C 0x4CC7 0x69B2 Entre abajo y la izquierda
+C 0x4CCD pide_dibujo: Apunta un dibujo de sprite para cambiarlo en la interrupcion
+C 0x4CD0 brazo_pinta: Los dos sprites del brazo
+C 0x4CD6 brazo_sitio: Donde va el sprite: la casilla y lo que diga DE
+C 0x4CD9 0x69B2 Entre abajo y la izquierda
+C 0x4CE3 pide_dibujo: Apunta un dibujo de sprite para cambiarlo en la interrupcion
+C 0x4CE6 brazo_pinta: Los dos sprites del brazo
+C 0x4CEF borra_casillas: Borra un trozo del mapa y de la pantalla
+C 0x4CF2 que dibujo lleva
+C 0x4CF9 brazo_sitio: Donde va el sprite: la casilla y lo que diga DE
+C 0x4CFC 0x69B2 Entre abajo y la izquierda
+C 0x4D06 pide_dibujo: Apunta un dibujo de sprite para cambiarlo en la interrupcion
+C 0x4D09 brazo_pinta: Los dos sprites del brazo
+C 0x4D0C las casillas 6 y 5
+C 0x4D12 pon_brazo: Lo escribe en el mapa y en la pantalla
+C 0x4D17 pon_brazo: Lo escribe en el mapa y en la pantalla
+C 0x4D1A brazo_acaba: La tarea se borra
+C 0x4D1D 0xD795 las banderas de la partida
+C 0x4D22 brazo_queda_izquierda: Escrito a la izquierda
+C 0x4D25 los cuadros para cambiar de dibujo
+C 0x4D29 brazo_queda_arriba: Escrito arriba
+C 0x4D2E brazo_pinta: Los dos sprites del brazo
+C 0x4D31 los cuadros para cambiar de dibujo
+C 0x4D3B 0x4D41 Los del cuarto
+C 0x4D3E salta_tabla: Salta a la direccion A de la tabla HL
+C 0x4D4A brazo_sitio: Donde va el sprite: la casilla y lo que diga DE
+C 0x4D4D 0x6B32 Entre la izquierda y arriba
+C 0x4D57 pide_dibujo: Apunta un dibujo de sprite para cambiarlo en la interrupcion
+C 0x4D5A brazo_pinta: Los dos sprites del brazo
+C 0x4D60 brazo_sitio: Donde va el sprite: la casilla y lo que diga DE
+C 0x4D63 0x6B32 Entre la izquierda y arriba
+C 0x4D6D pide_dibujo: Apunta un dibujo de sprite para cambiarlo en la interrupcion
+C 0x4D70 brazo_pinta: Los dos sprites del brazo
+C 0x4D7A borra_casillas: Borra un trozo del mapa y de la pantalla
+C 0x4D7D que dibujo lleva
+C 0x4D84 brazo_sitio: Donde va el sprite: la casilla y lo que diga DE
+C 0x4D87 0x6B32 Entre la izquierda y arriba
+C 0x4D8D pide_dibujo: Apunta un dibujo de sprite para cambiarlo en la interrupcion
+C 0x4D90 brazo_pinta: Los dos sprites del brazo
+C 0x4D93 las casillas 3 y 2
+C 0x4D99 pon_brazo: Lo escribe en el mapa y en la pantalla
+C 0x4D9E pon_brazo: Lo escribe en el mapa y en la pantalla
+C 0x4DA1 brazo_acaba: La tarea se borra
+C 0x4DA9 salta_tabla: Salta a la direccion A de la tabla HL
+C 0x4DAC 0xD795 las banderas de la partida
+C 0x4DB1 brazo_queda_abajo: Escrito abajo
+C 0x4DB4 los cuadros para cambiar de dibujo
+C 0x4DB8 brazo_queda_derecha: Lo deja escrito en el mapa: a la derecha del eje
+C 0x4DBD brazo_pinta: Los dos sprites del brazo
+C 0x4DC0 los cuadros para cambiar de dibujo
+C 0x4DCA 0x4DD0 Al reves, el primero
+C 0x4DCD salta_tabla: Salta a la direccion A de la tabla HL
+C 0x4DDC borra_casillas: Borra un trozo del mapa y de la pantalla
+C 0x4DDF que dibujo lleva
+C 0x4DE6 brazo_sitio: Donde va el sprite: la casilla y lo que diga DE
+C 0x4DE9 0x68F2 El brazo que gira entre la derecha y abajo
+C 0x4DEF pide_dibujo: Apunta un dibujo de sprite para cambiarlo en la interrupcion
+C 0x4DF2 brazo_pinta: Los dos sprites del brazo
+C 0x4DF8 brazo_sitio: Donde va el sprite: la casilla y lo que diga DE
+C 0x4DFB 0x68F2 El brazo que gira entre la derecha y abajo
+C 0x4E05 pide_dibujo: Apunta un dibujo de sprite para cambiarlo en la interrupcion
+C 0x4E08 brazo_pinta: Los dos sprites del brazo
+C 0x4E0E brazo_sitio: Donde va el sprite: la casilla y lo que diga DE
+C 0x4E11 0x68F2 El brazo que gira entre la derecha y abajo
+C 0x4E1B pide_dibujo: Apunta un dibujo de sprite para cambiarlo en la interrupcion
+C 0x4E1E brazo_pinta: Los dos sprites del brazo
+C 0x4E21 0xD795 las banderas de la partida
+C 0x4E26 brazo_queda_izquierda: Escrito a la izquierda
+C 0x4E29 los cuadros para cambiar de dibujo
+C 0x4E2D brazo_queda_abajo: Escrito abajo
+C 0x4E32 brazo_pinta: Los dos sprites del brazo
+C 0x4E35 los cuadros para cambiar de dibujo
+C 0x4E3F 0x4E45 Al reves, el segundo
+C 0x4E42 salta_tabla: Salta a la direccion A de la tabla HL
+C 0x4E52 borra_casillas: Borra un trozo del mapa y de la pantalla
+C 0x4E55 que dibujo lleva
+C 0x4E5C brazo_sitio: Donde va el sprite: la casilla y lo que diga DE
+C 0x4E5F 0x69B2 Entre abajo y la izquierda
+C 0x4E65 pide_dibujo: Apunta un dibujo de sprite para cambiarlo en la interrupcion
+C 0x4E68 brazo_pinta: Los dos sprites del brazo
+C 0x4E6E brazo_sitio: Donde va el sprite: la casilla y lo que diga DE
+C 0x4E71 0x69B2 Entre abajo y la izquierda
+C 0x4E7B pide_dibujo: Apunta un dibujo de sprite para cambiarlo en la interrupcion
+C 0x4E7E brazo_pinta: Los dos sprites del brazo
+C 0x4E84 brazo_sitio: Donde va el sprite: la casilla y lo que diga DE
+C 0x4E87 0x69B2 Entre abajo y la izquierda
+C 0x4E91 pide_dibujo: Apunta un dibujo de sprite para cambiarlo en la interrupcion
+C 0x4E94 brazo_pinta: Los dos sprites del brazo
+C 0x4E97 0xD795 las banderas de la partida
+C 0x4E9C brazo_queda_arriba: Escrito arriba
+C 0x4E9F los cuadros para cambiar de dibujo
+C 0x4EA3 brazo_queda_izquierda: Escrito a la izquierda
+C 0x4EA8 brazo_pinta: Los dos sprites del brazo
+C 0x4EAB los cuadros para cambiar de dibujo
+C 0x4EB5 0x4EBB Al reves, el tercero
+C 0x4EB8 salta_tabla: Salta a la direccion A de la tabla HL
+C 0x4EC8 borra_casillas: Borra un trozo del mapa y de la pantalla
+C 0x4ECB que dibujo lleva
+C 0x4ED2 brazo_sitio: Donde va el sprite: la casilla y lo que diga DE
+C 0x4ED5 0x6B32 Entre la izquierda y arriba
+C 0x4EDF pide_dibujo: Apunta un dibujo de sprite para cambiarlo en la interrupcion
+C 0x4EE2 brazo_pinta: Los dos sprites del brazo
+C 0x4EE8 brazo_sitio: Donde va el sprite: la casilla y lo que diga DE
+C 0x4EEB 0x6B32 Entre la izquierda y arriba
+C 0x4EF5 pide_dibujo: Apunta un dibujo de sprite para cambiarlo en la interrupcion
+C 0x4EF8 brazo_pinta: Los dos sprites del brazo
+C 0x4EFE brazo_sitio: Donde va el sprite: la casilla y lo que diga DE
+C 0x4F01 0x6B32 Entre la izquierda y arriba
+C 0x4F07 pide_dibujo: Apunta un dibujo de sprite para cambiarlo en la interrupcion
+C 0x4F0A brazo_pinta: Los dos sprites del brazo
+C 0x4F0D 0xD795 las banderas de la partida
+C 0x4F12 brazo_queda_derecha: Lo deja escrito en el mapa: a la derecha del eje
+C 0x4F15 los cuadros para cambiar de dibujo
+C 0x4F19 brazo_queda_arriba: Escrito arriba
+C 0x4F1E brazo_pinta: Los dos sprites del brazo
+C 0x4F21 los cuadros para cambiar de dibujo
+C 0x4F2B 0x4F31 Al reves, el cuarto
+C 0x4F2E salta_tabla: Salta a la direccion A de la tabla HL
+C 0x4F3D borra_casillas: Borra un trozo del mapa y de la pantalla
+C 0x4F40 que dibujo lleva
+C 0x4F47 brazo_sitio: Donde va el sprite: la casilla y lo que diga DE
+C 0x4F4A 0x6A72 Entre arriba y la derecha
+C 0x4F54 pide_dibujo: Apunta un dibujo de sprite para cambiarlo en la interrupcion
+C 0x4F57 brazo_pinta: Los dos sprites del brazo
+C 0x4F5D brazo_sitio: Donde va el sprite: la casilla y lo que diga DE
+C 0x4F60 0x6A72 Entre arriba y la derecha
+C 0x4F6A pide_dibujo: Apunta un dibujo de sprite para cambiarlo en la interrupcion
+C 0x4F6D brazo_pinta: Los dos sprites del brazo
+C 0x4F73 brazo_sitio: Donde va el sprite: la casilla y lo que diga DE
+C 0x4F76 0x6A72 Entre arriba y la derecha
+C 0x4F7C pide_dibujo: Apunta un dibujo de sprite para cambiarlo en la interrupcion
+C 0x4F7F brazo_pinta: Los dos sprites del brazo
+C 0x4F82 la rutina de la tarea
+C 0x4F86 y su parte alta
+C 0x4F9B la columna
+C 0x4F9E ocho puntos por casilla
+C 0x4FA2 la X, en puntos
+C 0x4FA5 la fila
+C 0x4FAC la Y, en puntos
+C 0x4FB0 los cuadros para cambiar de dibujo
+C 0x4FB3 0x60D2 El color 14: los brazos que giran
+C 0x4FB6 la X, en puntos
+C 0x4FB9 la Y, en puntos
+C 0x4FBC que dibujo lleva
+C 0x4FC3 pon_sprite: Apunta un sprite: D la Y, E la X, B el dibujo y HL sus colores
+C 0x4FC6 0x60C2 El color 1, sumado al otro sprite: el contorno
+C 0x4FC9 la X, en puntos
+C 0x4FCC la Y, en puntos
+C 0x4FCF que dibujo lleva
+C 0x4FD8 pon_sprite: Apunta un sprite: D la Y, E la X, B el dibujo y HL sus colores
+C 0x4FDB la columna
+C 0x4FDE la fila
+C 0x4FE6 la fila
+C 0x4FEE 32 casillas por fila
+C 0x4FF1 la columna
+C 0x4FF7 0xD200 el mapa de la ronda: 24 filas de 32 casillas
+C 0x4FFC ¿vacia?
+C 0x4FFF la columna
+C 0x5004 la columna
+C 0x5007 la columna
+C 0x500A la columna
+C 0x500D la fila
+C 0x5013 sin acarreo: hay sitio
+C 0x5016 la columna
+C 0x5019 la fila
+C 0x5021 la fila
+C 0x502C la columna
+C 0x5032 0xD200 el mapa de la ronda: 24 filas de 32 casillas
+C 0x5037 ¿vacia?
+C 0x503A la columna
+C 0x503F la columna
+C 0x5042 la columna
+C 0x5045 la fila
+C 0x504E dos bytes por direccion
+C 0x5058 0xD125 las teclas recien apretadas, a 0
+C 0x505B ¿derecha?
+C 0x505F la X, en puntos
+C 0x5062 de la ultima columna, a la primera
+C 0x5066 0xD797 que gato va: de la 0 a la 7
+C 0x506B 0xD797 que gato va: de la 0 a la 7
+C 0x5071 0xD797 que gato va: de la 0 a la 7
+C 0x5075 cada gato, 64 puntos mas alla
+C 0x5077 la X, en puntos
+C 0x507D ¿izquierda?
+C 0x5081 la X, en puntos
+C 0x5087 0xD797 que gato va: de la 0 a la 7
+C 0x508C 0xD797 que gato va: de la 0 a la 7
+C 0x5093 0xD797 que gato va: de la 0 a la 7
+C 0x5099 la X, en puntos
+C 0x509F ¿arriba o abajo?
+C 0x50A7 la Y, en puntos
+C 0x50AD 0xD797 que gato va: de la 0 a la 7
+C 0x50B0 la fila de abajo son cuatro mas
+C 0x50B2 0xD797 que gato va: de la 0 a la 7
+C 0x50B9 0xD797 que gato va: de la 0 a la 7
+C 0x50BE 0xD797 que gato va: de la 0 a la 7
+C 0x50C2 la Y, en puntos
+C 0x50C8 el de la marca y el de acabar
+C 0x50CA DMSYS: tocar un sonido
+C 0x50CD 0xD101 la cuenta de cuadros
+C 0x50D2 parpadea
+C 0x50D8 0x60E2 El color de la marca de elegir gato: cambia en cada cuadro
+C 0x50DF donde va cada esquina
+C 0x50E6 la X, en puntos
+C 0x50EC la Y, en puntos
+C 0x50F1 0x60E2 El color de la marca de elegir gato: cambia en cada cuadro
+C 0x50F7 pon_sprite: Apunta un sprite: D la Y, E la X, B el dibujo y HL sus colores
+C 0x5102 la X, en puntos
+C 0x5108 la Y, en puntos
+C 0x510D un color distinto cada vez
+C 0x5110 que dibujo lleva
+C 0x5116 pon_sprite: Apunta un sprite: D la Y, E la X, B el dibujo y HL sus colores
+C 0x511E la X, en puntos
+C 0x5121 los cuadros para cambiar de dibujo
+C 0x5124 los cuadros para cambiar de dibujo
+C 0x512B que dibujo lleva
+C 0x5131 que dibujo lleva
+C 0x5134 los cuadros para cambiar de dibujo
+C 0x5138 0x60B2 El color 10 en las 16 lineas: el cuerpo
+C 0x513B la X, en puntos
+C 0x513E la Y, en puntos
+C 0x5141 que dibujo lleva
+C 0x5148 pon_sprite: Apunta un sprite: D la Y, E la X, B el dibujo y HL sus colores
+C 0x514B 0x60F2 El color 3, sumado al otro sprite
+C 0x514E la X, en puntos
+C 0x5151 la Y, en puntos
+C 0x5154 que dibujo lleva
+C 0x515D pon_sprite: Apunta un sprite: D la Y, E la X, B el dibujo y HL sus colores
+C 0x5160 como esta: mira a la izquierda, da un paso, salta
+C 0x5167 el paso en el que esta
+C 0x516A y su parte alta
+C 0x516E la X, en puntos
+C 0x5171 los cuadros para cambiar de dibujo
+C 0x5174 los cuadros que le quedan al paso
+C 0x5177 los cuadros para cambiar de dibujo
+C 0x517A cuatro cuadros por dibujo
+C 0x517E que dibujo lleva
+C 0x5184 que dibujo lleva
+C 0x5187 los cuadros para cambiar de dibujo
+C 0x518B los cuadros que le quedan al paso
+C 0x518E 120 puntos: hasta el centro
+C 0x5196 el paso en el que esta
+C 0x5199 y su parte alta
+C 0x519C el dibujo de sentarse
+C 0x51A0 ¿ya ha empezado?
+C 0x51A7 los cuadros que lleva cayendo
+C 0x51AA los cuadros que lleva cayendo
+C 0x51AD un segundo
+C 0x51B5 el paso en el que esta
+C 0x51B8 y su parte alta
+C 0x51BB que dibujo lleva
+C 0x51C2 el modulo 21: los dibujos
+C 0x51C4 DMSYS: leer un modulo en 0x8000
+C 0x51CA en la fila 256 de la VRAM, donde no se ve
+C 0x51CD 256 x 128 puntos: los 16 KB del modulo
+C 0x51D0 manda_bloque: Copia un bloque de la memoria a la pantalla: DE sitio y BC tamano, de ocho en ocho puntos
+C 0x51D3 el modulo 25: la pantalla de elegir gato
+C 0x51D5 DMSYS: leer un modulo en 0x8000
+C 0x51DB vram_escribe_alta: La misma, en los 64 KB de arriba
+C 0x51E1 16 KB
+C 0x51EB el modulo 22: la portada y el editor
+C 0x51ED DMSYS: leer un modulo en 0x8000
+C 0x51F0 DMSYS: la memoria en la pagina 0
+C 0x51F3 el modulo 26: los otros gatos
+C 0x51F5 DMSYS: leer un modulo en 0x8000
+C 0x51F8 DMSYS: la memoria en la pagina 0
+C 0x51FB el modulo 23: las rondas 1 a 20
+C 0x51FD DMSYS: leer un modulo en 0x8000
+C 0x5203 en la fila 512
+C 0x5209 manda_bloque: Copia un bloque de la memoria a la pantalla: DE sitio y BC tamano, de ocho en ocho puntos
+C 0x520C el modulo 24: las rondas 21 a 40
+C 0x520E DMSYS: leer un modulo en 0x8000
+C 0x5214 y detras: 30 sectores mas alla
+C 0x521A manda_bloque: Copia un bloque de la memoria a la pantalla: DE sitio y BC tamano, de ocho en ocho puntos
+C 0x521D DMSYS: la memoria en la pagina 0
+C 0x5220 0xD796 hasta que ronda se ha llegado
+C 0x5224 0xD791 la ronda
+C 0x5227 41 rondas: ya estan todas pasadas
+C 0x522A ¿se ha llegado mas lejos que nunca?
+C 0x522D 0xD796 hasta que ronda se ha llegado
+C 0x5230 quita_interrupcion: Deja el gancho que habia: para leer el disco
+C 0x5233 mira_disco: ¿Es el disco del juego? Mira la etiqueta "DS #NYAN"
+C 0x5236 guarda_ronda_mal: No es el disco del juego: no se guarda
+C 0x5238 BDOS 1Ah: donde leer
+C 0x523A 0xB800 el sector 1439: la ronda a la que se ha llegado
+C 0x523D el BDOS: el disco
+C 0x5240 0xB800 el sector 1439: la ronda a la que se ha llegado
+C 0x5243 0xD791 la ronda
+C 0x5247 0xD792 la ronda, para escribirla
+C 0x524E el sector 1439, el ultimo del disco
+C 0x5251 un sector
+C 0x5254 el BDOS: el disco
+C 0x5257 pon_interrupcion: El gancho de cada cuadro, a la interrupcion del juego
+C 0x525C pon_interrupcion: El gancho de cada cuadro, a la interrupcion del juego
+C 0x5261 mira_disco: ¿Es el disco del juego? Mira la etiqueta "DS #NYAN"
+C 0x5266 BDOS 1Ah: donde leer
+C 0x5268 0xB800 el sector 1439: la ronda a la que se ha llegado
+C 0x526B el BDOS: el disco
+C 0x5276 lo guardado
+C 0x5279 ¿ha fallado?
+C 0x527C 0xB800 el sector 1439: la ronda a la que se ha llegado
+C 0x5280 0: nada guardado
+C 0x5283 y mas de 40, no vale
+C 0x5287 0xD791 la ronda
+C 0x528A 0xD796 hasta que ronda se ha llegado
+C 0x528F 0xD792 la ronda, para escribirla
+C 0x5296 BDOS 1Ah: donde leer
+C 0x5298 0xB800 el sector 1439: la ronda a la que se ha llegado
+C 0x529B el BDOS: el disco
+C 0x529E el sector 0: el arranque
+C 0x52A6 el BDOS: el disco
+C 0x52AF "DS #NYAN"
+C 0x52B6 ¿la misma letra?
+C 0x52BE con acarreo: no es
+C 0x52C8 DMSYS: leer el teclado y los mandos
+C 0x52CB 0xD126 las teclas del cuadro anterior
+C 0x52CF 0xC024 las teclas y los botones, sin apretar a 1
+C 0x52D2 0xD126 las teclas del cuadro anterior
+C 0x52D5 las que antes no estaban
+C 0x52D8 0xD125 las teclas recien apretadas, a 0
+C 0x52DC espera_cuadro: Espera un cuadro
+C 0x52DF lee_teclas: Las teclas, y cuales acaban de apretarse
+C 0x52E2 0xD125 las teclas recien apretadas, a 0
+C 0x52E5 la barra, Z o el segundo boton
+C 0x52E8 que nada se cuele entre las dos escrituras al VDP
+C 0x52E9 0xC017 el puerto de escribir en el VDP
+C 0x52EE 0xF3DF copia de R#0
+C 0x52F1 los modos, fuera
+C 0x52F3 SCREEN 5
+C 0x52F5 0xF3DF copia de R#0
+C 0x52FA R#0: modo de pantalla
+C 0x52FE 16 x 16, sin ampliar
+C 0x5305 0xF3E0 copia de R#1
+C 0x530A R#1
+C 0x530E R#6: los dibujos de los sprites, en 0x7800
+C 0x5312 R#6: los dibujos de los sprites
+C 0x5316 R#5: donde estan, en 0x7600
+C 0x531A R#5: donde estan los sprites
+C 0x5322 R#11: donde estan los sprites, arriba
+C 0x532B la pagina, a los bits 5 y 6
+C 0x5330 0xC017 el puerto de escribir en el VDP
+C 0x5338 R#2: que pagina se ve
+C 0x533E lee_estado: El registro de estado 2
+C 0x5341 el bit 0: sigue ocupado
+C 0x5343 espera_vdp: Espera a que el VDP acabe
+C 0x5346 que nada se cuele entre las dos escrituras al VDP
+C 0x5347 0xC017 el puerto de escribir en el VDP
+C 0x5350 R#15: que estado se lee
+C 0x5354 0xC017 el puerto de escribir en el VDP
+C 0x5367 con las interrupciones quitadas
+C 0x536A que nada se cuele entre las dos escrituras al VDP
+C 0x536B 0xC017 el puerto de escribir en el VDP
+C 0x5370 desde el registro 36
+C 0x5374 R#17: por que registro se empieza
+C 0x5376 R#17: a partir de que registro
+C 0x5381 a X
+C 0x5384 X, lo alto
+C 0x538D a Y
+C 0x5390 a que pagina
+C 0x539A el ancho
+C 0x539E el ancho, lo alto
+C 0x53A7 el alto
+C 0x53AB el alto, lo alto
+C 0x53B0 el color
+C 0x53B3 en que sentido
+C 0x53B5 F0h: del ordenador a la pantalla, byte a byte
+C 0x53B7 y la orden: el VDP empieza
+C 0x53B9 0xC017 el puerto de escribir en el VDP
+C 0x53BE los demas bytes, por el registro 44
+C 0x53C2 R#17: por que registro se empieza
+C 0x53D5 espera_vdp: Espera a que el VDP acabe
+C 0x53D8 que nada se cuele entre las dos escrituras al VDP
+C 0x53D9 0xC017 el puerto de escribir en el VDP
+C 0x53DE desde el registro 32
+C 0x53E2 R#17: por que registro se empieza
+C 0x53E4 R#17: a partir de que registro
+C 0x53F1 copiar desde X
+C 0x53F4 X, lo alto
+C 0x53FD desde Y
+C 0x5400 de que pagina
+C 0x540A a X
+C 0x540D X, lo alto
+C 0x5416 a Y
+C 0x5419 a que pagina
+C 0x5423 el ancho
+C 0x5426 el ancho, lo alto
+C 0x542F el alto
+C 0x5432 el alto, lo alto
+C 0x5435 el color
+C 0x5438 en que sentido
+C 0x543A D0h: copiar dentro de la VRAM, byte a byte
+C 0x543C y la orden: el VDP empieza
+C 0x5441 espera_vdp: Espera a que el VDP acabe
+C 0x5444 que nada se cuele entre las dos escrituras al VDP
+C 0x5445 0xC017 el puerto de escribir en el VDP
+C 0x544E R#17: por que registro se empieza
+C 0x5450 R#17: a partir de que registro
+C 0x545D a X
+C 0x5460 X, lo alto
+C 0x5469 a Y
+C 0x546C a que pagina
+C 0x5476 el ancho
+C 0x5479 el ancho, lo alto
+C 0x5482 el alto
+C 0x5485 el alto, lo alto
+C 0x5488 el color
+C 0x548B en que sentido
+C 0x548D C0h: rellenar
+C 0x548F y la orden: el VDP empieza
+C 0x5492 espera_vdp: Espera a que el VDP acabe
+C 0x5495 0xD103 cuantos sprites van en este cuadro
+C 0x5498 ¿hay sprites que pintar?
+C 0x549A la tabla de sprites
+C 0x549D vram_escribe: La direccion de la VRAM donde se escribe
+C 0x54A1 0xD700 los sprites: Y, X y dibujo
+C 0x54A4 0xD103 cuantos sprites van en este cuadro
+C 0x54A7 uno mas: el que corta la lista
+C 0x54AD sus colores, 16 bytes por sprite
+C 0x54B0 vram_escribe: La direccion de la VRAM donde se escribe
+C 0x54B4 0xD500 los colores de los sprites, linea a linea
+C 0x54B7 0xD103 cuantos sprites van en este cuadro
+C 0x54C6 0xD103 cuantos sprites van en este cuadro
+C 0x54CA que nada se cuele entre las dos escrituras al VDP
+C 0x54CB 0xC017 el puerto de escribir en el VDP
+C 0x54D3 la direccion, bits 14 y 15
+C 0x54D7 R#14
+C 0x54E8 que nada se cuele entre las dos escrituras al VDP
+C 0x54E9 0xC017 el puerto de escribir en el VDP
+C 0x54F3 bit 16: la mitad de arriba
+C 0x54F7 R#14: los bits altos de la direccion
+C 0x5508 que nada se cuele entre las dos escrituras al VDP
+C 0x5509 0xC017 el puerto de escribir en el VDP
+C 0x5517 R#14: los bits altos de la direccion
+C 0x5528 0xD103 cuantos sprites van en este cuadro
+C 0x5530 cuatro bytes por sprite
+C 0x553A 0xD103 cuantos sprites van en este cuadro
+C 0x5544 y 16 de colores
+C 0x554D una linea, un color
+C 0x554F 0xD103 cuantos sprites van en este cuadro
+C 0x5557 32 casillas por fila en la hoja de dibujos
+C 0x555B que esta en la fila 32: la 256 de la VRAM
+C 0x5567 una casilla
+C 0x556A copia_bloque: Copia un bloque de una parte a otra de la VRAM
+C 0x556D 0xD795 las banderas de la partida
+C 0x5570 de momento, sin salida
+C 0x5572 0xD200 el mapa de la ronda: 24 filas de 32 casillas
+C 0x5575 0xD000 la ficha del gato; detras, las de los tornos: 8 tareas de 32 bytes
+C 0x557C 0xD127 cuantos ovillos quedan
+C 0x5580 por si el mapa no dice donde esta el gato
+C 0x5584 la Y, en puntos
+C 0x5588 la columna
+C 0x558C la fila
+C 0x5596 con el bit 7, una pared
+C 0x559C 1Eh: aqui empieza el gato
+C 0x55A4 la X, en puntos
+C 0x55AB la Y, en puntos
+C 0x55AE lo que se mueve en X
+C 0x55B2 y sus decimales
+C 0x55B6 lo que se mueve en Y
+C 0x55BA y sus decimales
+C 0x55C0 mueve: Suma la velocidad a la posicion, y saca la casilla
+C 0x55C7 0Ch: la salida
+C 0x55CC 0xD795 las banderas de la partida
+C 0x55D2 08h: un ovillo
+C 0x55D8 0xD127 cuantos ovillos quedan
+C 0x55DC 0xD128 cuantos ovillos quedan, para escribirlo
+C 0x55E2 0xD128 cuantos ovillos quedan, para escribirlo
+C 0x55E9 1Fh, 3Eh y 3Fh: el resto del gato
+C 0x55F5 el gato no se queda en el mapa
+C 0x55FC pon_casilla: Pinta la casilla A en la columna D y la fila E
+C 0x5603 32 columnas
+C 0x560C 0xD105 los 16 colores que se ven
+C 0x560F 0xC017 el puerto de escribir en el VDP
+C 0x5615 desde el color 0
+C 0x5617 R#16
+C 0x5624 vram_escribe: La direccion de la VRAM donde se escribe
+C 0x5628 hasta donde llegan los dibujos
+C 0x562B 0x6232 Los 54 dibujos de los sprites, de 16 x 16
+C 0x5632 0x6232 Los 54 dibujos de los sprites, de 16 x 16
+C 0x563E lo demas, a cero
+C 0x5649 vram_escribe: La direccion de la VRAM donde se escribe
+C 0x564F los dos dibujos de la marca
+C 0x5657 0xD129 cuantos dibujos de sprite hay que cambiar
+C 0x565F 0xD780 la lista de dibujos de sprite que hay que cambiar
+C 0x566C 0xD129 cuantos dibujos de sprite hay que cambiar
+C 0x5671 0xD129 cuantos dibujos de sprite hay que cambiar
+C 0x5678 cuatro bytes por pedido
+C 0x567D como esta: mira a la izquierda, da un paso, salta
+C 0x5680 con que choca
+C 0x5683 64 bytes por dibujo
+C 0x568E vram_escribe: La direccion de la VRAM donde se escribe
+C 0x5692 la rutina de la tarea
+C 0x5695 y su parte alta
+C 0x56A5 0xD129 cuantos dibujos de sprite hay que cambiar
+C 0x56AD ¿letra o cifra? los numeros van en decimal
+C 0x56B1 de numero a cifra
+C 0x56B7 pon_casilla: Pinta la casilla A en la columna D y la fila E
+C 0x56BD la otra cifra
+C 0x56C9 de numero a cifra
+C 0x56CF pon_casilla: Pinta la casilla A en la columna D y la fila E
+C 0x56D2 E, lo alto; D, lo ancho
+C 0x56DC la casilla vacia, en la pantalla
+C 0x56DD pon_casilla: Pinta la casilla A en la columna D y la fila E
+C 0x56E1 y en el mapa
+C 0x56E2 pon_mapa: Escribe A en el mapa
+C 0x56FB vacia
+C 0x56FC pon_mapa: Escribe A en el mapa
+C 0x5719 0xD200 el mapa de la ronda: 24 filas de 32 casillas
+C 0x571D la casilla
+C 0x571F el registro L es la fila y H, la columna
+C 0x572F donde empieza el mapa
+C 0x5734 lo escribe
+C 0x5738 la fila por 32
+C 0x5745 donde empieza el mapa
+C 0x574A en el mapa
+C 0x574C y en la pantalla
+C 0x574E pon_casilla: Pinta la casilla A en la columna D y la fila E
+C 0x5754 desde la esquina
+C 0x5757 32 x 24 casillas
+C 0x5763 el espacio
+C 0x5765 pon_casilla: Pinta la casilla A en la columna D y la fila E
+C 0x5774 0xD12A donde se escribe el rotulo
+C 0x5778 0xD12C lo que mide el rotulo
+C 0x577E 0xD12D lo alto del rotulo
+C 0x5787 pon_casilla: Pinta la casilla A en la columna D y la fila E
+C 0x5791 0xD12B la columna del rotulo
+C 0x579C rojo, en los cuatro bits de arriba
+C 0x57B2 0xD104 cuantos pasos le quedan al fundido
+C 0x57B5 lo que falta para el final del fundido
+C 0x57BD otra vez a los cuatro bits de arriba
+C 0x57C7 el azul, en los de abajo
+C 0x57D1 0xD104 cuantos pasos le quedan al fundido
+C 0x57D4 lo que falta para el final
+C 0x57DE juntos otra vez
+C 0x57E4 un paso menos
+C 0x57E9 0xD104 cuantos pasos le quedan al fundido
+C 0x5802 ¿ya es el suyo?
+C 0x5808 uno menos
+C 0x580C uno mas
+C 0x5819 el azul
+C 0x581F ¿ya es el suyo?
+C 0x5825 uno menos
+C 0x5829 uno mas
+C 0x5834 0xD104 cuantos pasos le quedan al fundido
+C 0x5839 0xD104 cuantos pasos le quedan al fundido
+C 0x583D 0x6142 Todo negro
+C 0x5840 0xD105 los 16 colores que se ven
+C 0x5848 siete pasos
+C 0x584A 0xD104 cuantos pasos le quedan al fundido
+C 0x584D 0xD105 los 16 colores que se ven
+C 0x5850 0x6102 Los 16 colores de la partida
+C 0x5853 funde_sube: Un paso de los colores, de menos a mas
+C 0x5856 ¿ya esta?
+C 0x5858 0xD795 las banderas de la partida
+C 0x585D cuatro cuadros por paso
+C 0x5860 espera_cuadro: Espera un cuadro
+C 0x5863 espera_cuadro: Espera un cuadro
+C 0x5866 espera_cuadro: Espera un cuadro
+C 0x586B 0xD795 las banderas de la partida
+C 0x5870 espera_cuadro: Espera un cuadro
+C 0x5873 espera_cuadro: Espera un cuadro
+C 0x5876 espera_cuadro: Espera un cuadro
+C 0x5879 espera_cuadro: Espera un cuadro
+C 0x587C 0x58F7 A que colores se va
+C 0x5881 0xD104 cuantos pasos le quedan al fundido
+C 0x5884 0xD105 los 16 colores que se ven
+C 0x5887 0x58F7 A que colores se va
+C 0x588B funde_acerca: Un paso, cada color uno mas cerca del suyo
+C 0x5890 0xD795 las banderas de la partida
+C 0x5895 espera_cuadro: Espera un cuadro
+C 0x5898 espera_cuadro: Espera un cuadro
+C 0x589B espera_cuadro: Espera un cuadro
+C 0x589E espera_cuadro: Espera un cuadro
+C 0x58A3 0xD795 las banderas de la partida
+C 0x58A8 espera_cuadro: Espera un cuadro
+C 0x58AB espera_cuadro: Espera un cuadro
+C 0x58AE espera_cuadro: Espera un cuadro
+C 0x58B1 espera_cuadro: Espera un cuadro
+C 0x58B4 0x58F7 A que colores se va
+C 0x58B7 0x6142 Todo negro
+C 0x58BA 0xD105 los 16 colores que se ven
+C 0x58C4 0xD104 cuantos pasos le quedan al fundido
+C 0x58C7 0xD105 los 16 colores que se ven
+C 0x58CA 0x58F7 A que colores se va
+C 0x58CE funde_sube: Un paso de los colores, de menos a mas
+C 0x58D3 0xD795 las banderas de la partida
+C 0x58D8 espera_cuadro: Espera un cuadro
+C 0x58DB espera_cuadro: Espera un cuadro
+C 0x58DE espera_cuadro: Espera un cuadro
+C 0x58E1 espera_cuadro: Espera un cuadro
+C 0x58E6 0xD795 las banderas de la partida
+C 0x58EB espera_cuadro: Espera un cuadro
+C 0x58EE espera_cuadro: Espera un cuadro
+C 0x58F1 espera_cuadro: Espera un cuadro
+C 0x58F4 espera_cuadro: Espera un cuadro
+C 0x58FB 0xD104 cuantos pasos le quedan al fundido
+C 0x58FE 0xD105 los 16 colores que se ven
+C 0x5901 0x6142 Todo negro
+C 0x5904 funde_acerca: Un paso, cada color uno mas cerca del suyo
+C 0x5909 0xD795 las banderas de la partida
+C 0x590E espera_cuadro: Espera un cuadro
+C 0x5911 espera_cuadro: Espera un cuadro
+C 0x5914 espera_cuadro: Espera un cuadro
+C 0x5917 espera_cuadro: Espera un cuadro
+C 0x591C 0xD795 las banderas de la partida
+C 0x5921 espera_cuadro: Espera un cuadro
+C 0x5924 espera_cuadro: Espera un cuadro
+C 0x5927 espera_cuadro: Espera un cuadro
+C 0x592A espera_cuadro: Espera un cuadro
+C 0x592D 0x58F7 A que colores se va
+C 0x5932 0xD104 cuantos pasos le quedan al fundido
+C 0x5935 0xD105 los 16 colores que se ven
+C 0x5938 0x58F7 A que colores se va
+C 0x593C funde_acerca: Un paso, cada color uno mas cerca del suyo
+C 0x5941 0xD795 las banderas de la partida
+C 0x5946 espera_cuadro: Espera un cuadro
+C 0x5949 espera_cuadro: Espera un cuadro
+C 0x594C espera_cuadro: Espera un cuadro
+C 0x594F espera_cuadro: Espera un cuadro
+C 0x5954 0xD795 las banderas de la partida
+C 0x5959 espera_cuadro: Espera un cuadro
+C 0x595C espera_cuadro: Espera un cuadro
+C 0x595F espera_cuadro: Espera un cuadro
+C 0x5962 espera_cuadro: Espera un cuadro
+C 0x5966 abre_pantalla: Empieza a mandar la pantalla entera, byte a byte
+C 0x596A vram_lee_alta: Para leer de los 64 KB de arriba
+C 0x5971 el puerto de leer esta uno antes
+C 0x5976 0: se acabo
+C 0x5979 con el bit 7, un byte repetido
+C 0x5984 tantos bytes tal cual
+C 0x5988 cuantas veces
+C 0x598C el byte que se repite
+C 0x5995 que nada se cuele entre las dos escrituras al VDP
+C 0x5996 0xC017 el puerto de escribir en el VDP
+C 0x59A4 que nada se cuele entre las dos escrituras al VDP
+C 0x59A5 0xC017 el puerto de escribir en el VDP
+C 0x59B1 R#14: los bits altos de la direccion
+C 0x59C2 espera_vdp: Espera a que el VDP acabe
+C 0x59C5 que nada se cuele entre las dos escrituras al VDP
+C 0x59C6 0xC017 el puerto de escribir en el VDP
+C 0x59CF R#17: por que registro se empieza
+C 0x59D1 R#17: a partir de que registro
+C 0x59D6 a X
+C 0x59D9 X, lo alto
+C 0x59DC a Y
+C 0x59DF a que pagina
+C 0x59E2 el ancho
+C 0x59E5 el ancho, lo alto
+C 0x59E8 el alto
+C 0x59EB el alto, lo alto
+C 0x59EE el color
+C 0x59F1 en que sentido
+C 0x59F5 y la orden: el VDP empieza
+C 0x59F7 0xC017 el puerto de escribir en el VDP
+C 0x5A00 R#17: por que registro se empieza
+C 0x5A05 40 rondas en el disco
+C 0x5A07 0xD795 las banderas de la partida
+C 0x5A0E 20 del usuario
+C 0x5A10 0xD791 la ronda
+C 0x5A13 ¿era la ultima?
+C 0x5A18 0xD790 en que parte esta el juego
+C 0x5A1B parte: Salta a la parte del juego que diga D790
+C 0x5A1E limpia: La pantalla entera, con el espacio
+C 0x5A21 "ROUND"
+C 0x5A2A pon_rotulo: Un rotulo: HL las letras, DE el sitio y BC lo que mide
+C 0x5A30 0xD792 la ronda, para escribirla
+C 0x5A33 pon_numero: Escribe un numero de dos cifras
+C 0x5A36 aparece: De negro a los colores de la partida
+C 0x5A39 el de la ronda nueva
+C 0x5A3B DMSYS: tocar un sonido
+C 0x5A3E 50 cuadros
+C 0x5A40 espera_cuadro: Espera un cuadro
+C 0x5A45 desaparece: A negro
+C 0x5A4A 0xD790 en que parte esta el juego
+C 0x5A4D parte: Salta a la parte del juego que diga D790
+C 0x5A57 0xD795 las banderas de la partida
+C 0x5A5A limpia: La pantalla entera, con el espacio
+C 0x5A5D la portada
+C 0x5A60 la ventana de START GAME y EDIT GAME
+C 0x5A69 pon_rotulo: Un rotulo: HL las letras, DE el sitio y BC lo que mide
+C 0x5A6C la musica de la portada
+C 0x5A6E DMSYS: tocar un sonido
+C 0x5A71 los colores de la portada
+C 0x5A74 aparece_con: De negro a los colores HL
+C 0x5A79 0x5C77 La ventana del menu, con su marco
+C 0x5A82 pon_rotulo: Un rotulo: HL las letras, DE el sitio y BC lo que mide
+C 0x5A85 0xD795 las banderas de la partida
+C 0x5A88 en que renglon esta la marca
+C 0x5A91 "=>" o su hueco
+C 0x5A9B pon_rotulo: Un rotulo: HL las letras, DE el sitio y BC lo que mide
+C 0x5A9E lee_teclas: Las teclas, y cuales acaban de apretarse
+C 0x5AA1 0xD125 las teclas recien apretadas, a 0
+C 0x5AA6 ¿algun boton?
+C 0x5AA8 menu_rondas: INTERNAL o USER DATA
+C 0x5AAA 0xD795 las banderas de la partida
+C 0x5ABA espera_cuadro: Espera un cuadro
+C 0x5ABF 0xD795 las banderas de la partida
+C 0x5AC2 EDIT GAME
+C 0x5AC7 "INTERNAL / USER DATA"
+C 0x5AD0 pon_rotulo: Un rotulo: HL las letras, DE el sitio y BC lo que mide
+C 0x5AD3 0xD795 las banderas de la partida
+C 0x5ADF 0x5CAF La marca del menu, "=>" en un renglon o en el otro
+C 0x5AE9 pon_rotulo: Un rotulo: HL las letras, DE el sitio y BC lo que mide
+C 0x5AEC lee_teclas: Las teclas, y cuales acaban de apretarse
+C 0x5AEF 0xD125 las teclas recien apretadas, a 0
+C 0x5AF6 menu_elegido: Las rondas del disco o las del usuario
+C 0x5AF8 0xD795 las banderas de la partida
+C 0x5B08 ESC, atras
+C 0x5B0B menu_principal: START GAME o EDIT GAME
+C 0x5B0E espera_cuadro: Espera un cuadro
+C 0x5B13 0xD795 las banderas de la partida
+C 0x5B1A menu_ronda: Por que ronda se empieza: de la 1 a la mas alta a la que se ha llegado
+C 0x5B1D las del usuario
+C 0x5B1F "NOW LOADING"
+C 0x5B28 pon_rotulo: Un rotulo: HL las letras, DE el sitio y BC lo que mide
+C 0x5B2B DMSYS: callar la musica
+C 0x5B2E quita_interrupcion: Deja el gancho que habia: para leer el disco
+C 0x5B31 lee NYAN.DAT
+C 0x5B34 pon_interrupcion: El gancho de cada cuadro, a la interrupcion del juego
+C 0x5B39 "LOAD ERROR"
+C 0x5B42 pon_rotulo: Un rotulo: HL las letras, DE el sitio y BC lo que mide
+C 0x5B45 cuatro segundos
+C 0x5B47 espera_cuadro: Espera un cuadro
+C 0x5B4C 0xD795 las banderas de la partida
+C 0x5B54 "LOAD COMPLETED"
+C 0x5B5D pon_rotulo: Un rotulo: HL las letras, DE el sitio y BC lo que mide
+C 0x5B60 espera_teclas: Un cuadro, y ¿ha apretado para seguir?
+C 0x5B65 quita_interrupcion: Deja el gancho que habia: para leer el disco
+C 0x5B68 mira_disco: ¿Es el disco del juego? Mira la etiqueta "DS #NYAN"
+C 0x5B6D pon_interrupcion: El gancho de cada cuadro, a la interrupcion del juego
+C 0x5B70 menu_ronda_usuario: Con las del usuario, cualquiera de las 20
+C 0x5B73 pon_interrupcion: El gancho de cada cuadro, a la interrupcion del juego
+C 0x5B76 "SET GAMEDISK / PUSH SPACE"
+C 0x5B7F pon_rotulo: Un rotulo: HL las letras, DE el sitio y BC lo que mide
+C 0x5B82 espera_teclas: Un cuadro, y ¿ha apretado para seguir?
+C 0x5B90 0xD790 en que parte esta el juego
+C 0x5B95 la musica se va apagando
+C 0x5B98 DMSYS: que la musica se vaya apagando
+C 0x5B9B desaparece: A negro
+C 0x5B9E DMSYS: callar la musica
+C 0x5BA1 parte: Salta a la parte del juego que diga D790
+C 0x5BA4 0xD796 hasta que ronda se ha llegado
+C 0x5BA7 si solo se ha pasado la primera, no pregunta
+C 0x5BA9 a_elegir_gato: A elegir gato
+C 0x5BAB "SELECT ROUND"
+C 0x5BB4 pon_rotulo: Un rotulo: HL las letras, DE el sitio y BC lo que mide
+C 0x5BBA 0xD792 la ronda, para escribirla
+C 0x5BBD pon_numero: Escribe un numero de dos cifras
+C 0x5BC0 mira_esc: ¿ESC?
+C 0x5BC3 menu_principal: START GAME o EDIT GAME
+C 0x5BC6 lee_teclas: Las teclas, y cuales acaban de apretarse
+C 0x5BC9 DMSYS: que la direccion se repita
+C 0x5BCC 0xC025 la direccion: 1 izquierda, 3 abajo, 4 quieto, 5 arriba, 7 derecha
+C 0x5BCF izquierda: una menos
+C 0x5BD3 0xD792 la ronda, para escribirla
+C 0x5BDD 0xD792 la ronda, para escribirla
+C 0x5BE0 0xD791 la ronda
+C 0x5BE6 derecha: una mas
+C 0x5BEA 0xD796 hasta que ronda se ha llegado
+C 0x5BEE 0xD791 la ronda
+C 0x5BF2 no se pasa de donde se ha llegado
+C 0x5BF6 0xD791 la ronda
+C 0x5BFA 0xD792 la ronda, para escribirla
+C 0x5C00 0xD792 la ronda, para escribirla
+C 0x5C03 0xD125 las teclas recien apretadas, a 0
+C 0x5C06 ¿la barra, Z o el boton 2?
+C 0x5C08 a_elegir_gato: A elegir gato
+C 0x5C0B espera_cuadro: Espera un cuadro
+C 0x5C14 0xD791 la ronda
+C 0x5C17 "SELECT ROUND"
+C 0x5C20 pon_rotulo: Un rotulo: HL las letras, DE el sitio y BC lo que mide
+C 0x5C26 0xD792 la ronda, para escribirla
+C 0x5C29 pon_numero: Escribe un numero de dos cifras
+C 0x5C2C mira_esc: ¿ESC?
+C 0x5C2F menu_principal: START GAME o EDIT GAME
+C 0x5C32 lee_teclas: Las teclas, y cuales acaban de apretarse
+C 0x5C35 DMSYS: que la direccion se repita
+C 0x5C38 0xC025 la direccion: 1 izquierda, 3 abajo, 4 quieto, 5 arriba, 7 derecha
+C 0x5C3B ¿izquierda?
+C 0x5C3F 0xD792 la ronda, para escribirla
+C 0x5C49 0xD792 la ronda, para escribirla
+C 0x5C4C 0xD791 la ronda
+C 0x5C56 0xD792 la ronda, para escribirla
+C 0x5C59 la 20 es la ultima
+C 0x5C62 0xD792 la ronda, para escribirla
+C 0x5C65 0xD791 la ronda
+C 0x5C69 0xD125 las teclas recien apretadas, a 0
+C 0x5C6C ¿la barra, Z o el boton 2?
+C 0x5C6E a_elegir_gato: A elegir gato
+C 0x5C71 espera_cuadro: Espera un cuadro
+C 0x5D45 fila_teclado: Lee la fila A del teclado
+C 0x5D48 ESC
+C 0x5D4B la pantalla de elegir, en 0x18000 de la VRAM
+C 0x5D4E descomprime: Una pantalla comprimida que esta en la VRAM, a la pantalla
+C 0x5D51 pon_marca: Los dos dibujos de la marca de elegir
+C 0x5D54 0x61A2 Los de elegir gato
+C 0x5D57 aparece_con: De negro a los colores HL
+C 0x5D5D 0xD000 la ficha del gato; detras, las de los tornos: 8 tareas de 32 bytes
+C 0x5D61 0xD004 la X de la marca
+C 0x5D64 0xD006 la Y de la marca
+C 0x5D67 0xD103 cuantos sprites van en este cuadro
+C 0x5D6A 0xD000 la ficha del gato; detras, las de los tornos: 8 tareas de 32 bytes
+C 0x5D6E lee_teclas: Las teclas, y cuales acaban de apretarse
+C 0x5D71 tareas: Llama a las ocho tareas: el gato y los tornos
+C 0x5D74 0xD103 cuantos sprites van en este cuadro
+C 0x5D7C 0xD700 los sprites: Y, X y dibujo
+C 0x5D82 espera_cuadro: Espera un cuadro
+C 0x5D85 0xD125 las teclas recien apretadas, a 0
+C 0x5D88 ¿la barra, Z o el boton 2?
+C 0x5D8C carga_gatos: El modulo 26: los otros gatos
+C 0x5D8F 0xD797 que gato va: de la 0 a la 7
+C 0x5D92 seis bytes por gato
+C 0x5D99 donde estan sus dibujos y sus dos colores
+C 0x5DA2 0x6232 Los 54 dibujos de los sprites, de 16 x 16
+C 0x5DA6 1728 bytes: 54 dibujos
+C 0x5DAD en los tres juegos de colores
+C 0x5DC8 carga_menu: El modulo 22: la portada y el editor
+C 0x5DCB desaparece: A negro
+C 0x5DCE pon_dibujos: Los dibujos de los sprites: 54, y lo demas a cero
+C 0x5DD3 0xD700 los sprites: Y, X y dibujo
+C 0x5DD8 0xD103 cuantos sprites van en este cuadro
+C 0x5DDB espera_cuadro: Espera un cuadro
+C 0x5DE0 0xD790 en que parte esta el juego
+C 0x5DE3 parte: Salta a la parte del juego que diga D790
+C 0x5DE6 quita_interrupcion: Deja el gancho que habia: para leer el disco
+C 0x5DE9 deberia ser 0x8003: cae en el ultimo byte del jp de antes, un `add a,c`, y sigue igual
+C 0x5DEC el editor
+C 0x5DEF a_la_portada: Volver a la portada
+C 0x5DF4 0xD000 la ficha del gato; detras, las de los tornos: 8 tareas de 32 bytes
+C 0x5DFB 0xD795 las banderas de la partida
+C 0x5E00 0xD795 las banderas de la partida
+C 0x5E03 limpia: La pantalla entera, con el espacio
+C 0x5E06 carga_gatos: El modulo 26: los otros gatos
+C 0x5E09 la musica de los nombres
+C 0x5E0B DMSYS: tocar un sonido
+C 0x5E0E el guion de los nombres
+C 0x5E13 con el bit 7, un gato
+C 0x5E15 nombres_gato: Una orden del guion: que gato corre
+C 0x5E22 pon_rotulo: Un rotulo: HL las letras, DE el sitio y BC lo que mide
+C 0x5E26 los colores
+C 0x5E29 funde_a: De lo que haya a los colores HL
+C 0x5E2E cuanto se queda; 0, para siempre
+C 0x5E34 tareas: Llama a las ocho tareas: el gato y los tornos
+C 0x5E37 0xD103 cuantos sprites van en este cuadro
+C 0x5E3F 0xD700 los sprites: Y, X y dibujo
+C 0x5E45 espera_cuadro: Espera un cuadro
+C 0x5E48 tareas: Llama a las ocho tareas: el gato y los tornos
+C 0x5E4B 0xD103 cuantos sprites van en este cuadro
+C 0x5E53 0xD700 los sprites: Y, X y dibujo
+C 0x5E59 espera_cuadro: Espera un cuadro
+C 0x5E61 0xD700 los sprites: Y, X y dibujo
+C 0x5E66 0xD103 cuantos sprites van en este cuadro
+C 0x5E69 y desaparecen
+C 0x5E6C funde_a_2: Lo mismo que 587C
+C 0x5E6F limpia: La pantalla entera, con el espacio
+C 0x5E73 un segundo entre nombre y nombre
+C 0x5E75 espera_cuadro: Espera un cuadro
+C 0x5E7C tareas: Llama a las ocho tareas: el gato y los tornos
+C 0x5E7F 0xD103 cuantos sprites van en este cuadro
+C 0x5E87 0xD700 los sprites: Y, X y dibujo
+C 0x5E8D espera_teclas: Un cuadro, y ¿ha apretado para seguir?
+C 0x5E90 en el ultimo, hasta que se apriete
+C 0x5E97 DMSYS: que la musica se vaya apagando
+C 0x5E9A desaparece: A negro
+C 0x5E9F 0xD700 los sprites: Y, X y dibujo
+C 0x5EA4 0xD103 cuantos sprites van en este cuadro
+C 0x5EA7 espera_cuadro: Espera un cuadro
+C 0x5EAA carga_menu: El modulo 22: la portada y el editor
+C 0x5EAF 0xD790 en que parte esta el juego
+C 0x5EB2 parte: Salta a la parte del juego que diga D790
+C 0x5EB9 pon_gato: Los dibujos y los colores del gato A
+C 0x5EBD bit 4: el que se para
+C 0x5EC9 0xD000 la ficha del gato; detras, las de los tornos: 8 tareas de 32 bytes
+C 0x5ECC la fila 40
+C 0x5ECE 0xD006 la Y de la marca
+C 0x5ED2 0xD004 la X de la marca
+C 0x5ED5 0xD012 el dibujo del gato
+C 0x5ED8 0xD014 la cuenta del dibujo
+C 0x5EDB 0xD000 la ficha del gato; detras, las de los tornos: 8 tareas de 32 bytes
+C 0x5EEA seis bytes por gato
+C 0x5EF3 0x6232 Los 54 dibujos de los sprites, de 16 x 16
+C 0x5EF7 1728 bytes
+C 0x5EFD en los colores de los nombres
+C 0x5F05 pon_dibujos: Los dibujos de los sprites: 54, y lo demas a cero

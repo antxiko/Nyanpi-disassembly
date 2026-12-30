@@ -1,0 +1,6 @@
+0x8003   # jp de la tabla del principio: lo llama el juego (0x5DE9)
+0x8006   # jp: leer NYAN.DAT (0x5B31 del juego)
+0x8009   # jp: la portada (0x5A5D del juego)
+0x8019   # la vuelta que se mete en la pila en 0x8695: el editor, despues de probar
+0x877E   # los sprites de la mano
+0x8D0C   # borrar el eje: el resto de la tabla 0x8CF2

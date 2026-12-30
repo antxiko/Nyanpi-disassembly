@@ -1,0 +1,4 @@
+L 0xC700 gancho  El puente: de la BIOS a la musica
+C 0xC700 en que ranura esta DMSYS
+C 0xC706 un cuadro de musica
+C 0xC70A por la llamada entre ranuras del residente

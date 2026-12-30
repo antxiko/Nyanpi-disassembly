@@ -1,0 +1,150 @@
+L 0xC00C residente_memoria  La memoria, en la pagina 0: DMSYS a la vista
+L 0xC03F residente_psg  Preparar el PSG
+L 0xC042 residente_llama  Llamar a otra ranura
+L 0xC045 residente_letra  Se llama tras cada letra; aqui no hace nada
+L 0xC048 residente_renglon  Y tras cada renglon
+L 0xC04B residente_fundido  Y en cada paso de un fundido
+L 0xC04E residente_salta  Saltar a otro modulo
+L 0xC103 arranca  Deja los ganchos y enciende el sistema
+L 0xC10C guarda_ganchos  Los dos de la interrupcion, a un lado
+L 0xC117 pon_ganchos_viejos  Los que habia al principio
+L 0xC124 guarda_los_del_principio  Los del principio
+L 0xC130 repon_ganchos  Los que se apartaron
+L 0xC13C apaga  Y vuelve al sistema
+L 0xC145 otro_modulo  Carga el modulo A mas alla
+L 0xC15D lee_modulo  Lo lee en 0x8000
+L 0xC168 lee_modulo_fin  La BIOS y los ganchos, en su sitio
+L 0xC171 salta_modulo  Lo mismo, con la cuenta absoluta
+L 0xC186 pon_memoria  La memoria en la pagina 0
+L 0xC198 mira_puertos  Los puertos del VDP, que estan escritos en la BIOS
+L 0xC1D1 lee_mandos_graph  Sigue
+L 0xC1DC lee_mandos_x  Sigue
+L 0xC1E2 lee_mandos_barra  La barra vale por los dos botones
+L 0xC1EF lee_mandos_cursores  Los cursores
+L 0xC1F5 lee_mandos_abajo  Sigue
+L 0xC1FB lee_mandos_izquierda  Sigue
+L 0xC201 lee_mandos_izquierda_C201
+L 0xC20B lee_directo  Leer 32 sectores en 0x8000. Nadie salta aqui
+L 0xC216 lee_modulo_otra  Si falla, otra vez
+L 0xC22A llama_ranura  Como CALSLT, pero sin pasar por la BIOS si es la misma ranura
+L 0xC235 llama_ranura_misma  Cambia la subranura a mano
+L 0xC272 deshace_subranura  Deja la subranura como estaba
+D 0xC00F 0xC03F variables  Las variables del sistema: cursor, color, puertos, modulo, mandos
+D 0xC046 0xC048 gancho_1  Sitio para que un juego ponga aqui un jp
+F 0xC046 2
+D 0xC049 0xC04B gancho_2  Otro
+F 0xC049 2
+D 0xC04C 0xC04E gancho_3  Y otro
+F 0xC04C 2
+D 0xC051 0xC102 sitio_libre  Ceros: el sitio de la pila mientras se cambia de memoria
+D 0xC102 0xC103 sitio_libre_fin  Un 0xFF suelto
+D 0xC17E 0xC186 residente_vuelve  La vuelta de cambiar de ranura
+C 0xC000 arranca: Deja los ganchos y enciende el sistema
+C 0xC003 apaga: Y vuelve al sistema
+C 0xC006 otro_modulo: Carga el modulo A mas alla
+C 0xC009 lee_modulo: Lo lee en 0x8000
+C 0xC00C pon_memoria: La memoria en la pagina 0
+C 0xC042 llama_ranura: Como CALSLT, pero sin pasar por la BIOS si es la misma ranura
+C 0xC04E salta_modulo: Lo mismo, con la cuenta absoluta
+C 0xC103 residente_memoria: La memoria, en la pagina 0: DMSYS a la vista
+C 0xC106 pon_ganchos_viejos: Los que habia al principio
+C 0xC109 enciende_sistema: Prepara la memoria y los chips, y al juego del modulo 4
+C 0xC10C 0xFD9A el gancho de la interrupcion
+C 0xC10F diez bytes: los dos ganchos
+C 0xC115 Diez bytes: los dos ganchos
+C 0xC11B el primer nombre
+C 0xC11E Diez bytes: los dos ganchos
+C 0xC121 diez bytes a cero
+C 0xC124 0xFD9A el gancho de la interrupcion
+C 0xC127 el segundo nombre
+C 0xC12A Diez bytes: los dos ganchos
+C 0xC12D once bytes
+C 0xC130 Los del juego
+C 0xC133 0xFD9A el gancho de la interrupcion
+C 0xC139 A su sitio
+C 0xC13C residente_memoria: La memoria, en la pagina 0: DMSYS a la vista
+C 0xC13F pon_ganchos_viejos: Los que habia al principio
+C 0xC142 BIOS GETCPU - Returns current CPU mode
+C 0xC146 residente_memoria: La memoria, en la pagina 0: DMSYS a la vista
+C 0xC149 guarda_ganchos: Los dos de la interrupcion, a un lado
+C 0xC151 pon_bios: La BIOS, en la pagina 0
+C 0xC154 repon_ganchos: Los que se apartaron
+C 0xC15E residente_memoria: La memoria, en la pagina 0: DMSYS a la vista
+C 0xC161 guarda_ganchos: Los dos de la interrupcion, a un lado
+C 0xC169 pon_bios: La BIOS, en la pagina 0
+C 0xC16C repon_ganchos: Los que se apartaron
+C 0xC172 residente_memoria: La memoria, en la pagina 0: DMSYS a la vista
+C 0xC175 guarda_ganchos: Los dos de la interrupcion, a un lado
+C 0xC179 carga_en_8000_b: Lo mismo
+C 0xC17C lee_modulo_fin: La BIOS y los ganchos, en su sitio
+C 0xC186 vuelve por aqui
+C 0xC187 La pila de ahora
+C 0xC18B La ranura de la memoria
+C 0xC18F a la vuelta, en DMSYS
+C 0xC191 A donde se volvera, dentro del sistema
+C 0xC195 residente_llama: Llamar a otra ranura
+C 0xC198 pon_bios: La BIOS, en la pagina 0
+C 0xC19B 0x0006 el puerto de leer del VDP, escrito en la BIOS
+C 0xC19E Se apuntan
+C 0xC1A1 residente_memoria: La memoria, en la pagina 0: DMSYS a la vista
+C 0xC1A4 pon_bios: La BIOS, en la pagina 0
+C 0xC1AA el puerto 1
+C 0xC1AC BIOS WRTPSG - Writes data to PSG-register
+C 0xC1B1 BIOS RDPSG - Reads value from PSG-register
+C 0xC1B4 0xC024 las teclas y los botones, sin apretar a 1
+C 0xC1B8 el puerto 2
+C 0xC1BC BIOS WRTPSG - Writes data to PSG-register
+C 0xC1C1 BIOS RDPSG - Reads value from PSG-register
+C 0xC1C4 la fila de SHIFT, CTRL y GRAPH
+C 0xC1C8 BIOS SNSMAT - Returns the value of the specified line from the keyboard matrix
+C 0xC1CB SHIFT es el boton
+C 0xC1CD lee_mandos_graph: Sigue
+C 0xC1D1 la fila de la Z
+C 0xC1D3 BIOS SNSMAT - Returns the value of the specified line from the keyboard matrix
+C 0xC1D8 lee_mandos_x: Sigue
+C 0xC1DE lee_mandos_barra: La barra vale por los dos botones
+C 0xC1E2 la fila de los cursores
+C 0xC1E4 BIOS SNSMAT - Returns the value of the specified line from the keyboard matrix
+C 0xC1E9 lee_mandos_cursores: Los cursores
+C 0xC1F1 lee_mandos_abajo: Sigue
+C 0xC1F7 lee_mandos_izquierda: Sigue
+C 0xC1FD lee_mandos_derecha: Sigue
+C 0xC203 residente_memoria: La memoria, en la pagina 0: DMSYS a la vista
+C 0xC208 residente_memoria: La memoria, en la pagina 0: DMSYS a la vista
+C 0xC20B la BIOS, para poder leer
+C 0xC20E BDOS 1Ah
+C 0xC213 Se le dice al disco
+C 0xC216 el sector
+C 0xC21A 32 sectores: 16 KB
+C 0xC21D BDOS 2Fh
+C 0xC21F Se lee el sector
+C 0xC222 BDOS 0Dh
+C 0xC224 Y se vuelve a preparar el disco
+C 0xC227 residente_memoria: La memoria, en la pagina 0: DMSYS a la vista
+C 0xC22A ¿es la misma ranura?
+C 0xC22B ¿La misma ranura?
+C 0xC22F llama_ranura_misma: Cambia la subranura a mano
+C 0xC231 CALSLT
+C 0xC232 BIOS CALSLT - Executes inter-slot call | CALSLT: a la ROM del BASIC
+C 0xC23A Se guarda todo
+C 0xC23B la ranura pedida
+C 0xC23C su primaria
+C 0xC23E SLTTBL
+C 0xC23F La ranura, como indice
+C 0xC241 SLTTBL: que subranuras tiene
+C 0xC245 Se apunta para deshacerlo luego
+C 0xC248 se guarda para dejarla igual
+C 0xC249 Y el valor que tenia
+C 0xC24C cambia solo la pagina 0
+C 0xC250 la subranura pedida
+C 0xC255 apuntado
+C 0xC256 La subranura nueva
+C 0xC25D a la pila: donde estaba apuntado...
+C 0xC261 En la pila, lo que hara falta al volver
+C 0xC263 ...y lo que habia
+C 0xC26F la rutina de la BIOS
+C 0xC271 y se salta a ella con un ret
+C 0xC272 la subranura que habia
+C 0xC273 donde esta apuntada
+C 0xC275 apuntada
+C 0xC276 y puesta

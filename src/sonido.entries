@@ -1,0 +1,4 @@
+!tabla 0x1C1B 47   # las ordenes de las partituras
+0x26B2   # el sonido que no empieza por cero
+0x2EE1   # el menu de desarrollo: jp de 0x0179 y 0x0185 de DMSYS
+0x2F84   # escribir un bloque de letras; nadie lo llama

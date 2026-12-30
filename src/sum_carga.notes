@@ -1,0 +1,87 @@
+L 0xB000 pon_musica  Copia el motor a la pagina 1 y el puente a 0xDD00, y pone el gancho
+L 0xB057 manda_principio  Los primeros bytes
+L 0xB059 manda_principio_B059
+L 0xB05D manda_trozo  256 bytes cada vez
+L 0xB063 manda_trozo_B063
+L 0xB067 busca_fm  Busca el MSX-MUSIC en las cuatro ranuras
+L 0xB079 busca_ranura  Una
+L 0xB08D busca_subranura  Y sus cuatro subranuras
+L 0xB09A busca_otra  La siguiente
+L 0xB0A9 busca_otra_B0A9
+L 0xB0C3 mira_ranura  ¿Tiene las letras "OPLL"?
+L 0xB0CE mira_letra  Una letra
+L 0xB0E2 mira_ranura_fin  Recoge y vuelve
+L 0xB0E9 mira_dentro  ¿Y "APRL", el de dentro del ordenador?
+L 0xB0F7 mira_cartucho  Es un cartucho
+L 0xB0FC mira_dentro_letras  Las otras tres letras
+L 0xB102 mira_dentro_letra  Una
+D 0xB0E5 0xB0E9 letras_opll  "OPLL"
+D 0xB118 0xB11B letras_prl  "PRL"
+D 0xB11B 0xB11D ranuras_fm  Donde se ha encontrado el FM
+D 0xB11D 0xC37E partituras  Las seis partituras, que se mandan a la VRAM
+D 0xC37E 0xC383 gancho_nuevo  Lo que se pone en el gancho de cada cuadro
+F 0xC37E 5
+D 0xC383 0xC388 gancho_viejo  Sitio para el que hubiera
+F 0xC383 5
+C 0xB000 0xF342 en que ranura esta la memoria de la pagina 1
+C 0xB003 la memoria, en la pagina 1
+C 0xB005 ENASLT: poner una ranura
+C 0xB008 0xC483 el motor, para copiar a 0x4000
+C 0xB00E 3912 bytes
+C 0xB014 0xFD9F el gancho de cada cuadro
+C 0xB017 0xC383 el gancho que habia
+C 0xB01D se guarda el gancho que habia
+C 0xB01F 0xF342 en que ranura esta la memoria de la pagina 1
+C 0xB022 0xC37F la ranura del motor, dentro del gancho
+C 0xB025 0xC37E el gancho de cada cuadro, para copiar
+C 0xB028 0xFD9F el gancho de cada cuadro
+C 0xB030 0xC388 el puente, para copiar a 0xDD00
+C 0xB033 0xDD00 el sitio del puente
+C 0xB03B 0xFCC1 EXPTBL: que ranuras estan divididas
+C 0xB03E y la BIOS, otra vez en la pagina 1
+C 0xB040 ENASLT: poner una ranura
+C 0xB044 las partituras, a la VRAM: en la memoria no caben
+C 0xB04A 0xB11D las seis partituras
+C 0xB04D 4705 bytes: seis musicas
+C 0xB054 cuantos bytes sueltos
+C 0xB060 manda_trozo: 256 bytes cada vez
+C 0xB063 busca_fm: Busca el MSX-MUSIC en las cuatro ranuras
+C 0xB068 0xDD0C si hay FM
+C 0xB06B FFh: aun no se ha encontrado
+C 0xB06C 0xB11B el FM de dentro del ordenador: en que ranura
+C 0xB06F 0xB11C el FM en un cartucho: en que ranura
+C 0xB072 0xFCC1 EXPTBL: que ranuras estan divididas
+C 0xB077 cuatro ranuras
+C 0xB07E mira_ranura: ¿Tiene las letras "OPLL"?
+C 0xB085 busca_otra: La siguiente
+C 0xB08E la subranura, a los bits 2 y 3
+C 0xB091 el bit 7: lleva subranuras
+C 0xB093 mira_ranura: ¿Tiene las letras "OPLL"?
+C 0xB097 busca_subranura: Y sus cuatro subranuras
+C 0xB09C busca_ranura: Una
+C 0xB09E ¿hay uno de dentro?
+C 0xB0A6 0xDD0C si hay FM
+C 0xB0A9 ¿y en un cartucho?
+C 0xB0AE 0xDD0C si hay FM
+C 0xB0B5 0xDD0C si hay FM
+C 0xB0B8 0xB11C el FM en un cartucho: en que ranura
+C 0xB0BB el bit que lo enciende
+C 0xB0C0 WRSLT: escribir en otra ranura
+C 0xB0C6 donde lleva su nombre
+C 0xB0C9 0xB0E5 "OPLL"
+C 0xB0CC cuatro letras
+C 0xB0D0 una letra de la otra ranura
+C 0xB0D1 RDSLT: leer de otra ranura
+C 0xB0D7 ¿es la que se espera?
+C 0xB0DB mira_ranura_fin: Recoge y vuelve
+C 0xB0DD mira_letra: Una letra
+C 0xB0DF mira_dentro: ¿Y "APRL", el de dentro del ordenador?
+C 0xB0EE RDSLT: leer de otra ranura
+C 0xB0F1 "A"
+C 0xB0F3 mira_dentro_letras: Las otras tres letras
+C 0xB0F8 0xB11C el FM en un cartucho: en que ranura
+C 0xB0FD "PRL"
+C 0xB106 otra letra
+C 0xB10F mira_cartucho: Es un cartucho
+C 0xB111 mira_dentro_letra: Una
+C 0xB114 0xB11B el FM de dentro del ordenador: en que ranura

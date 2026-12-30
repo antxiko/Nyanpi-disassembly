@@ -1,0 +1,67 @@
+L 0xDD00 toca_e  Tocar la musica A
+L 0xDD03 calla_e  Callar
+L 0xDD06 apaga_e  Que se vaya apagando
+L 0xDD09 ruido_e  El ruido A
+L 0xDD0D toca  Trae la partitura de la VRAM y la empieza
+L 0xDD4A toca_trozos  Los trozos de 256 bytes
+L 0xDD4E toca_trozo  Uno
+L 0xDD54 toca_ya  Ya esta: a tocar
+L 0xDD8A vram_escribe  La direccion de la VRAM donde se escribe
+L 0xDDAB vram_lee  Para leer
+L 0xDDCD lee_vram  Lee un byte de la VRAM. Nadie la llama
+L 0xDDD5 calla  Callar
+L 0xDDE2 apaga  Se lo dice al motor
+L 0xDDEF ruido  Se lo pide al motor
+D 0xDD0C 0xDD0D hay_fm  Si hay FM
+D 0xDD72 0xDD7E largos  Lo que ocupa cada partitura
+F 0xDD72 w6
+D 0xDD7E 0xDD8A sitios  Y donde empieza
+F 0xDD7E w6
+C 0xDD00 toca: Trae la partitura de la VRAM y la empieza
+C 0xDD03 calla: Callar
+C 0xDD06 apaga: Se lo dice al motor
+C 0xDD09 ruido: Se lo pide al motor
+C 0xDD0D seis musicas
+C 0xDD11 sin FM no hay musica
+C 0xDD18 0xF342 en que ranura esta la memoria de la pagina 1
+C 0xDD1D la memoria, en la pagina 1
+C 0xDD21 dos bytes por musica
+C 0xDD25 0xDD72 Lo que ocupa cada partitura
+C 0xDD2B donde esta en la VRAM
+C 0xDD2E las partituras empiezan en 0xC000 de la VRAM
+C 0xDD35 vram_lee: Para leer
+C 0xDD38 0x4F48 el sitio de la partitura
+C 0xDD3B lo que ocupa los primeros 256
+C 0xDD3E cuantos trozos de 256 bytes
+C 0xDD45 toca_trozos: Los trozos de 256 bytes
+C 0xDD4C toca_ya: Ya esta: a tocar
+C 0xDD51 toca_trozo: Uno
+C 0xDD54 0xFCC1 EXPTBL: que ranuras estan divididas
+C 0xDD59 la BIOS, otra vez
+C 0xDD5D F7h: el gancho vuelve a llamar al motor
+C 0xDD5F 0xFD9F el gancho de cada cuadro
+C 0xDD62 0x4F48 el sitio de la partitura
+C 0xDD65 0xF341 en que ranura esta la memoria de la pagina 0
+C 0xDD69 el motor: tocar
+C 0xDD6D CALSLT: llamar a otra ranura
+C 0xDD8B 0x0007 el puerto de escribir en el VDP, escrito en la BIOS
+C 0xDD93 los 64 KB de arriba
+C 0xDD95 bit 16: la mitad de arriba
+C 0xDD98 R#14
+C 0xDD9A R#14: los bits altos de la direccion
+C 0xDDAC 0x0007 el puerto de escribir en el VDP, escrito en la BIOS
+C 0xDDB4 los 64 KB de arriba
+C 0xDDB9 R#14
+C 0xDDBB R#14: los bits altos de la direccion
+C 0xDDC6 0x0006 el puerto de leer del VDP, escrito en la BIOS
+C 0xDDCE vram_lee: Para leer
+C 0xDDD5 0xF341 en que ranura esta la memoria de la pagina 0
+C 0xDDD9 el motor: callar
+C 0xDDDD CALSLT: llamar a otra ranura
+C 0xDDE2 0x4009 si la musica se apaga, dentro del motor
+C 0xDDE5 cada cuatro cuadros
+C 0xDDE7 0xF342 en que ranura esta la memoria de la pagina 1
+C 0xDDEA WRSLT: escribir en otra ranura
+C 0xDDEF 0x400E el ruido que se pide, dentro del motor
+C 0xDDF3 0xF342 en que ranura esta la memoria de la pagina 1
+C 0xDDF6 WRSLT: escribir en otra ranura

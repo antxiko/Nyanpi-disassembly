@@ -1,0 +1,7 @@
+L 0x1336 psg_a_cero  Los once primeros registros del PSG, a cero
+L 0x133A psg_registro  Uno
+D 0x132B 0x1336 psg_ceros  Los once registros del PSG, a cero
+C 0x1336 la lista de abajo
+C 0x133B WRTPSG
+C 0x1340 once registros
+C 0x1342 psg_registro: Uno

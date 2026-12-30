@@ -1,0 +1,978 @@
+L 0x8000 entrada_menu  El menu del editor
+L 0x8003 entrada_limpia  Poner a cero las rondas
+L 0x8006 entrada_lee  Leer NYAN.DAT
+L 0x8009 entrada_portada  La portada
+L 0x800C pinta_portada  Descomprime la portada en la pantalla
+L 0x8019 editor  El editor de rondas
+L 0x8052 editor_busca  Busca en el mapa el gato y la salida: solo puede haber una de cada
+L 0x805C editor_busca_805C
+L 0x8063 editor_busca_8063
+L 0x807F editor_bucle  Un cuadro del editor
+L 0x8099 editor_bucle_8099
+L 0x809E editor_bucle_809E
+L 0x80A1 editor_bucle_80A1
+L 0x80B0 mano_dos  Con las herramientas de dos casillas, la mano salta de dos en dos
+L 0x80BF mano_dos_80BF
+L 0x80CE mano_dos_80CE
+L 0x80D3 mano_dos_80D3
+L 0x80D8 mano_una  Con las demas, de una en una
+L 0x80E9 mano_una_80E9
+L 0x80F9 mano_boton  ¿Aprieta?
+L 0x8106 mano_boton_8106
+L 0x8109 mano_boton_8109
+L 0x810F cuadro  Espera un cuadro y pinta la mano
+L 0x8118 brilla  El color del dibujo de la mano, al azar
+L 0x8149 menu_editor  EDITOR MENU
+L 0x8182 menu_bucle  Espera a que se elija
+L 0x8198 menu_bucle_8198
+L 0x819E menu_bucle_819E
+L 0x81AA menu_bucle_81AA
+L 0x81B0 menu_bucle_81B0
+L 0x81B3 menu_marca  Mueve la marca de renglon
+L 0x81C8 menu_marca_81C8
+L 0x81D2 pinta_menu  Los ocho renglones
+L 0x81D5 pinta_menu_81D5
+L 0x81E1 pinta_letras  Un texto: hasta el cero, en D la X y en E la Y
+L 0x81F2 sitio_marca  Donde va la marca
+L 0x81FE sitio_marca_81FE
+L 0x81FF elige_opcion  Salta a la opcion elegida
+L 0x8218 op_salir  EXIT: vuelve al juego con la pila de cuando entro
+L 0x821D op_borrar  ROUND CLEAR: pide el si, y la deja vacia
+L 0x8239 op_mover  ROUND MOVE: copia la ronda encima de otra
+L 0x8259 op_mover_8259
+L 0x8277 op_mover_8277
+L 0x8281 op_mover_8281
+L 0x828B op_mover_828B
+L 0x8298 op_mover_8298
+L 0x82B2 op_mover_82B2
+L 0x82BB op_cambiar  ROUND CHANGE: cambia una ronda por otra
+L 0x82D2 op_cambiar_82D2
+L 0x82F0 op_cambiar_82F0
+L 0x82FA op_cambiar_82FA
+L 0x8304 op_cambiar_8304
+L 0x8311 op_cambiar_8311
+L 0x834D op_cambiar_834D
+L 0x8356 op_ronda  ROUND SELECT: izquierda y derecha
+L 0x8370 op_ronda_8370
+L 0x837A op_ronda_837A
+L 0x837D cambia_ronda  Trae la ronda elegida
+L 0x8383 op_leer  LOAD: trae las 20 rondas de NYAN.DAT
+L 0x83CA op_leer_83CA
+L 0x83EA lee_trozo  Lee cuatro rondas del fichero y las lleva a la VRAM
+L 0x840A lee_trozo_840A
+L 0x8418 op_leer_mal  Ha fallado
+L 0x8424 op_guardar  SAVE: escribe las 20 rondas en NYAN.DAT
+L 0x8472 op_guardar_8472
+L 0x8497 guarda_trozo  Trae cuatro rondas de la VRAM y las escribe
+L 0x84C1 op_guardar_mal  Ha fallado
+L 0x84F0 dice_error  "ERROR"
+L 0x84FB dice_hecho  "COMPLETED", hasta que se mueva la marca
+L 0x8502 dice_hecho_8502
+L 0x8510 pregunta_si  "OK?": el boton, si; mover la marca, no
+L 0x851B pregunta_si_851B
+L 0x8535 pregunta_si_8535
+L 0x853E pregunta_si_853E
+L 0x8547 escribe_arranque  Escribe el sector 0, para saber si el disco esta protegido
+L 0x8554 lee_arranque  Lee el sector 0
+L 0x862D lee_fichero  Las 20 rondas del usuario, para jugarlas
+L 0x8664 lee_fichero_8664
+L 0x8677 lee_fichero_8677
+L 0x8679 pulsa  Lo que hace el boton: arriba, elegir herramienta; abajo, ponerla
+L 0x869C pulsa_869C
+L 0x86A9 pulsa_86A9
+L 0x86C6 pulsa_86C6
+L 0x86D4 pulsa_86D4
+L 0x86D9 coge  Coge la herramienta A
+L 0x86ED coge_86ED
+L 0x86F3 coge_86F3
+L 0x8703 coge_8703
+L 0x8709 coge_8709
+L 0x870C coge_870C
+L 0x871C coge_una  Las de una casilla: hasta donde llega la mano
+L 0x872D coge_una_872D
+L 0x8739 coge_una_8739
+L 0x8743 pinta_herramienta  El recuadro de la herramienta elegida
+L 0x875C pone  Pone lo que lleva la mano, segun la herramienta
+L 0x8774 salta_tabla  Salta a la direccion A de la tabla HL
+L 0x877E pinta_mano  Los sprites de la mano
+L 0x8794 pinta_mano_8794
+L 0x87B9 pinta_mano_87B9
+L 0x87C4 pinta_mano_87C4
+L 0x87DD pinta_mano_87DD
+L 0x87F5 pinta_mano_87F5
+L 0x880B pinta_mano_880B
+L 0x8823 pinta_mano_8823
+L 0x8839 mano_arriba  En la fila de arriba, solo la mano
+L 0x8857 mano_cuadro  Un recuadro: de dos casillas o de una
+L 0x8889 mano_cuadro_8889
+L 0x88C5 mira_boton1  X, SHIFT o el primer boton: la herramienta siguiente
+L 0x88D3 mira_boton1_88D3
+L 0x88E5 mira_boton1_88E5
+L 0x88E8 casilla_de_la_mano  Donde cae la mano dentro del mapa
+L 0x8903 sitio_de_casilla  Y al reves: de la casilla, el sitio en la pantalla
+L 0x891B espera_vdp  Espera a que el VDP acabe
+L 0x8923 lee_estado  El registro de estado 2
+L 0x8942 copia_bloque  Copia un bloque de la VRAM a otra parte
+L 0x8984 rellena_bloque  Rellena un bloque de un color
+L 0x89BD vram_pon  Un byte en la VRAM
+L 0x89C5 vram_escribe  La direccion de la VRAM donde se escribe
+L 0x89E2 a_la_vram  BC bytes de HL a la VRAM
+L 0x89E9 a_la_vram_89E9
+L 0x89F2 llena_vram  BC bytes iguales
+L 0x89FA llena_vram_89FA
+L 0x8A02 guarda_en_vram  La ronda que se esta haciendo, a su sitio en la VRAM
+L 0x8A05 guarda_en_ronda  Lo mismo, en la ronda A
+L 0x8A0F guarda_trozo_vram  BC bytes de DE a la VRAM del usuario
+L 0x8A2C guarda_trozo_vram_8A2C
+L 0x8A36 trae_de_vram  Trae la ronda elegida
+L 0x8A39 trae_ronda  Trae la ronda A
+L 0x8A43 trae_trozo_vram  BC bytes de la VRAM del usuario a DE
+L 0x8A5E trae_trozo_vram_8A5E
+L 0x8A68 pinta_casilla  La casilla A, en D la X y en E la Y
+L 0x8A7B pinta_mapa  Las 23 filas
+L 0x8A83 pinta_mapa_8A83
+L 0x8A86 pinta_mapa_8A86
+L 0x8A9F limpia_todo  Las 20 rondas, vacias
+L 0x8AB7 limpia_todo_8AB7
+L 0x8AC9 pinta_barra  La fila de arriba: herramientas, PLAY y QUIT
+L 0x8AD1 pinta_barra_8AD1
+L 0x8B03 parpadea  Dos juegos de colores, por turnos
+L 0x8B2D pinta_numero_ronda  El numero de la ronda elegida
+L 0x8B37 pinta_numero  Un numero de dos cifras
+L 0x8B39 pinta_numero_8B39
+L 0x8B54 ronda_vacia  Una ronda vacia: las paredes de fuera
+L 0x8B9A h_borra  Herramienta 0: borrar
+L 0x8B9D borra_casilla  Borra lo que haya, entero: un torno no se queda a medias
+L 0x8BA7 borra_segun  Segun lo que sea
+L 0x8BB6 borra_segun_8BB6
+L 0x8BCA borra_segun_8BCA
+L 0x8BD1 borra_dos  Lo que ocupa dos por dos casillas
+L 0x8BD3 borra_dos_8BD3
+L 0x8BE4 borra_dos_8BE4
+L 0x8BEB borra_dos_8BEB
+L 0x8BF2 borra_dos_8BF2
+L 0x8BFA borra_cuatro  Sus cuatro casillas
+L 0x8C2C h_pared  Herramienta 1: una pared
+L 0x8C37 junta_paredes  La casilla y sus cuatro vecinas, para que las paredes se junten
+L 0x8C51 junta_una  Que dibujo de pared le toca, segun las que tenga al lado
+L 0x8C5E junta_una_8C5E
+L 0x8C72 junta_una_8C72
+L 0x8C74 junta_una_8C74
+L 0x8C83 junta_una_8C83
+L 0x8C85 junta_una_8C85
+L 0x8C94 junta_una_8C94
+L 0x8C96 junta_una_8C96
+L 0x8CA5 junta_una_8CA5
+L 0x8CA7 junta_una_8CA7
+L 0x8CAE junta_una_8CAE
+L 0x8CB4 junta_una_8CB4
+L 0x8CC0 junta_una_8CC0
+L 0x8CCA junta_una_8CCA
+L 0x8D00 vacia_casilla  Vacia una casilla
+L 0x8D0C borra_eje  Un eje: con sus brazos
+L 0x8D27 borra_eje_8D27
+L 0x8D3E borra_eje_8D3E
+L 0x8D4F borra_eje_8D4F
+L 0x8D5D borra_arriba  El brazo de arriba
+L 0x8D5E borra_arriba_8D5E
+L 0x8D6F borra_abajo  El de abajo
+L 0x8D70 borra_abajo_8D70
+L 0x8D81 borra_izquierda  El de la izquierda
+L 0x8D82 borra_izquierda_8D82
+L 0x8D8D borra_derecha  El de la derecha
+L 0x8D8E borra_derecha_8D8E
+L 0x8D99 borra_medio_alto  El medio de un brazo de pie: ¿arriba o abajo?
+L 0x8DAB borra_medio_ancho  El medio de un brazo tumbado
+L 0x8DB8 borra_eje_solo  Si al eje no le quedan brazos, tambien se borra
+L 0x8DE6 h_gato  Herramienta 5: donde empieza el gato
+L 0x8DF5 h_ovillo  Herramienta 3: un ovillo
+L 0x8DFB quita_el_de_antes  Solo puede haber uno: borra el que habia
+L 0x8E0F h_salida  Herramienta 4: la salida
+L 0x8E1B pone_dos  Pone algo de dos por dos casillas
+L 0x8E3E pone_dos_8E3E
+L 0x8E84 pone_casilla  Una casilla, quitando lo que hubiera
+L 0x8E9D h_torno  Herramienta 2: un torno, con los brazos que lleve la mano
+L 0x8EC0 h_torno_8EC0
+L 0x8EDB h_torno_8EDB
+L 0x8EF0 h_torno_8EF0
+L 0x8F03 h_torno_8F03
+L 0x8F04 desempaqueta  Datos comprimidos, a la VRAM: 0 acaba, con el bit 7 un byte repetido
+L 0x8F11 desempaqueta_8F11
+L 0x8F16 desempaqueta_8F16
+D 0x8125 0x8137 pasos_lentos  Lo que se mueve la mano, de ocho en ocho: X e Y de las nueve direcciones
+F 0x8125 2
+D 0x8137 0x8149 pasos_rapidos  Y de 16 en 16
+F 0x8137 2
+D 0x8208 0x8218 opciones  Las ocho opciones del menu
+F 0x8208 w8
+D 0x84CD 0x84D9 t_cargando  "NOW LOADING"
+D 0x84D9 0x84DF t_load  "LOAD "
+D 0x84DF 0x84EA t_guardando  "NOW SAVING"
+D 0x84EA 0x84F0 t_save  "SAVE "
+D 0x8569 0x856D t_ok  "OK?"
+D 0x856D 0x8578 t_hecho  "COMPLETED."
+D 0x8578 0x8585 t_hueco  Doce espacios: borra lo anterior
+D 0x8585 0x858C t_error  "ERROR."
+D 0x858C 0x858F t_to  "TO"
+D 0x858F 0x85F4 t_menu  Los ocho renglones: X, Y y el texto. EDITOR MENU, ROUND SELECT, EDIT, ROUND MOVE, ROUND CHANGE, ROUND CLEAR, LOAD, SAVE y EXIT
+D 0x85F4 0x85F8 variables_menu  La ronda de destino, el boton, la ronda y el renglon
+F 0x85F4 1
+D 0x85F8 0x8605 fichero  El nombre, como lo pide el BDOS: "NYAN    DAT"
+D 0x8605 0x862D fcb  El FCB, a cero
+D 0x8768 0x8774 herramientas  Las seis herramientas: borrar, pared, torno, ovillo, salida y gato
+F 0x8768 w6
+D 0x88B6 0x88C5 formas  Las quince formas de un torno, un bit por brazo
+F 0x88B6 15
+D 0x8AE3 0x8B03 barra  La fila de arriba: las herramientas, PLAY y QUIT
+F 0x8AE3 32
+D 0x8B2C 0x8B2D cuenta_colores  La cuenta para cambiar de colores
+D 0x8CE2 0x8CF2 paredes  Que dibujo de pared toca, segun por que lados siga
+F 0x8CE2 16
+D 0x8CF2 0x8D00 borradores  Como se borra cada pieza de un torno
+F 0x8CF2 w7
+D 0x8DD6 0x8DDA d_gato  Las cuatro casillas del gato
+F 0x8DD6 4
+D 0x8DDA 0x8DDE d_ovillo  Las del ovillo
+F 0x8DDA 4
+D 0x8DDE 0x8DE2 d_salida  Las de la salida
+F 0x8DDE 4
+D 0x8DE2 0x8DE6 d_nada  Cuatro ceros, sin usar
+F 0x8DE2 4
+D 0x8F1C 0x901C dibujos_mano  Ocho dibujos de sprite: recuadros, mano y brazos
+F 0x8F1C 16
+D 0x901C 0x903C colores_negro  Todo negro
+F 0x901C w8
+D 0x903C 0x905C colores_editor  Los 16 colores del editor
+F 0x903C w8
+D 0x905C 0x907C colores_editor_2  Los mismos con los ovillos y la salida cambiados
+F 0x905C w8
+D 0x907C 0x908D variables_mano  Las variables del editor
+F 0x907C 1
+D 0x908D 0xAB36 portada_dibujo  La portada, comprimida: 256 x 192 puntos de SCREEN 5
+F 0x908D 32
+D 0xAB36 0xAC00 ceros_menu  Ceros hasta el final
+C 0x8000 menu_editor: EDITOR MENU
+C 0x8003 limpia_todo: Las 20 rondas, vacias
+C 0x8006 lee_fichero: Las 20 rondas del usuario, para jugarlas
+C 0x8009 pinta_portada: Descomprime la portada en la pantalla
+C 0x800F al principio de la VRAM
+C 0x8013 la portada comprimida
+C 0x8016 desempaqueta: Datos comprimidos, a la VRAM: 0 acaba, con el bit 7 un byte repetido
+C 0x8019 DMSYS: la memoria en la pagina 0
+C 0x801C 0x901C los 16 colores del editor
+C 0x801F DMSYS: los 16 colores de golpe
+C 0x8022 los dibujos de la mano y de las herramientas
+C 0x8025 los dibujos de los sprites, en 0x7800
+C 0x802B a_la_vram: BC bytes de HL a la VRAM
+C 0x802E la linea de los sprites
+C 0x8033 vram_pon: Un byte en la VRAM
+C 0x8036 pinta_barra: La fila de arriba: herramientas, PLAY y QUIT
+C 0x8039 el numero de ronda, arriba
+C 0x803C 0x85F6 la ronda del usuario que se toca
+C 0x8040 pinta_numero: Un numero de dos cifras
+C 0x8046 0x9082 donde esta el gato en el mapa
+C 0x8049 0x9084 donde esta la salida en el mapa
+C 0x804C 23 filas
+C 0x804F 736 casillas
+C 0x8053 1Eh: el gato
+C 0x8057 0x9082 donde esta el gato en el mapa
+C 0x805C 0Ch: la salida
+C 0x8060 0x9084 donde esta la salida en el mapa
+C 0x8067 editor_busca: Busca en el mapa el gato y la salida: solo puede haber una de cada
+C 0x8069 pinta_mapa: Las 23 filas
+C 0x806C pinta_herramienta: El recuadro de la herramienta elegida
+C 0x806F que no haga nada en cada paso del fundido
+C 0x8071 0xC04B el gancho de cada paso de un fundido
+C 0x8074 0x903C los colores a los que se funde
+C 0x8077 0x901C los 16 colores del editor
+C 0x807A la velocidad
+C 0x807C DMSYS: fundido de unos colores a otros
+C 0x807F cuadro: Espera un cuadro y pinta la mano
+C 0x8082 parpadea: Dos juegos de colores, por turnos
+C 0x8085 DMSYS: leer el teclado y los mandos
+C 0x8088 DMSYS: que la direccion se repita
+C 0x808B 0x907F que herramienta se lleva
+C 0x808E el torno
+C 0x8092 0xC024 las teclas y los botones, sin apretar a 1
+C 0x8095 ¿la barra, Z o el boton 2?
+C 0x8099 con el boton 2 apretado, despacio: 8 puntos
+C 0x809E y si no, 16
+C 0x80A1 0xC025 la direccion: 1 izquierda, 3 abajo, 4 quieto, 5 arriba, 7 derecha
+C 0x80A9 0x907F que herramienta se lleva
+C 0x80AC ¿la herramienta es el torno?
+C 0x80AE mano_una: Con las demas, de una en una
+C 0x80B0 0x907D la X de la mano
+C 0x80B4 sin salirse por los lados
+C 0x80BC 0x907D la X de la mano
+C 0x80BF 0x907C la Y de la mano
+C 0x80C4 ni por abajo
+C 0x80C6 mano_boton: ¿Aprieta?
+C 0x80C8 de la barra de arriba al mapa
+C 0x80D2 de la fila 1 a la barra
+C 0x80D3 0x907C la Y de la mano
+C 0x80D6 mano_boton: ¿Aprieta?
+C 0x80D8 0x907D la X de la mano
+C 0x80DF 0x9080 hasta que X llega la mano
+C 0x80E6 0x907D la X de la mano
+C 0x80E9 0x907C la Y de la mano
+C 0x80EE 0x9081 hasta que Y llega la mano
+C 0x80F3 mano_boton: ¿Aprieta?
+C 0x80F6 0x907C la Y de la mano
+C 0x80F9 0xC024 las teclas y los botones, sin apretar a 1
+C 0x80FC ¿la barra, Z o el boton 2?
+C 0x8101 0x9089 si el segundo boton ya se habia soltado
+C 0x8106 una sola vez por cada vez que se aprieta
+C 0x8109 mira_boton1: X, SHIFT o el primer boton: la herramienta siguiente
+C 0x810C editor_bucle: Un cuadro del editor
+C 0x810F con interrupciones
+C 0x8110 hasta el cuadro siguiente
+C 0x8111 pinta_mano: Los sprites de la mano
+C 0x8114 brilla: El color del dibujo de la mano, al azar
+C 0x8118 R, que cambia solo
+C 0x811C los colores de los sprites, en 0x7400
+C 0x8122 llena_vram: BC bytes iguales
+C 0x8149 la pila de ahora, para salir
+C 0x814D guarda_en_vram: La ronda que se esta haciendo, a su sitio en la VRAM
+C 0x8150 0x901C los 16 colores del editor
+C 0x8153 DMSYS: los 16 colores de golpe
+C 0x8159 256 x 192 puntos
+C 0x815C de color 11h
+C 0x815E rellena_bloque: Rellena un bloque de un color
+C 0x8161 pinta_menu: Los ocho renglones
+C 0x8164 pinta_numero_ronda: El numero de la ronda elegida
+C 0x8167 sitio_marca: Donde va la marca
+C 0x816A 1Dh: la marca
+C 0x816C pinta_casilla: La casilla A, en D la X y en E la Y
+C 0x8174 vram_pon: Un byte en la VRAM
+C 0x8177 0x903C los colores a los que se funde
+C 0x817A 0x901C los 16 colores del editor
+C 0x817F DMSYS: fundido de unos colores a otros
+C 0x8182 con interrupciones
+C 0x8183 hasta el cuadro siguiente
+C 0x8184 DMSYS: leer el teclado y los mandos
+C 0x8187 DMSYS: que la direccion se repita
+C 0x818A op_ronda: ROUND SELECT: izquierda y derecha
+C 0x818D 0xC025 la direccion: 1 izquierda, 3 abajo, 4 quieto, 5 arriba, 7 derecha
+C 0x8190 ¿abajo?
+C 0x8198 ¿arriba?
+C 0x819E 0x85F7 en que renglon esta la marca
+C 0x81A3 da la vuelta
+C 0x81B4 sitio_marca: Donde va la marca
+C 0x81B7 borra la marca del renglon de antes
+C 0x81B9 pinta_casilla: La casilla A, en D la X y en E la Y
+C 0x81BD 0x85F7 en que renglon esta la marca
+C 0x81C0 sitio_marca: Donde va la marca
+C 0x81C3 y la pone en el nuevo
+C 0x81C5 pinta_casilla: La casilla A, en D la X y en E la Y
+C 0x81C8 0xC024 las teclas y los botones, sin apretar a 1
+C 0x81CB ¿X, SHIFT o el boton 1?
+C 0x81CD elige_opcion: Salta a la opcion elegida
+C 0x81D0 menu_bucle: Espera a que se elija
+C 0x81D2 0x858F Los ocho renglones
+C 0x81DC pinta_letras: Un texto: hasta el cero, en D la X y en E la Y
+C 0x81E7 pinta_casilla: La casilla A, en D la X y en E la Y
+C 0x81F0 pinta_letras: Un texto: hasta el cero, en D la X y en E la Y
+C 0x81F2 0x85F7 en que renglon esta la marca
+C 0x81F9 16 puntos por renglon
+C 0x81FF 0x85F7 en que renglon esta la marca
+C 0x8202 0x8208 Las ocho opciones del menu
+C 0x8205 salta_tabla: Salta a la direccion A de la tabla HL
+C 0x8218 0x908A la pila al entrar en el editor
+C 0x821D al lado de su renglon
+C 0x8220 pregunta_si: "OK?": el boton, si; mover la marca, no
+C 0x8224 las paredes de fuera y nada dentro
+C 0x8227 guarda_en_vram: La ronda que se esta haciendo, a su sitio en la VRAM
+C 0x822D "COMPLETED"
+C 0x8233 0x8578 Doce espacios: borra lo anterior
+C 0x8236 pinta_letras: Un texto: hasta el cero, en D la X y en E la Y
+C 0x823C 0x85F6 la ronda del usuario que se toca
+C 0x8240 pinta_numero: Un numero de dos cifras
+C 0x8243 "TO"
+C 0x8246 "TO"
+C 0x8249 pinta_letras: Un texto: hasta el cero, en D la X y en E la Y
+C 0x824C 0x85F4 la ronda a la que se copia
+C 0x8250 0x85F5 si el boton ya se habia soltado
+C 0x8256 pinta_numero: Un numero de dos cifras
+C 0x8259 con interrupciones
+C 0x825A hasta el cuadro siguiente
+C 0x825B DMSYS: leer el teclado y los mandos
+C 0x825E DMSYS: que la direccion se repita
+C 0x8261 0xC025 la direccion: 1 izquierda, 3 abajo, 4 quieto, 5 arriba, 7 derecha
+C 0x8264 izquierda: una menos
+C 0x8268 derecha: una mas
+C 0x826C 0x85F4 la ronda a la que se copia
+C 0x8270 20 rondas
+C 0x8277 0x85F4 la ronda a la que se copia
+C 0x8281 0x85F4 la ronda a la que se copia
+C 0x8288 pinta_numero: Un numero de dos cifras
+C 0x828B 0xC024 las teclas y los botones, sin apretar a 1
+C 0x828E ¿X, SHIFT o el boton 1?
+C 0x8293 0x85F5 si el boton ya se habia soltado
+C 0x8298 que se suelte antes de volver a apretar
+C 0x829E ¿seguro?
+C 0x82A1 pregunta_si: "OK?": el boton, si; mover la marca, no
+C 0x82A6 0x85F4 la ronda a la que se copia
+C 0x82A9 la guarda en la otra
+C 0x82AF dice_hecho: "COMPLETED", hasta que se mueva la marca
+C 0x82B5 0x8578 Doce espacios: borra lo anterior
+C 0x82B8 pinta_letras: Un texto: hasta el cero, en D la X y en E la Y
+C 0x82BE 0x85F6 la ronda del usuario que se toca
+C 0x82C2 pinta_numero: Un numero de dos cifras
+C 0x82C5 0x85F4 la ronda a la que se copia
+C 0x82C9 0x85F5 si el boton ya se habia soltado
+C 0x82CF pinta_numero: Un numero de dos cifras
+C 0x82D2 con interrupciones
+C 0x82D3 hasta el cuadro siguiente
+C 0x82D4 DMSYS: leer el teclado y los mandos
+C 0x82D7 DMSYS: que la direccion se repita
+C 0x82DA 0xC025 la direccion: 1 izquierda, 3 abajo, 4 quieto, 5 arriba, 7 derecha
+C 0x82DD ¿izquierda?
+C 0x82E1 ¿derecha?
+C 0x82E5 0x85F4 la ronda a la que se copia
+C 0x82F0 0x85F4 la ronda a la que se copia
+C 0x82FA 0x85F4 la ronda a la que se copia
+C 0x8301 pinta_numero: Un numero de dos cifras
+C 0x8304 0xC024 las teclas y los botones, sin apretar a 1
+C 0x8307 ¿X, SHIFT o el boton 1?
+C 0x830C 0x85F5 si el boton ya se habia soltado
+C 0x8311 0x85F5 si el boton ya se habia soltado
+C 0x831A pregunta_si: "OK?": el boton, si; mover la marca, no
+C 0x831F aparta esta
+C 0x8322 0xB300 el sitio donde se aparta la ronda
+C 0x8325 768 bytes
+C 0x8328 la aparta
+C 0x832A 0x85F4 la ronda a la que se copia
+C 0x832D trae la otra
+C 0x8330 la guarda aqui
+C 0x8333 0xB300 el sitio donde se aparta la ronda
+C 0x8336 0xB000 la ronda que se esta haciendo: 24 filas de 32 casillas
+C 0x833C la otra, aqui
+C 0x833E 0x85F4 la ronda a la que se copia
+C 0x8341 y la apartada, alli
+C 0x8344 trae_de_vram: Trae la ronda elegida
+C 0x834A dice_hecho: "COMPLETED", hasta que se mueva la marca
+C 0x8350 0x8578 Doce espacios: borra lo anterior
+C 0x8353 pinta_letras: Un texto: hasta el cero, en D la X y en E la Y
+C 0x8356 0x85F7 en que renglon esta la marca
+C 0x835B 0xC025 la direccion: 1 izquierda, 3 abajo, 4 quieto, 5 arriba, 7 derecha
+C 0x835E ¿izquierda?
+C 0x8362 ¿derecha?
+C 0x8365 0x85F6 la ronda del usuario que se toca
+C 0x8370 0x85F6 la ronda del usuario que se toca
+C 0x837A 0x85F6 la ronda del usuario que se toca
+C 0x837D trae_de_vram: Trae la ronda elegida
+C 0x8380 pinta_numero_ronda: El numero de la ronda elegida
+C 0x8386 pregunta_si: "OK?": el boton, si; mover la marca, no
+C 0x838A en su renglon
+C 0x838D "NOW LOADING"
+C 0x8390 pinta_letras: Un texto: hasta el cero, en D la X y en E la Y
+C 0x8393 BDOS 0Dh: empezar con el disco
+C 0x8395 el BDOS: el disco
+C 0x839C el BDOS: el disco
+C 0x839F lee_arranque: Lee el sector 0
+C 0x83A2 ¿no hay disco?
+C 0x83A4 el nombre
+C 0x83A7 0x8605 el FCB: la ficha del fichero
+C 0x83AD el nombre al FCB
+C 0x83B2 y lo demas del FCB, a cero
+C 0x83B7 y ceros detras
+C 0x83B9 0x8605 el FCB: la ficha del fichero
+C 0x83BC BDOS 0Fh: abrir un fichero
+C 0x83BE el BDOS: el disco
+C 0x83C1 0: abierto
+C 0x83C2 op_leer_mal: Ha fallado
+C 0x83C5 cinco trozos de cuatro rondas
+C 0x83CB lee_trozo: Lee cuatro rondas del fichero y las lleva a la VRAM
+C 0x83CF op_leer_mal: Ha fallado
+C 0x83D2 3072 bytes
+C 0x83D8 trae_de_vram: Trae la ronda elegida
+C 0x83DE "LOAD "
+C 0x83E1 pinta_letras: Un texto: hasta el cero, en D la X y en E la Y
+C 0x83E7 dice_hecho: "COMPLETED", hasta que se mueva la marca
+C 0x83EB 0xB400 el sitio por el que pasan las rondas
+C 0x83EE BDOS 1Ah: donde leer
+C 0x83F0 el BDOS: el disco
+C 0x83F3 0x8605 el FCB: la ficha del fichero
+C 0x83F6 lo que se lee de una vez
+C 0x83F9 0x8613 lo que mide cada registro: 3072 bytes
+C 0x83FC un registro
+C 0x83FF BDOS 27h: leer del fichero
+C 0x8401 el BDOS: el disco
+C 0x8408 con acarreo: ha fallado
+C 0x840C 0xB400 el sitio por el que pasan las rondas
+C 0x8412 guarda_trozo_vram: BC bytes de DE a la VRAM del usuario
+C 0x841B "LOAD "
+C 0x841E pinta_letras: Un texto: hasta el cero, en D la X y en E la Y
+C 0x8421 dice_error: "ERROR"
+C 0x8427 pregunta_si: "OK?": el boton, si; mover la marca, no
+C 0x842B en su renglon
+C 0x842E "NOW SAVING"
+C 0x8431 pinta_letras: Un texto: hasta el cero, en D la X y en E la Y
+C 0x8434 BDOS 0Dh: empezar con el disco
+C 0x8436 el BDOS: el disco
+C 0x843D el BDOS: el disco
+C 0x8440 lee_arranque: Lee el sector 0
+C 0x8443 op_guardar_mal: Ha fallado
+C 0x8446 ¿esta protegido?
+C 0x8449 op_guardar_mal: Ha fallado
+C 0x844C 0x85F8 el nombre del fichero: NYAN.DAT
+C 0x844F 0x8605 el FCB: la ficha del fichero
+C 0x8455 el nombre al FCB
+C 0x845F y ceros detras
+C 0x8461 0x8605 el FCB: la ficha del fichero
+C 0x8464 BDOS 16h: crearlo
+C 0x8466 el BDOS: el disco
+C 0x846A op_guardar_mal: Ha fallado
+C 0x846D cinco trozos de cuatro rondas
+C 0x8473 guarda_trozo: Trae cuatro rondas de la VRAM y las escribe
+C 0x8477 op_guardar_mal: Ha fallado
+C 0x8480 BDOS 10h: cerrarlo
+C 0x8482 0x8605 el FCB: la ficha del fichero
+C 0x8485 el BDOS: el disco
+C 0x848B "SAVE "
+C 0x848E pinta_letras: Un texto: hasta el cero, en D la X y en E la Y
+C 0x8494 dice_hecho: "COMPLETED", hasta que se mueva la marca
+C 0x8498 0xB400 el sitio por el que pasan las rondas
+C 0x849E trae_trozo_vram: BC bytes de la VRAM del usuario a DE
+C 0x84A3 0xB400 el sitio por el que pasan las rondas
+C 0x84A6 BDOS 1Ah: donde leer
+C 0x84A8 el BDOS: el disco
+C 0x84AB 0x8605 el FCB: la ficha del fichero
+C 0x84B1 0x8613 lo que mide cada registro: 3072 bytes
+C 0x84B7 BDOS 26h: escribir en el fichero
+C 0x84B9 el BDOS: el disco
+C 0x84BD ¿ha fallado?
+C 0x84C4 "SAVE "
+C 0x84C7 pinta_letras: Un texto: hasta el cero, en D la X y en E la Y
+C 0x84CA dice_error: "ERROR"
+C 0x84F3 "ERROR"
+C 0x84F6 pinta_letras: Un texto: hasta el cero, en D la X y en E la Y
+C 0x84FC "COMPLETED."
+C 0x84FF pinta_letras: Un texto: hasta el cero, en D la X y en E la Y
+C 0x8502 con interrupciones
+C 0x8503 hasta el cuadro siguiente
+C 0x8504 DMSYS: leer el teclado y los mandos
+C 0x8507 0xC025 la direccion: 1 izquierda, 3 abajo, 4 quieto, 5 arriba, 7 derecha
+C 0x850A 4: nadie toca nada
+C 0x8512 0x85F5 si el boton ya se habia soltado
+C 0x8515 "OK?"
+C 0x8518 pinta_letras: Un texto: hasta el cero, en D la X y en E la Y
+C 0x851B con interrupciones
+C 0x851C hasta el cuadro siguiente
+C 0x851D DMSYS: leer el teclado y los mandos
+C 0x8520 0xC025 la direccion: 1 izquierda, 3 abajo, 4 quieto, 5 arriba, 7 derecha
+C 0x8523 ¿quieto?
+C 0x8527 0xC024 las teclas y los botones, sin apretar a 1
+C 0x852A tiene que soltarse antes
+C 0x8530 0x85F5 si el boton ya se habia soltado
+C 0x8535 0x85F5 si el boton ya se habia soltado
+C 0x853F 0x8578 Doce espacios: borra lo anterior
+C 0x8542 pinta_letras: Un texto: hasta el cero, en D la X y en E la Y
+C 0x8545 con acarreo: no
+C 0x8547 escribe lo mismo que ha leido
+C 0x854F el BDOS: el disco
+C 0x8554 BDOS 1Ah: donde leer
+C 0x8556 0xAE00 un sitio donde leer
+C 0x8559 el BDOS: el disco
+C 0x855C el sector 0: el arranque
+C 0x8564 el sector 0
+C 0x862D BDOS 0Dh: empezar con el disco
+C 0x862F el BDOS: el disco
+C 0x8632 lee_arranque: Lee el sector 0
+C 0x863B el BDOS: el disco
+C 0x863E 0x85F8 el nombre del fichero: NYAN.DAT
+C 0x8641 0x8605 el FCB: la ficha del fichero
+C 0x8647 el nombre al FCB
+C 0x8651 y ceros detras
+C 0x8653 0x8605 el FCB: la ficha del fichero
+C 0x8656 BDOS 0Fh: abrir un fichero
+C 0x8658 el BDOS: el disco
+C 0x865F cinco trozos de cuatro rondas
+C 0x8665 lee_trozo: Lee cuatro rondas del fichero y las lleva a la VRAM
+C 0x8672 trae_de_vram: Trae la ronda elegida
+C 0x8679 0x907C la Y de la mano
+C 0x867C la fila de arriba
+C 0x867D pone: Pone lo que lleva la mano, segun la herramienta
+C 0x8680 0x907D la X de la mano
+C 0x8683 columnas de 16 puntos
+C 0x8689 PLAY
+C 0x868D de la 12 en adelante, QUIT
+C 0x8691 la pila de antes
+C 0x8695 a donde volver despues de probar
+C 0x8699 a probarla: el modulo 20 sigue en la memoria
+C 0x869C QUIT
+C 0x86A2 0x908A la pila al entrar en el editor
+C 0x86A6 menu_editor: EDITOR MENU
+C 0x86A9 las herramientas empiezan en la cuarta columna
+C 0x86AE coge: Coge la herramienta A
+C 0x86B0 ¿lo lleva ya?
+C 0x86B7 si ya lleva el torno, cambia de forma
+C 0x86BB coge: Coge la herramienta A
+C 0x86BD quince formas
+C 0x86C6 0x9086 cual de las quince formas de torno
+C 0x86CC que brazos tiene cada una
+C 0x86D1 0x9087 los brazos del torno que se lleva: arriba, abajo, izquierda y derecha
+C 0x86D6 0x9089 si el segundo boton ya se habia soltado
+C 0x86D9 0x907F que herramienta se lleva
+C 0x86DC el gato, el ovillo, la salida y el torno van de dos en dos
+C 0x86DE coge_una: Las de una casilla: hasta donde llega la mano
+C 0x86E4 0x907D la X de la mano
+C 0x86EB que no se quede fuera
+C 0x86F3 0x907D la X de la mano
+C 0x86F6 0x907C la Y de la mano
+C 0x8709 0x907C la Y de la mano
+C 0x870D 0x907E si la herramienta ocupa dos casillas de lado
+C 0x8710 hasta donde llega con una herramienta de dos
+C 0x8712 0x9080 hasta que X llega la mano
+C 0x8717 0x9081 hasta que Y llega la mano
+C 0x871A pinta_herramienta: El recuadro de la herramienta elegida
+C 0x871E 0x907E si la herramienta ocupa dos casillas de lado
+C 0x8721 0x907D la X de la mano
+C 0x8728 lo mismo con las de una
+C 0x872A 0x907D la X de la mano
+C 0x872D 0x907C la Y de la mano
+C 0x8736 0x907C la Y de la mano
+C 0x8739 hasta donde llega con una de una
+C 0x873B 0x9080 hasta que X llega la mano
+C 0x8740 0x9081 hasta que Y llega la mano
+C 0x8743 el sprite 0: el recuadro
+C 0x8746 vram_escribe: La direccion de la VRAM donde se escribe
+C 0x874D 16 puntos por herramienta
+C 0x8754 el sitio del recuadro
+C 0x875F 0x907F que herramienta se lleva
+C 0x8762 0x8768 Las seis herramientas: borrar, pared, torno, ovillo, salida y gato
+C 0x8765 salta_tabla: Salta a la direccion A de la tabla HL
+C 0x8774 dos bytes por direccion
+C 0x8781 vram_escribe: La direccion de la VRAM donde se escribe
+C 0x8784 0x907F que herramienta se lleva
+C 0x8787 el torno se pinta aparte
+C 0x8789 mano_arriba: En la fila de arriba, solo la mano
+C 0x878C 0x907C la Y de la mano
+C 0x878F en la barra de arriba no se ve
+C 0x8795 0x9088 la Y del torno que se lleva
+C 0x879A 0x907D la X de la mano
+C 0x87A6 la mano
+C 0x87B0 0x907D la X de la mano
+C 0x87BD 0x907D la X de la mano
+C 0x87C4 el recuadro
+C 0x87CB vram_escribe: La direccion de la VRAM donde se escribe
+C 0x87CE 0x9087 los brazos del torno que se lleva: arriba, abajo, izquierda y derecha
+C 0x87D2 208: no se ve
+C 0x87D4 ¿brazo de arriba?
+C 0x87D8 0x9088 la Y del torno que se lleva
+C 0x87DF 0x907D la X de la mano
+C 0x87EC ¿de abajo?
+C 0x87F0 0x9088 la Y del torno que se lleva
+C 0x87F7 0x907D la X de la mano
+C 0x8804 ¿de la izquierda?
+C 0x8808 0x9088 la Y del torno que se lleva
+C 0x880D 0x907D la X de la mano
+C 0x881C ¿de la derecha?
+C 0x8820 0x9088 la Y del torno que se lleva
+C 0x8825 0x907D la X de la mano
+C 0x8834 y se acaban los sprites
+C 0x8839 0x907C la Y de la mano
+C 0x883E mano_cuadro: Un recuadro: de dos casillas o de una
+C 0x8844 0x907D la X de la mano
+C 0x8857 0x907E si la herramienta ocupa dos casillas de lado
+C 0x885D 0x907C la Y de la mano
+C 0x8863 0x907D la X de la mano
+C 0x886F 0x907C la Y de la mano
+C 0x8876 0x907D la X de la mano
+C 0x8889 0x907C la Y de la mano
+C 0x8890 0x907D la X de la mano
+C 0x889C 0x907C la Y de la mano
+C 0x88A3 0x907D la X de la mano
+C 0x88C5 0xC024 las teclas y los botones, sin apretar a 1
+C 0x88CA solo ese, sin el otro
+C 0x88CF 0x908C si el primer boton ya se habia soltado
+C 0x88D3 0x908C si el primer boton ya se habia soltado
+C 0x88D6 si ya estaba apretado, nada
+C 0x88D9 0x908C si el primer boton ya se habia soltado
+C 0x88DC 0x907F que herramienta se lleva
+C 0x88E0 seis herramientas
+C 0x88E5 coge: Coge la herramienta A
+C 0x88E8 0x907C la Y de la mano
+C 0x88EB la barra no cuenta
+C 0x88F0 por cuatro, y con lo de abajo, 32 por fila
+C 0x88F2 0x907D la X de la mano
+C 0x88F5 la columna: la X entre ocho
+C 0x88FE donde empieza el mapa
+C 0x8903 vuelve a contar desde cero
+C 0x890A por ocho puntos
+C 0x890D la columna, por ocho
+C 0x890F la fila, de los bits altos
+C 0x8917 debajo de la barra
+C 0x891B lee_estado: El registro de estado 2
+C 0x891E el bit 0: ocupado
+C 0x8920 espera_vdp: Espera a que el VDP acabe
+C 0x8923 que nada se cuele entre las dos escrituras al VDP
+C 0x8924 0xC017 el puerto de escribir en el VDP
+C 0x8929 R#15: que estado se lee
+C 0x892D R#15: que estado se lee
+C 0x8931 0xC017 el puerto de escribir en el VDP
+C 0x8943 espera_vdp: Espera a que el VDP acabe
+C 0x8946 que nada se cuele entre las dos escrituras al VDP
+C 0x8947 0xC017 el puerto de escribir en el VDP
+C 0x894C desde el registro 32
+C 0x8950 R#17: desde el registro 32
+C 0x8952 R#17: a partir de que registro
+C 0x8956 copiar desde X
+C 0x8959 X, lo alto
+C 0x895C desde Y
+C 0x895F de que pagina
+C 0x8962 a X
+C 0x8965 X, lo alto
+C 0x8968 a Y
+C 0x896B a que pagina
+C 0x896E el ancho
+C 0x8971 el ancho, lo alto
+C 0x8974 el alto
+C 0x8977 el alto, lo alto
+C 0x897A el color
+C 0x897C en que sentido
+C 0x897E D0h: copiar dentro de la VRAM, byte a byte
+C 0x8980 D0h: copiar
+C 0x8985 espera_vdp: Espera a que el VDP acabe
+C 0x8988 que nada se cuele entre las dos escrituras al VDP
+C 0x8989 0xC017 el puerto de escribir en el VDP
+C 0x8992 R#17: desde el registro 36
+C 0x8994 R#17: a partir de que registro
+C 0x8998 a X
+C 0x899B X, lo alto
+C 0x899E a Y
+C 0x89A1 a que pagina
+C 0x89A4 el ancho
+C 0x89A7 el ancho, lo alto
+C 0x89AA el alto
+C 0x89AD el alto, lo alto
+C 0x89B0 el color
+C 0x89B3 en que sentido
+C 0x89B5 C0h: rellenar
+C 0x89B7 y la orden: el VDP empieza
+C 0x89BA espera_vdp: Espera a que el VDP acabe
+C 0x89BE vram_escribe: La direccion de la VRAM donde se escribe
+C 0x89C5 que nada se cuele entre las dos escrituras al VDP
+C 0x89C6 0xC017 el puerto de escribir en el VDP
+C 0x89CE la direccion, bits 14 y 15
+C 0x89D2 R#14
+C 0x89DC 0x40: para escribir
+C 0x89E4 vram_escribe: La direccion de la VRAM donde se escribe
+C 0x89EC ¿quedan?
+C 0x89F5 vram_escribe: La direccion de la VRAM donde se escribe
+C 0x89FA siempre el mismo
+C 0x8A02 0x85F6 la ronda del usuario que se toca
+C 0x8A06 por tres: 768 bytes cada una
+C 0x8A0C 0xB000 la ronda que se esta haciendo: 24 filas de 32 casillas
+C 0x8A12 que nada se cuele entre las dos escrituras al VDP
+C 0x8A13 0xC017 el puerto de escribir en el VDP
+C 0x8A18 las rondas del usuario, desde 0x1C000
+C 0x8A1C R#14: los bits altos de la direccion
+C 0x8A26 0x40: para escribir
+C 0x8A2C un byte
+C 0x8A36 0x85F6 la ronda del usuario que se toca
+C 0x8A40 0xB000 la ronda que se esta haciendo: 24 filas de 32 casillas
+C 0x8A46 que nada se cuele entre las dos escrituras al VDP
+C 0x8A47 0xC017 el puerto de escribir en el VDP
+C 0x8A50 R#14: los bits altos de la direccion
+C 0x8A57 para leer
+C 0x8A5E un byte
+C 0x8A6B 32 casillas por fila en la hoja
+C 0x8A78 copia_bloque: Copia un bloque de la VRAM a otra parte
+C 0x8A7B 0xB000 la ronda que se esta haciendo: 24 filas de 32 casillas
+C 0x8A89 la casilla
+C 0x8A8A pinta_casilla: La casilla A, en D la X y en E la Y
+C 0x8A8E ocho puntos a la derecha
+C 0x8A98 y a la fila de abajo
+C 0x8AA1 0x907D la X de la mano
+C 0x8AA5 0x907C la Y de la mano
+C 0x8AAA 0x9080 hasta que X llega la mano
+C 0x8AAF 0x9081 hasta que Y llega la mano
+C 0x8AB2 ronda_vacia: Una ronda vacia: las paredes de fuera
+C 0x8AB5 20 veces
+C 0x8ABB 0x85F6 la ronda del usuario que se toca
+C 0x8ABE guarda_en_vram: La ronda que se esta haciendo, a su sitio en la VRAM
+C 0x8AC5 0x85F6 la ronda del usuario que se toca
+C 0x8ACC lo que lleva la barra
+C 0x8AD4 una casilla
+C 0x8AD5 pinta_casilla: La casilla A, en D la X y en E la Y
+C 0x8AD9 ocho puntos a la derecha
+C 0x8B03 0x8B2C La cuenta para cambiar de colores
+C 0x8B08 cada 16 cuadros
+C 0x8B09 cuando la cuenta es multiplo de 16
+C 0x8B17 que nada se cuele entre las dos escrituras al VDP
+C 0x8B18 0xC017 el puerto de escribir en el VDP
+C 0x8B1D desde el color 2
+C 0x8B21 R#16: que color
+C 0x8B26 seis colores
+C 0x8B30 0x85F6 la ronda del usuario que se toca
+C 0x8B34 pinta_numero: Un numero de dos cifras
+C 0x8B39 las decenas
+C 0x8B42 "0"
+C 0x8B43 a cifra
+C 0x8B46 pinta_casilla: La casilla A, en D la X y en E la Y
+C 0x8B4F de numero a cifra
+C 0x8B51 pinta_casilla: La casilla A, en D la X y en E la Y
+C 0x8B54 0xB000 la ronda que se esta haciendo: 24 filas de 32 casillas
+C 0x8B57 0xB001 la segunda casilla
+C 0x8B5D una fila de pared
+C 0x8B61 el lado de la izquierda
+C 0x8B70 0xB020 la segunda fila
+C 0x8B76 las filas de en medio, iguales
+C 0x8B78 0xB2C0 la ultima fila
+C 0x8B83 la ultima fila, de pared
+C 0x8B85 las cuatro esquinas
+C 0x8B87 0xB000 la ronda que se esta haciendo: 24 filas de 32 casillas
+C 0x8B8C 0xB01F la esquina de arriba a la derecha
+C 0x8B91 0xB2C0 la ultima fila
+C 0x8B96 0xB2DF la esquina de abajo a la derecha
+C 0x8B9A casilla_de_la_mano: Donde cae la mano dentro del mapa
+C 0x8BA2 junta_paredes: La casilla y sus cuatro vecinas, para que las paredes se junten
+C 0x8BAA de la 1 a la 7: un torno
+C 0x8BAE del torno: cual de las siete piezas
+C 0x8BB0 0x8CF2 Como se borra cada pieza de un torno
+C 0x8BB3 salta_tabla: Salta a la direccion A de la tabla HL
+C 0x8BB6 de la 8 a la 15: ovillo o salida
+C 0x8BBA de la 16 a la 29: pared
+C 0x8BC0 borra_dos: Lo que ocupa dos por dos casillas
+C 0x8BC2 y el gato
+C 0x8BCA sitio_de_casilla: Y al reves: de la casilla, el sitio en la pantalla
+C 0x8BCE pinta_casilla: La casilla A, en D la X y en E la Y
+C 0x8BD3 ¿el gato?
+C 0x8BDB ya no hay gato
+C 0x8BDE 0x9082 donde esta el gato en el mapa
+C 0x8BE4 ya no hay salida
+C 0x8BE7 0x9084 donde esta la salida en el mapa
+C 0x8BED a la esquina de arriba a la izquierda
+C 0x8BF4 borra_cuatro: Sus cuatro casillas
+C 0x8C07 sitio_de_casilla: Y al reves: de la casilla, el sitio en la pantalla
+C 0x8C0C pinta_casilla: La casilla A, en D la X y en E la Y
+C 0x8C16 pinta_casilla: La casilla A, en D la X y en E la Y
+C 0x8C20 pinta_casilla: La casilla A, en D la X y en E la Y
+C 0x8C29 pinta_casilla: La casilla A, en D la X y en E la Y
+C 0x8C2C casilla_de_la_mano: Donde cae la mano dentro del mapa
+C 0x8C31 borra_segun: Segun lo que sea
+C 0x8C35 una pared suelta
+C 0x8C37 junta_una: Que dibujo de pared le toca, segun las que tenga al lado
+C 0x8C3E junta_una: Que dibujo de pared le toca, segun las que tenga al lado
+C 0x8C45 junta_una: Que dibujo de pared le toca, segun las que tenga al lado
+C 0x8C4A junta_una: Que dibujo de pared le toca, segun las que tenga al lado
+C 0x8C52 ¿es una pared?
+C 0x8C61 ningun lado de momento
+C 0x8C63 la de arriba
+C 0x8C72 arriba
+C 0x8C74 la casilla de abajo
+C 0x8C83 abajo
+C 0x8C85 la de la izquierda
+C 0x8C94 a la izquierda
+C 0x8C96 la de la derecha
+C 0x8CA5 a la derecha
+C 0x8CA8 en la primera columna no hay nadie a la izquierda
+C 0x8CAE ni a la derecha en la ultima
+C 0x8CB6 0xB01F la esquina de arriba a la derecha
+C 0x8CC0 0xB2C0 la ultima fila
+C 0x8CCC el dibujo, por la suma de los cuatro
+C 0x8CD1 la casilla
+C 0x8CD7 sitio_de_casilla: Y al reves: de la casilla, el sitio en la pantalla
+C 0x8CDA la casilla
+C 0x8CDD pinta_casilla: La casilla A, en D la X y en E la Y
+C 0x8D03 sitio_de_casilla: Y al reves: de la casilla, el sitio en la pantalla
+C 0x8D07 pinta_casilla: La casilla A, en D la X y en E la Y
+C 0x8D10 dos mas arriba
+C 0x8D13 ¿la punta del brazo de arriba?
+C 0x8D1C vacia_casilla: Vacia una casilla
+C 0x8D23 vacia_casilla: Vacia una casilla
+C 0x8D27 dos mas abajo
+C 0x8D2A ¿la del de abajo?
+C 0x8D33 vacia_casilla: Vacia una casilla
+C 0x8D3A vacia_casilla: Vacia una casilla
+C 0x8D3E dos a la izquierda
+C 0x8D41 ¿la del de la izquierda?
+C 0x8D47 vacia_casilla: Vacia una casilla
+C 0x8D4B vacia_casilla: Vacia una casilla
+C 0x8D4F dos a la derecha
+C 0x8D52 ¿la del de la derecha?
+C 0x8D56 vacia_casilla: Vacia una casilla
+C 0x8D5A vacia_casilla: Vacia una casilla
+C 0x8D5E vacia_casilla: Vacia una casilla
+C 0x8D65 vacia_casilla: Vacia una casilla
+C 0x8D6C borra_eje_solo: Si al eje no le quedan brazos, tambien se borra
+C 0x8D70 vacia_casilla: Vacia una casilla
+C 0x8D77 vacia_casilla: Vacia una casilla
+C 0x8D7E borra_eje_solo: Si al eje no le quedan brazos, tambien se borra
+C 0x8D82 vacia_casilla: Vacia una casilla
+C 0x8D86 vacia_casilla: Vacia una casilla
+C 0x8D8A borra_eje_solo: Si al eje no le quedan brazos, tambien se borra
+C 0x8D8E vacia_casilla: Vacia una casilla
+C 0x8D92 vacia_casilla: Vacia una casilla
+C 0x8D96 borra_eje_solo: Si al eje no le quedan brazos, tambien se borra
+C 0x8D9F ¿era el de arriba?
+C 0x8DAC la de la izquierda
+C 0x8DAE ¿era ese brazo?
+C 0x8DBB la de arriba
+C 0x8DBE 3: el medio de un brazo de pie
+C 0x8DC1 la casilla de abajo
+C 0x8DC7 la de la izquierda
+C 0x8DCA 6: el de uno tumbado
+C 0x8DCD la de la derecha
+C 0x8DD3 vacia_casilla: Vacia una casilla
+C 0x8DE6 0x9082 donde esta el gato en el mapa
+C 0x8DE9 quita_el_de_antes: Solo puede haber uno: borra el que habia
+C 0x8DEC 0x9082 donde esta el gato en el mapa
+C 0x8DEF 0x8DD6 Las cuatro casillas del gato
+C 0x8DF2 pone_dos: Pone algo de dos por dos casillas
+C 0x8DF5 0x8DDA Las del ovillo
+C 0x8DF8 pone_dos: Pone algo de dos por dos casillas
+C 0x8DFD casilla_de_la_mano: Donde cae la mano dentro del mapa
+C 0x8E01 casilla_de_la_mano: Donde cae la mano dentro del mapa
+C 0x8E0A borra el de antes
+C 0x8E0F 0x9084 donde esta la salida en el mapa
+C 0x8E12 quita_el_de_antes: Solo puede haber uno: borra el que habia
+C 0x8E15 0x9084 donde esta la salida en el mapa
+C 0x8E18 0x8DDE Las de la salida
+C 0x8E1E casilla_de_la_mano: Donde cae la mano dentro del mapa
+C 0x8E23 ¿ya esta ahi?
+C 0x8E26 borra las cuatro casillas de debajo
+C 0x8E27 borra_casilla: Borra lo que haya, entero: un torno no se queda a medias
+C 0x8E2D borra_casilla: Borra lo que haya, entero: un torno no se queda a medias
+C 0x8E31 la fila de abajo
+C 0x8E36 borra_casilla: Borra lo que haya, entero: un torno no se queda a medias
+C 0x8E3B borra_casilla: Borra lo que haya, entero: un torno no se queda a medias
+C 0x8E50 0x907C la Y de la mano
+C 0x8E54 0x907D la X de la mano
+C 0x8E58 la casilla de arriba a la izquierda, en la pantalla
+C 0x8E5C pinta_casilla: La casilla A, en D la X y en E la Y
+C 0x8E6A pinta_casilla: La casilla A, en D la X y en E la Y
+C 0x8E73 y las dos de abajo
+C 0x8E77 pinta_casilla: La casilla A, en D la X y en E la Y
+C 0x8E81 pinta_casilla: La casilla A, en D la X y en E la Y
+C 0x8E87 borra_segun: Segun lo que sea
+C 0x8E8F junta_paredes: La casilla y sus cuatro vecinas, para que las paredes se junten
+C 0x8E94 sitio_de_casilla: Y al reves: de la casilla, el sitio en la pantalla
+C 0x8E98 pinta_casilla: La casilla A, en D la X y en E la Y
+C 0x8E9D casilla_de_la_mano: Donde cae la mano dentro del mapa
+C 0x8EA0 el eje
+C 0x8EA2 pone_casilla: Una casilla, quitando lo que hubiera
+C 0x8EA5 0x9087 los brazos del torno que se lleva: arriba, abajo, izquierda y derecha
+C 0x8EA8 ¿arriba?
+C 0x8EB1 la punta
+C 0x8EB3 pone_casilla: Una casilla, quitando lo que hubiera
+C 0x8EBA y el medio
+C 0x8EBC pone_casilla: Una casilla, quitando lo que hubiera
+C 0x8EC0 0x9087 los brazos del torno que se lleva: arriba, abajo, izquierda y derecha
+C 0x8EC3 ¿abajo?
+C 0x8ECE pone_casilla: Una casilla, quitando lo que hubiera
+C 0x8ED7 pone_casilla: Una casilla, quitando lo que hubiera
+C 0x8EDB 0x9087 los brazos del torno que se lleva: arriba, abajo, izquierda y derecha
+C 0x8EDE ¿a la izquierda?
+C 0x8EE6 pone_casilla: Una casilla, quitando lo que hubiera
+C 0x8EEC pone_casilla: Una casilla, quitando lo que hubiera
+C 0x8EF0 0x9087 los brazos del torno que se lleva: arriba, abajo, izquierda y derecha
+C 0x8EF3 ¿a la derecha?
+C 0x8EFA pone_casilla: Una casilla, quitando lo que hubiera
+C 0x8F00 pone_casilla: Una casilla, quitando lo que hubiera
+C 0x8F07 0: se acabo
+C 0x8F0D tantos bytes tal cual
+C 0x8F0F desempaqueta: Datos comprimidos, a la VRAM: 0 acaba, con el bit 7 un byte repetido
+C 0x8F13 cuantas veces
+C 0x8F1A desempaqueta: Datos comprimidos, a la VRAM: 0 acaba, con el bit 7 un byte repetido
