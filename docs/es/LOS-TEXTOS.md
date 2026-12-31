@@ -27,6 +27,7 @@ Los nombres del final están en [EL JUEGO](EL-JUEGO.html).
 | Original | Español |
 |---|---|
 | サムよ永遠に / SUM THE FOREVER | Sum, para siempre |
+| 平成元年、一人の冒険家がいた。原田修、二十四才。人々は彼を『サム』とよんだ。 | Año 1 de Heisei (1989). Había un aventurero. Osamu Harada, veinticuatro años. La gente lo llamaba «Sum» |
 | サムシリーズ さいしゅう回 | Serie Sum, último capítulo |
 | -ROUND SELECT- 好きなじゅんばんを 決めてみそ. | Decide el orden que más te guste |
 | サムのぼうけん | La aventura de Sum |

@@ -14,6 +14,14 @@ Están escritos en BASIC con un pedazo en código máquina. La música de los do
 |---|---|
 | ![el título](../imagenes/forever_titulo.gif) | ![elegir el orden](../imagenes/forever_elige.png) |
 
+La presentación cuenta quién es el héroe:
+
+![el rótulo de la presentación](../imagenes/forever_rotulo.png)
+
+*Año 1 de Heisei (1989). Había un aventurero. Osamu Harada, veinticuatro años. La gente lo llamaba «Sum».*
+
+*El rótulo está dibujado desde su fichero del disco, `MOJI.M5`, con colores nuestros. El nombre va en kanji; leemos «Osamu» porque uno de los escenarios se llama «Osamuchan».*
+
 Primero se decide **en qué orden se juegan los seis**. SHIFT o el segundo botón deshace la última elección, y si aún no has elegido ninguno, los pone en su orden.
 
 | | |

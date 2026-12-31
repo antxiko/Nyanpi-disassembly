@@ -14,6 +14,14 @@ They are written in BASIC with a piece of machine code. The music of the first t
 |---|---|
 | ![the title](imagenes/forever_titulo.gif) | ![choosing the order](imagenes/forever_elige.png) |
 
+The introduction tells who the hero is:
+
+![the caption of the introduction](imagenes/forever_rotulo.png)
+
+*The first year of Heisei (1989). There was an adventurer. Osamu Harada, twenty-four years old. People called him "Sum".*
+
+*The caption is drawn from its file on the disk, `MOJI.M5`, in our own colours. The name is in kanji; we read it "Osamu" because one of the stages is called "Osamuchan".*
+
 First you decide **in what order to play all six**. SHIFT or the second button undoes the last choice; if you haven't chosen any yet, it puts them in their own order.
 
 | | |
